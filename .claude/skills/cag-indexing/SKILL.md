@@ -189,14 +189,14 @@ for sm in SITEMAPS:
 If you get `invalid_grant`, the refresh token has expired. Generate a new one:
 
 1. Go to this URL (logged in as jl69lucas@gmail.com):
-   `https://accounts.google.com/o/oauth2/auth?client_id=127795919160-4sav11nlbd7pva34681q8igh63nldn87.apps.googleusercontent.com&redirect_uri=https://developers.google.com/oauthplayground&response_type=code&scope=https://www.googleapis.com/auth/webmasters%20https://www.googleapis.com/auth/indexing&access_type=offline&prompt=consent`
+   `https://accounts.google.com/o/oauth2/auth?client_id=$GSC_CLIENT_ID&redirect_uri=https://developers.google.com/oauthplayground&response_type=code&scope=https://www.googleapis.com/auth/webmasters%20https://www.googleapis.com/auth/indexing&access_type=offline&prompt=consent`
 2. Authorize and get the auth code from the URL
 3. Exchange for refresh token:
 ```bash
 curl -X POST https://oauth2.googleapis.com/token \
   -d "code=AUTH_CODE_HERE" \
-  -d "client_id=127795919160-4sav11nlbd7pva34681q8igh63nldn87.apps.googleusercontent.com" \
-  -d "client_secret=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" \
+  -d "client_id=$GSC_CLIENT_ID" \
+  -d "client_secret=$GSC_CLIENT_SECRET" \
   -d "redirect_uri=https://developers.google.com/oauthplayground" \
   -d "grant_type=authorization_code"
 ```
