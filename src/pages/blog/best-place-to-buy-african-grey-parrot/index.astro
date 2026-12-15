@@ -14,11 +14,10 @@ import RelatedPosts from '../../../components/cag-blog-related-posts.astro';
 import StickyCta from '../../../components/cag-blog-sticky-cta.astro';
 import BirdCard from '../../../components/BirdCard.astro';
 
-const title = "Best Place to Buy an African Grey Parrot | 5 Safest Sources Ranked by Risk | Where Can I Buy a Healthy African Grey Without Getting Scammed? | C.A.Gs – Midland, TX";
-const description = "Wondering where the best place to buy an African Grey parrot is? A breeder ranks the 5 safest sources by risk and shows how to buy a healthy African Grey without getting scammed.";
+const title = "Best Place to Buy an African Grey Parrot | 5 Sources Compared by a Breeder | Where Can I Buy a Healthy, Hand-Raised African Grey? | C.A.Gs – Midland, TX";
+const description = "Wondering where the best place to buy an African Grey parrot is? A breeder compares 5 sources on price, paperwork, health and support, and helps you find the right one for your home.";
 const canonical = "https://congoafricangreys.com/blog/best-place-to-buy-african-grey-parrot/";
 
-// Hero + in-content visuals are PLACEHOLDERS — drop generated WebP files at these paths.
 const hero = "/best-place-buy-african-grey-hero.webp";
 const heroSrcset = "/best-place-buy-african-grey-hero-480w.webp 480w, /best-place-buy-african-grey-hero-800w.webp 800w, /best-place-buy-african-grey-hero.webp 1408w";
 const heroSizes = "(min-width: 768px) 480px, 92vw";
@@ -28,10 +27,11 @@ const ig = (base: string) => ({
   srcset: `/${base}-760w.webp 760w, /${base}.webp 1200w`,
   sizes: "(min-width: 768px) 712px, 92vw",
 });
-const igRank   = ig("african-grey-5-safest-places-to-buy-ranked-by-risk-infographic");
-const igSource = ig("where-to-buy-african-grey-breeder-vs-marketplace-vs-rescue-comparison");
-const igVerify = ig("how-to-spot-a-reputable-african-grey-breeder-checklist");
-const igFlags  = ig("african-grey-buyer-red-flags-walk-away-infographic");
+const igRank   = ig("african-grey-5-places-to-buy-ranked");
+const igSource = ig("african-grey-buying-sources-side-by-side");
+const igLook   = ig("what-to-look-for-in-an-african-grey-breeder");
+const igAsk    = ig("questions-to-ask-about-an-african-grey");
+const igFolder = ig("what-comes-home-with-an-african-grey");
 const igTrust  = ig("why-buyers-choose-cags-trusted-african-grey-breeder");
 
 const breadcrumbs = [
@@ -43,10 +43,10 @@ const breadcrumbs = [
 const jumpLinks = [
   { label: "Short Answer", href: "#quick" },
   { label: "Where to Buy", href: "#where" },
-  { label: "5 Places Ranked", href: "#places" },
+  { label: "5 Places", href: "#places" },
   { label: "Compare Sources", href: "#compare" },
-  { label: "Spot a Breeder", href: "#reputable" },
-  { label: "Red Flags", href: "#redflags" },
+  { label: "A Great Breeder", href: "#reputable" },
+  { label: "What to Ask", href: "#questions" },
   { label: "Why C.A.Gs", href: "#why" },
   { label: "Available", href: "#available" },
   { label: "FAQ", href: "#faq" },
@@ -60,44 +60,43 @@ const counterStats = [
 ];
 
 const quickFacts = [
-  { label: "Safest source", value: "Licensed breeder" },
-  { label: "Highest risk", value: "Online marketplace" },
-  { label: "Honest price", value: "$1,700–$3,500" },
-  { label: "Never pay by", value: "Wire · gift card · crypto" },
+  { label: "Our top pick", value: "A family breeder" },
+  { label: "Also lovely", value: "Parrot rescue" },
+  { label: "Congo price", value: "$1,700–$3,500" },
+  { label: "Timneh price", value: "$1,500–$1,600" },
 ];
 
-const sourceCols = ["Where you buy", "Typical price", "Scam risk", "Health record", "Overall trust"];
+const sourceCols = ["Where you buy", "Typical price", "Health record", "Bird's history", "Help afterwards"];
 const sourceRows = [
-  { item: "Licensed breeder", values: ["$1,700–$3,500", "Low", "Full & verifiable", "Highest"] },
-  { item: "Rescue / adoption", values: ["$200–$800 fee", "Low", "Usually documented", "High"] },
-  { item: "Bird expo", values: ["Varies", "Medium", "Ask on the day", "Mixed"] },
-  { item: "Pet store", values: ["$3,000–$5,000+", "Medium", "Often thin", "Medium"] },
-  { item: "Online marketplace", values: ["Suspiciously low", "Very high", "Rarely any", "Lowest"] },
+  { item: "Family breeder", values: ["$1,700–$3,500", "Complete", "Known from hatching", "For life"] },
+  { item: "Rescue / adoption", values: ["$200–$800 fee", "Usually recent", "Partly known", "Often good"] },
+  { item: "Bird expo", values: ["Varies", "Ask on the day", "Ask the breeder", "Depends on the breeder"] },
+  { item: "Pet store", values: ["$3,000–$5,000+", "Basic", "Limited", "Store hours"] },
+  { item: "Online listing", values: ["Varies widely", "Ask the owner", "Ask the owner", "Varies"] },
 ];
 
-const reputableCols = ["A reputable breeder will…", "A risky seller will…"];
-const reputableRows = [
-  { item: "Do a live video call with the bird in hand", values: ["Refuse, stall, or send old photos"] },
-  { item: "Provide CITES, PCR DNA & an avian-vet certificate", values: ["Have 'papers coming later'"] },
-  { item: "Show a verifiable USDA licence & address", values: ["Give no licence or a fake one"] },
-  { item: "Quote one fair, fixed price", values: ["Dangle a low price, then add 'fees'"] },
-  { item: "Take a reversible deposit", values: ["Demand wire, gift cards or crypto"] },
+const lookCols = ["What to look for", "Why it helps you"];
+const lookRows = [
+  { item: "Chicks raised in a home", values: ["Voices, hands and household noise already feel normal"] },
+  { item: "Weaned at their own pace", values: ["A bird that eats well from its first day with you"] },
+  { item: "DNA test and avian-vet exam", values: ["You know its sex and its health before it travels"] },
+  { item: "CITES papers and a closed band", values: ["Vet visits, travel and moving house are simple"] },
+  { item: "Someone who stays in touch", values: ["Quick answers from the person who raised your bird"] },
 ];
 
-const flagRows = [
-  { item: "Price far below $1,500", values: ["No papers, unweaned, or a pure scam"] },
-  { item: "No CITES / DNA / vet certificate", values: ["Untested, undocumented or wild-caught risk"] },
-  { item: "Won't do a live video call", values: ["The bird may not exist at all"] },
-  { item: "Wants wire, gift card or crypto", values: ["Irreversible — classic advance-fee scam"] },
-  { item: "Pressure and urgency", values: ["'Another buyer is waiting' is a sales trap"] },
-  { item: "No verifiable licence or address", values: ["Nobody to hold accountable"] },
+const askRows = [
+  { item: "What does it eat now?", values: ["You can have the same food waiting at home"] },
+  { item: "Who handles it each day?", values: ["Tells you how it will take to new people"] },
+  { item: "What makes it step up?", values: ["A favorite treat is the fastest way to make friends"] },
+  { item: "Any sounds or words yet?", values: ["You will know what to repeat back"] },
+  { item: "When will it be weaned?", values: ["Lets you plan the cage, the vet and your time off"] },
 ];
 
-const sellerBranches = [
-  { answer: "They'll video-call you live with the bird, and show CITES, DNA and vet papers", result: "Green light on the two checks that matter most. Confirm the USDA licence and a verifiable address, use a reversible deposit, and you're buying from a real breeder — proceed." },
-  { answer: "They have the bird on video but the paperwork is 'coming later'", result: "Pause. Real documentation exists before a sale, not after payment. Ask to see the CITES, PCR DNA and avian-vet certificate now — if they can't produce them, treat it as a red flag." },
-  { answer: "They refuse a live video call or only send photos", result: "Walk away. A refusal to show the actual bird, live, is the single most reliable sign the bird doesn't exist. No paperwork or price makes that safe." },
-  { answer: "The price is well under $1,500 and they want wire, gift cards or crypto", result: "Stop and keep your money. That combination — bargain price plus irreversible payment — is an advance-fee scam in progress. Run the seller check on our scam guide before you send a cent." },
+const sourceBranches = [
+  { answer: "This is my first African Grey", result: "A hand-raised bird from a family breeder is the gentlest start. It already trusts people, and you have someone to call with every small question." },
+  { answer: "I have kept parrots before and want to give one a second home", result: "Talk to a parrot rescue. Ask about the bird's routine and favorite people, and expect a few quiet months while it settles in." },
+  { answer: "I want to meet a lot of birds before I decide", result: "Go to a bird expo. Chat to several breeders, take their cards, and follow up with the one whose birds you keep thinking about." },
+  { answer: "I know exactly which bird I want", result: "Message the breeder with the bird's name. Ours are listed below, and Mark or Teri will reply within 24 hours with photos and next steps." },
 ];
 
 const birds = [
@@ -110,12 +109,12 @@ const birds = [
     tag: 'Baby Boy', tagType: 'new' as const, variant: 'Congo African Grey',
     image: '/roys-congo-african-grey-male-4-months.webp', objectPos: 'object-center',
     hook: 'Curious, food-motivated baby boy.',
-    notes: "Hand-raised male, 4 months old. Same documentation and health-testing as every C.A.Gs Grey, weaned and socialised before he travels." },
+    notes: "Hand-raised male, 4 months old. Same documentation and health-testing as every C.A.Gs Grey, weaned and socialized before he travels." },
   { id: 'bery', name: 'Bery', sex: 'Female', age: '1 yr', price: '$1,700',
     tag: 'Best Value', tagType: 'value' as const, variant: 'Congo African Grey',
     image: '/bery-congo-african-grey-female-1-year.webp', objectPos: 'object-center',
     hook: 'Gentle, established — our value Congo.',
-    notes: 'Soft temperament, 1-year-old female at the $1,700 honest floor — tame, documented and ready for the right home.' },
+    notes: 'Soft temperament, 1-year-old female at the $1,700 — tame, documented and ready for the right home.' },
   { id: 'jins-jeni', name: 'Jins + Jeni', sex: 'Pair', age: '4–6 mo', price: '$3,500 pair',
     tag: 'Bonded Duo', tagType: 'family' as const, variant: 'Congo African Grey',
     image: '/jins-jeni-congo-african-grey-pair-talking-birds.webp', objectPos: 'object-center',
@@ -124,20 +123,20 @@ const birds = [
 ];
 
 const faqs = [
-  { q: "Can I buy an African Grey online safely?",
-    a: "Yes — but only when you verify the seller the same way every time. Buying online is safe with a reputable, USDA-licensed breeder who will do a live video call with the bird in hand, provide CITES Appendix I papers, a PCR DNA-sexing certificate and an avian-vet health certificate, and accept a reversible deposit. It becomes dangerous the moment a seller refuses any of those. The internet isn't the risk; skipping the checks is." },
-  { q: "Are Facebook or Instagram bird sellers legit?",
-    a: "Some are, but social platforms are where most African Grey scams start, so treat every listing as unverified until it passes the seller check. A genuine breeder on Facebook or Instagram will happily move to a live video call, show full paperwork and a USDA licence, and take a payment you can dispute. A scammer will push you toward urgency, wire transfers or gift cards, and will always have a reason they can't video-call the bird right now. If you can't verify a physical location and licence, don't send money." },
-  { q: "How much should an African Grey deposit be?",
-    a: "A reasonable deposit to hold a specific bird is a few hundred dollars — we take $200 — paid by a reversible method, with the balance settled before the bird travels. Be wary of a seller who wants the full amount up front by wire or crypto, or a 'deposit' that's suspiciously large. A real breeder reserves the bird, keeps you updated while it finishes weaning, and never needs an irreversible payment to hold it." },
+  { q: "Can I buy an African Grey online?",
+    a: "Yes, and many of our families do. You choose a bird from the photos and notes on the site, send us a message, and we talk through your home and your questions. A $200 deposit holds the bird, and it travels to you once it is fully weaned, with its CITES papers, DNA result and vet certificate in the folder." },
+  { q: "Is social media a good place to find an African Grey?",
+    a: "It is a good place to see birds in everyday life. Breeders post feeding videos, first words and new clutches, so you get a feel for how their chicks are raised. When one catches your eye, go to the breeder's own website for prices and paperwork, and ask your questions there." },
+  { q: "How much is the deposit for an African Grey?",
+    a: "Ours is $200. It holds one specific bird for you and comes off the final price. The balance is due before travel day, and we send updates while your bird finishes weaning." },
   { q: "Is a breeder or a rescue better for a first-time owner?",
-    a: "For most first-time owners, a reputable breeder is the more predictable path, because a hand-raised, health-tested baby arrives socialised, documented and without a hidden behavioural history. A rescue African Grey can be a wonderful choice too, but rescued Greys often carry trust issues, feather-plucking or bonded-to-one-person behaviour that suit an experienced home better. Either way, insist on health records and never on wild-caught origin." },
-  { q: "What paperwork should a reputable breeder provide?",
-    a: "Every legitimate African Grey should come with CITES Appendix I captive-bred documentation, a PCR DNA-sexing certificate, an avian-vet health certificate, a hatch certificate and a closed band number — plus a written health guarantee and a USDA licence you can verify. If a seller can't produce that full set before you pay, that isn't a paperwork delay; it's a warning. Missing papers is the single most common thread in undocumented and scam birds." },
+    a: "For most first-time owners a hand-raised baby is easier. It arrives used to people, with a known history and a feeding routine you can copy. A rescue Grey can be a wonderful companion too, and suits someone who has lived with parrots and enjoys winning a bird over slowly." },
+  { q: "What paperwork comes with an African Grey?",
+    a: "From us, a CITES Appendix I captive-bred certificate, a hatch certificate with the closed-band number, a PCR DNA-sexing certificate, an avian-vet health certificate and a written health guarantee. It all travels with the bird and is part of the price." },
   { q: "How do I find an African Grey breeder near me?",
-    a: "Start with breeders who publish a real address, a USDA licence and original photos and video of their own birds, then verify them the same way you'd verify any online seller. 'Near me' matters less than 'verifiable' — a reputable breeder a few states away who ships on IATA-compliant flights is safer than an anonymous local listing. We ship nationwide, $185 to your nearest airport or $350 home delivery, so distance rarely needs to decide it." },
-  { q: "What's the safest way to pay for a parrot?",
-    a: "Use a payment method you can dispute and reverse if something goes wrong. Never wire money, buy gift cards or send cryptocurrency for a bird you haven't verified, because those payments are gone the instant you send them — which is exactly why scammers demand them. A reversible deposit, paid only after you've seen the bird live and the paperwork in full, is the safest route every time." },
+    a: "Start with the birds rather than the map. African Greys are raised by a small number of breeders, so many families find theirs a few states away. We ship across the United States, $185 to your nearest airport or $350 to your door, on IATA-compliant flights." },
+  { q: "How long does it take to bring an African Grey home?",
+    a: "A bird that is already weaned can usually travel as soon as your deposit is in and a flight is booked. For a younger chick, plan on waiting until it is 12 to 16 weeks old and eating on its own. That gives you time to set up the cage and find an avian vet." },
 ];
 
 const img = (path: string, w: number, h: number, name: string, caption: string, description: string) => ({
@@ -148,42 +147,42 @@ const img = (path: string, w: number, h: number, name: string, caption: string, 
 });
 
 const imageObjects = [
-  img(hero, 1600, 900,
-    "A trustworthy home aviary where a healthy hand-raised Congo African Grey is verified before purchase",
-    "The safest place to buy an African Grey is a real, verifiable breeder.",
-    "A warm, natural-light photograph of a healthy hand-raised Congo African Grey perched calmly on a natural manzanita perch in a clean home aviary, with a breeder's hands loosely offering a foraging toy. The image illustrates this guide's central point: the safest place to buy an African Grey is from a reputable, USDA-licensed breeder you can verify by live video and full documentation, not from an anonymous marketplace listing."),
-  img(igRank.src, 1200, 700,
-    "The five safest places to buy an African Grey ranked from lowest to highest risk",
-    "The 5 places to buy an African Grey, ranked by risk.",
-    "A flat-design vertical ranking infographic titled 'The 5 Safest Places to Buy an African Grey — Ranked by Risk', listing licensed breeder and rescue as lowest risk in green, bird expo and pet store as medium risk in amber, and online marketplace as highest risk in clay red with a warning icon. It visualises the guide's core ranking so buyers can see at a glance which sources protect them and which expose them to scams."),
-  img(igSource.src, 1200, 700,
-    "Breeder versus marketplace versus rescue versus pet store compared on price, risk, health and trust",
-    "Where to buy compared: price, scam risk, health record and trust.",
-    "A flat-design four-column comparison graphic titled 'Where to Buy an African Grey — Source Comparison', comparing a licensed breeder, an online marketplace, a rescue and a pet store across price, scam risk, health record and overall trust, using green, amber and clay markers. The graphic gives buyers a scannable, snippet-ready summary of how the buying sources stack up."),
-  img(igVerify.src, 1200, 700,
-    "A checklist for spotting a reputable African Grey breeder",
-    "How to spot a reputable breeder — the five-point checklist.",
-    "A flat-design checklist infographic titled 'How to Spot a Reputable African Grey Breeder' with five checked items: does a live video call, provides CITES, DNA and avian-vet paperwork, shows a verifiable USDA licence, quotes one fair fixed price, and takes a reversible deposit. It doubles as a printable buyer-safety checklist and link-magnet asset."),
-  img(igFlags.src, 1200, 700,
-    "The red flags that mean walk away from an African Grey seller",
-    "Red flags that mean walk away — before you pay anyone.",
-    "A flat-design warning infographic titled 'Red Flags: Walk Away' showing the danger signs of an African Grey scam — a price far below fifteen hundred dollars, no CITES, DNA or vet paperwork, a seller who won't video-call, demands for wire, gift-card or crypto payment, and high-pressure urgency — each with a clay warning accent. It helps buyers recognise a scam before sending money."),
+  img(hero, 1408, 768,
+    "A hand-raised Congo African Grey on a natural perch in a family home aviary",
+    "The best place to buy an African Grey is from the people who raised it.",
+    "A warm, natural-light photograph of a healthy hand-raised Congo African Grey perched calmly on a manzanita branch in a clean home aviary, while a person offers it a foraging toy. The image introduces a breeder's comparison of five places to buy an African Grey parrot."),
+  img(igRank.src, 1200, 655,
+    "Five places to buy an African Grey, ranked by a breeder",
+    "The 5 places to buy an African Grey, in our order of preference.",
+    "A ranked list graphic showing five places to buy an African Grey: family breeder, parrot rescue, bird expo, pet store and online listing."),
+  img(igSource.src, 1200, 655,
+    "Family breeder and parrot rescue compared",
+    "Our two favorite sources, side by side.",
+    "A two-column graphic comparing the two sources we recommend most: a family breeder, where the bird is known from hatching and help lasts for life, and a parrot rescue, which gives a bird a second home and suits experienced owners."),
+  img(igLook.src, 1200, 655,
+    "Five things to look for in an African Grey breeder",
+    "What good African Grey breeders have in common.",
+    "A checklist graphic with five points to look for in an African Grey breeder: chicks raised in a home, weaning at the bird's own pace, DNA test and avian-vet exam, CITES papers with a closed band, and someone who stays in touch."),
+  img(igAsk.src, 1200, 655,
+    "Questions to ask about an African Grey before you choose it",
+    "Good questions to send a breeder about your bird.",
+    "A graphic of speech bubbles with questions to ask about a particular African Grey: what it eats, who handles it, what makes it step up, which sounds it makes and when it will be weaned."),
   img(igTrust.src, 1200, 900,
-    "Mark and Teri Benjamin with a hand-raised Congo African Grey at C.A.Gs in Midland, Texas",
-    "Why buyers choose C.A.Gs — a verifiable, USDA-licensed breeder.",
-    "An authentic photograph of a hand-raised Congo African Grey with its breeders at C.A.Gs in Midland, Texas, conveying original media and first-hand E-E-A-T. The image supports the section on why buyers choose a verifiable, USDA-licensed breeder who provides health testing, documentation and lifetime support."),
+    "Mark Benjamin with a hand-raised Congo African Grey at C.A.Gs in Midland, Texas",
+    "Feeding time at C.A.Gs in Midland, Texas.",
+    "A photograph of a hand-raised Congo African Grey taking food from a spoon at the C.A.Gs family aviary in Midland, Texas."),
 ];
 
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
-  headline: "Best Place to Buy an African Grey Parrot: 5 Sources Ranked by Risk",
+  headline: "Best Place to Buy an African Grey Parrot: 5 Sources Compared",
   description,
   image: imageObjects,
   author: { "@type": "Person", name: "Mark & Teri Benjamin" },
   publisher: { "@type": "Organization", name: "CongoAfricanGreys.com", url: "https://congoafricangreys.com" },
   datePublished: "2026-07-02",
-  dateModified: "2026-07-02",
+  dateModified: "2026-12-15",
   mainEntityOfPage: canonical,
   url: canonical,
 };
@@ -191,14 +190,14 @@ const articleSchema = {
 const howToSchema = {
   "@context": "https://schema.org",
   "@type": "HowTo",
-  name: "How to verify a reputable African Grey breeder in five minutes",
-  description: "A breeder's quick screen for confirming an African Grey seller is legitimate before you pay a deposit.",
+  name: "How to choose and bring home an African Grey",
+  description: "The steps from picking a source to your African Grey's first day at home.",
   step: [
-    { "@type": "HowToStep", name: "Ask for a live video call", text: "Ask the seller to video-call you with the actual bird in hand. A refusal is the clearest red flag." },
-    { "@type": "HowToStep", name: "Demand the documents", text: "Insist on CITES Appendix I papers, a PCR DNA-sexing certificate and an avian-vet health certificate before paying." },
-    { "@type": "HowToStep", name: "Verify the licence and address", text: "Confirm a real USDA licence and a physical location you can check." },
-    { "@type": "HowToStep", name: "Check the price is honest", text: "Be wary of a price far below the $1,700 floor — a bargain listing is usually a scam or an undocumented bird." },
-    { "@type": "HowToStep", name: "Use a reversible payment", text: "Take a reversible deposit and never wire money, buy gift cards or send crypto." },
+    { "@type": "HowToStep", name: "Pick the source that suits you", text: "A family breeder for a hand-raised start, or a rescue if you have parrot experience and patience." },
+    { "@type": "HowToStep", name: "Ask about the bird", text: "Find out what it eats, who handles it, what it enjoys and when it will be weaned." },
+    { "@type": "HowToStep", name: "Look through its papers", text: "CITES Appendix I captive-bred certificate, hatch certificate, PCR DNA result and avian-vet certificate." },
+    { "@type": "HowToStep", name: "Hold your bird with a deposit", text: "At C.A.Gs the deposit is $200 and it counts toward the price." },
+    { "@type": "HowToStep", name: "Get the house ready", text: "Set up the cage, stock the same food and book a first avian-vet exam before travel day." },
   ],
 };
 
@@ -248,15 +247,15 @@ const figc = "block text-center text-sm text-stone-600 mt-2";
       <div class="max-w-5xl mx-auto">
         <div class="grid md:grid-cols-2 gap-8 items-center">
           <div class="order-2 md:order-1">
-            <p class="font-sora text-xs font-medium tracking-wide mb-3" style="color:#ffd6c9">Buyer's Guide · Ranked by Risk · Midland, TX</p>
-            <h1 class="font-lora font-bold mb-4" style="color:#faf7f4">Best Place to Buy an African Grey Parrot: 5 Sources Ranked by Risk</h1>
-            <p class="text-lg mb-6" style="color:rgba(250,247,244,0.85)">Where should you actually spend $1,700–$3,500 — and who's most likely to take it and run? A working breeder ranks every source by risk, and shows you how to verify any seller in five minutes.</p>
-            <a href="#places" class="inline-block bg-clay text-white font-sora font-semibold px-7 py-3" style="border-radius:50px">See the 5 places ranked</a>
+            <p class="font-sora text-xs font-medium tracking-wide mb-3" style="color:#ffd6c9">Buyer's Guide · Compared by a Breeder · Midland, TX</p>
+            <h1 class="font-lora font-bold mb-4" style="color:#faf7f4">Best Place to Buy an African Grey Parrot: 5 Sources Compared</h1>
+            <p class="text-lg mb-6" style="color:rgba(250,247,244,0.85)">Breeder, rescue, expo, pet store or online? We raise these birds at home, so here is our view of each one: what it costs, what you get, and who it suits.</p>
+            <a href="#places" class="inline-block bg-clay text-white font-sora font-semibold px-7 py-3" style="border-radius:50px">See the 5 places</a>
             <p class="font-sora text-xs mt-4 mb-0" style="color:rgba(250,247,244,0.85)">Written by <strong style="color:#faf7f4">Mark &amp; Teri Benjamin</strong> · C.A.Gs African Grey breeders, Midland TX · USDA-licensed since 2014</p>
           </div>
           <figure class="m-0 order-1 md:order-2">
-            <img src={hero} srcset={heroSrcset} sizes={heroSizes} width="1408" height="768" alt="A healthy hand-raised Congo African Grey being verified by its breeder in a clean home aviary — the safest place to buy an African Grey" title="The safest place to buy an African Grey | C.A.Gs" class="w-full rounded-2xl" fetchpriority="high" decoding="async" />
-            <span class="block text-center text-sm mt-2" style="color:rgba(250,247,244,0.85)">The safest place to buy — a real breeder you can verify.</span>
+            <img src={hero} srcset={heroSrcset} sizes={heroSizes} width="1408" height="768" alt="A healthy hand-raised Congo African Grey being offered a toy in a clean home aviary — the best place to buy an African Grey is where it was raised" title="Best place to buy an African Grey | C.A.Gs" class="w-full rounded-2xl" fetchpriority="high" decoding="async" />
+            <span class="block text-center text-sm mt-2" style="color:rgba(250,247,244,0.85)">Raised around people, toys and plenty of conversation.</span>
           </figure>
         </div>
       </div>
@@ -287,7 +286,7 @@ const figc = "block text-center text-sm text-stone-600 mt-2";
               <h2 class="font-lora font-bold text-xl sm:text-2xl leading-snug" style="color:#faf7f4">Where Is the Best Place to Buy an African Grey?</h2>
             </div>
             <div class="p-6 sm:p-8">
-              <p class="font-sora text-stone-700 leading-relaxed mb-6">The safest place to buy an African Grey is from a <strong>reputable, USDA-licensed breeder</strong> who will do a <strong>live video call</strong> with the bird, provide <strong>CITES, PCR DNA and avian-vet paperwork</strong>, and take a <strong>reversible deposit</strong>. Online marketplaces and anonymous social sellers carry the highest scam risk. If a seller refuses the video call or the papers, that's your answer — walk away.</p>
+              <p class="font-sora text-stone-700 leading-relaxed mb-6">For most families, the best place to buy an African Grey is from a <strong>family breeder who raises the chicks at home</strong>. You get a bird that is already comfortable with people, its <strong>CITES, DNA and avian-vet papers</strong>, and someone to call for the rest of its life. A parrot rescue is a lovely second choice if you have some experience. Expos, pet stores and online listings can work too, with a few more questions.</p>
               <div class="grid grid-cols-2 gap-3">
                 {quickFacts.map((r) => (
                   <div class="rounded-xl border border-stone-200 bg-cream/60 px-4 py-3">
@@ -302,206 +301,204 @@ const figc = "block text-center text-sm text-stone-600 mt-2";
 
         <!-- 6. H2-1 Where to buy -->
         <h2 id="where" class={h2}>Where Is the Best Place to Buy an African Grey in 2026?</h2>
-        <p class={p}>Type "best place to buy an African Grey" into Google and the top result isn't a shop — it's people in a forum asking each other for a seller they can trust, because the scams are that bad. That tells you everything about this purchase: you're not really shopping for a bird, you're shopping for someone to trust with $1,700–$3,500 and a 40–60 year commitment. The best place to buy, in one line, is wherever you can <strong>verify</strong> the seller — and the honest ranking below is really a ranking of how easy each source makes that verification.</p>
+        <p class={p}>Most people who ask us this have already fallen for the bird. They have watched the videos, learned the difference between a Congo and a Timneh, and now they want to know where theirs will come from. Our short answer is: from whoever can tell you the most about that one bird. An African Grey lives 40–60 years, so the first few months of its life, and the person who looked after it then, matter more than the shop window.</p>
 
         <figure class="m-0 my-6">
-          <img src="/male-and-female-congo-african-grey-parrots.webp" srcset="/male-and-female-congo-african-grey-parrots-500.webp 500w, /male-and-female-congo-african-grey-parrots-680.webp 680w, /male-and-female-congo-african-grey-parrots.webp 735w" sizes="(min-width: 768px) 712px, 92vw" width="735" height="529" loading="lazy" decoding="async" class="w-full rounded-2xl border border-stone-200" alt="A male and female Congo African Grey — hand-raised, DNA-sexed and documented — the kind of verifiable bird a reputable breeder can show you on a live call" title="Male and female Congo African Grey parrots | C.A.Gs" />
-          <figcaption class={figc}>Real, documented Congo African Greys — the bird a trustworthy source can prove is theirs.</figcaption>
+          <img src="/male-and-female-congo-african-grey-parrots.webp" srcset="/male-and-female-congo-african-grey-parrots-500.webp 500w, /male-and-female-congo-african-grey-parrots-680.webp 680w, /male-and-female-congo-african-grey-parrots.webp 735w" sizes="(min-width: 768px) 712px, 92vw" width="735" height="529" loading="lazy" decoding="async" class="w-full rounded-2xl border border-stone-200" alt="A male and female Congo African Grey, hand-raised and DNA-sexed, perched on a person's hand at home" title="Male and female Congo African Grey parrots | C.A.Gs" />
+          <figcaption class={figc}>A male and a female Congo. You cannot tell which is which by looking, and neither can we.</figcaption>
         </figure>
 
-        <h3 class={h3}>Why Does It Matter So Much Where You Buy?</h3>
-        <p class={p}>Because the African Grey is one of the most trafficked and most faked birds in the pet trade, and the damage from buying badly isn't only financial. A bird from the wrong source can arrive sick, undocumented, unweaned — or not arrive at all. As <a href="https://www.worldwildlife.org/species/african-grey-parrot" class={lnk} style="color:#b04228" target="_blank" rel="noopener noreferrer">the World Wildlife Fund notes about heavy trapping of the species ↗</a>, captive-bred documentation is exactly what separates a legal, ethical bird from a laundered one. Where you buy decides whether you get papers, a health guarantee and a breeder who still answers the phone in year three — or a dead end.</p>
-        <h4 class={h4}>The real cost of choosing the wrong source</h4>
-        <p class={p}>A saved few hundred dollars up front routinely turns into thousands at the avian vet, or the total loss of a deposit to a seller who vanishes. The buyers who reach us most upset aren't the ones who paid a fair price — they're the ones who chased a cheap one and are now trying to rescue the situation. Where you buy is the decision every other outcome hangs on.</p>
+        <h3 class={h3}>Why Does It Matter Where Your African Grey Comes From?</h3>
+        <p class={p}>Because a Grey notices everything. A chick that grew up with voices, hands and a running dishwasher treats your kitchen as more of the same. It also helps to know that your bird was hatched here: wild African Greys are under real pressure, as <a href="https://www.worldwildlife.org/species/african-grey-parrot" class={lnk} style="color:#b04228" target="_blank" rel="noopener noreferrer">the World Wildlife Fund explains ↗</a>, and choosing a captive-bred one leaves wild flocks alone.</p>
+        <h4 class={h4}>What a good start looks like at home</h4>
+        <p class={p}>You see it in small things. The bird eats on its first evening. It leans toward you instead of away. It tries out a noise it has heard you make. None of that is luck; it comes from weeks of patient handling before you ever met.</p>
 
-        <figure class="m-0 my-6 mx-auto max-w-sm">
-          <img src="/african-grey-parrot-buyers-shield.webp" srcset="/african-grey-parrot-buyers-shield-560w.webp 560w, /african-grey-parrot-buyers-shield.webp 900w" sizes="(min-width: 768px) 384px, 92vw" width="900" height="1612" loading="lazy" decoding="async" class="w-full rounded-2xl border border-stone-200" alt="African Grey Parrot Buyer's Shield — the documents and checks that protect you from scams when buying an African Grey: live video call, CITES and DNA paperwork, USDA licence, fair price and a reversible deposit" title="African Grey buyer's shield | C.A.Gs" />
-          <figcaption class={figc}>The buyer's shield — the checks and papers that keep your money, and your bird, safe.</figcaption>
+        <figure class="m-0 my-6">
+          <img src={igFolder.src} srcset={igFolder.srcset} sizes={igFolder.sizes} width="1200" height="655" loading="lazy" decoding="async" class="w-full rounded-2xl border border-stone-200" alt="What comes home with a C.A.Gs African Grey: CITES captive-bred certificate, hatch certificate and closed band, DNA result, vet certificate, written guarantee and feeding notes" title="What comes home with your African Grey | C.A.Gs" />
+          <figcaption class={figc}>What comes home with every one of our Greys.</figcaption>
         </figure>
 
-        <h3 class={h3}>What's the One Question That Filters 90% of Sellers?</h3>
-        <p class={p}>Ask any seller a single question and most of the risk sorts itself out: <em>"Will you get on a live video call with the bird in your hands right now?"</em> A real breeder says yes without hesitation — we do it every week. A scammer suddenly has a reason they can't: the bird's asleep, the camera's broken, another buyer is deciding. The question costs nothing and it's the fastest trust test in birds.</p>
-        <h4 class={h4}>"Will you do a live video call with the bird in hand?"</h4>
-        <p class={p}>It works because it's almost impossible to fake in the moment. Photos can be stolen, paperwork can be promised, prices can be adjusted — but a live, unedited video of a specific bird, on demand, is exactly what a person who doesn't have the bird cannot produce. Lead with this question, and the sources at the bottom of our ranking eliminate themselves before you've risked a cent.</p>
+        <h3 class={h3}>What's the Best First Question to Ask?</h3>
+        <p class={p}>We think it is this one: <em>"What is this bird like?"</em> Anyone who has spent time with an African Grey will have plenty to say. It hates the blue towel. It loves walnut. It says "hello" to the microwave.</p>
+        <h4 class={h4}>Why the answer tells you so much</h4>
+        <p class={p}>The stories tell you how much the bird has been handled, and they help you picture it in your own home. If the one being described sounds like your kind of trouble, you have probably found your bird.</p>
 
         <div class="cag-seam" aria-hidden="true"><span class="cag-seam__line"></span><img src="/cag-seam-logo.webp" alt="" width="160" height="53" loading="lazy" /><span class="cag-seam__line"></span></div>
 
         <!-- 7. H2-2 Five places ranked -->
-        <h2 id="places" class={h2}>The 5 Places You Can Buy an African Grey, Ranked by Risk</h2>
-        <p class={p}>Here's the honest ranking, from safest to most dangerous. We put ourselves at the top, but with the receipts to back it up — the point isn't "buy from us," it's "buy from whoever passes the same checks we happily pass." Every source below can, in theory, sell you a wonderful bird; what changes from top to bottom is how likely you are to end up documented and protected instead of scammed.</p>
+        <h2 id="places" class={h2}>The 5 Places You Can Buy an African Grey, Ranked by a Breeder</h2>
+        <p class={p}>This is our own order of preference. We are breeders, so it will not surprise you that we put breeders first, but we have met happy Greys from every one of these places. What changes as you go down the list is how much you will know about the bird on day one.</p>
 
         <figure class="m-0 my-6">
-          <img src={igRank.src} srcset={igRank.srcset} sizes={igRank.sizes} width="1200" height="655" loading="lazy" decoding="async" class="w-full rounded-2xl border border-stone-200" alt="The five safest places to buy an African Grey ranked from lowest to highest risk: licensed breeder and rescue lowest, bird expo and pet store medium, online marketplace highest" title="5 places to buy an African Grey, ranked by risk | C.A.Gs" />
-          <figcaption class={figc}>The five buying sources, ranked from lowest risk to highest.</figcaption>
+          <img src={igRank.src} srcset={igRank.srcset} sizes={igRank.sizes} width="1200" height="655" loading="lazy" decoding="async" class="w-full rounded-2xl border border-stone-200" alt="Five places to buy an African Grey ranked by a breeder: family breeder, parrot rescue, bird expo, pet store and online listing" title="5 places to buy an African Grey | C.A.Gs" />
+          <figcaption class={figc}>The five sources, in our order.</figcaption>
         </figure>
 
-        <ComparisonTable columns={sourceCols} rows={sourceRows} verdict="A licensed breeder and a documented rescue sit at the safe end; an anonymous online marketplace sits at the dangerous end. Everything in between comes down to how much you can verify before you pay." />
+        <ComparisonTable columns={sourceCols} rows={sourceRows} verdict="A family breeder or a good rescue will tell you the most about your bird, and both are still there when you have a question next year." />
 
-        <h3 class={h3}>1. Licensed Breeder — the Lowest-Risk Source</h3>
-        <p class={p}>A reputable, USDA-licensed breeder is the safest place to buy an African Grey, full stop. You get a bird raised by someone who is legally accountable, whose birds you can see on live video, and whose paperwork — CITES, DNA, avian-vet certificate — you can verify before a cent changes hands. It isn't the cheapest headline price, but it's the only source where the price, the papers and the support all line up.</p>
-        <h4 class={h4}>What "licensed" actually means (USDA AWA)</h4>
-        <p class={p}>"Licensed" isn't a marketing word. A breeder selling regulated birds is meant to hold a USDA licence under the <a href="https://www.aphis.usda.gov/aphis/ourfocus/animalwelfare" class={lnk} style="color:#b04228" target="_blank" rel="noopener noreferrer">Animal Welfare Act, administered by USDA APHIS ↗</a>, which means an accountable identity, an inspectable facility and a real address behind the sale. We've been licensed since 2014. Ask any seller for their licence; a real one is proud to give it, and a scammer can't.</p>
-        <h5 class={h5}>Breeder note: the paperwork we send home with every chick</h5>
-        <p class={p}>Every Grey that leaves us goes home with the same folder: a PCR DNA-sexing certificate, an avian-vet health certificate, CITES Appendix I captive-bred documentation, a hatch certificate and closed band, and a written health guarantee. That folder is the difference between a companion you can prove is healthy and legal, and a bird you merely hope is. It's also, not coincidentally, exactly what a low-risk source can produce and a high-risk one can't.</p>
+        <h3 class={h3}>1. A Family Breeder — Our First Choice</h3>
+        <p class={p}>You deal with the person who hatched, fed and named the bird. They can tell you its birthday, its parents, its favorite snack and what it did this morning. The price includes the work that makes a Grey easy to live with, and the help carries on after it comes home.</p>
+        <h4 class={h4}>What "USDA licensed" means</h4>
+        <p class={p}>You will see this phrase on breeder websites, ours included. It refers to the federal <a href="https://www.aphis.usda.gov/aphis/ourfocus/animalwelfare" class={lnk} style="color:#b04228" target="_blank" rel="noopener noreferrer">Animal Welfare Act ↗</a>, which sets standards for housing, feeding and vet care. Our family aviary in Midland, Texas is licensed under it.</p>
+        <h5 class={h5}>Breeder note: the folder we send home with every chick</h5>
+        <p class={p}>Inside are the CITES captive-bred certificate, the hatch certificate with the band number, the DNA result, the vet certificate and our written guarantee. We also write down what your bird has been eating, because that is the page you will actually use on the first night.</p>
 
-        <h3 class={h3}>2. Rescue &amp; Adoption — Low Risk, for the Right Owner</h3>
-        <p class={p}>A parrot rescue or adoption is a genuinely low-risk, ethical way to bring home an African Grey, and for an experienced owner it can be the most rewarding of all. Reputable rescues health-check their birds, are honest about history, and charge a modest adoption fee rather than a sale price. The trade-off is the bird itself: a rescue Grey often comes with a past.</p>
+        <h3 class={h3}>2. Rescue &amp; Adoption — For Patient, Experienced Homes</h3>
+        <p class={p}>Parrot rescues look after Greys whose families could no longer keep them, often because of a move or an illness. You pay an adoption fee rather than a full price, and you give a long-lived bird a second chapter.</p>
         <h4 class={h4}>When a rescue Grey is the better choice</h4>
-        <p class={p}>If you've kept parrots before and you're prepared for a bird that may be bonded to one person, nervous of hands, or a feather-plucker working through old stress, a rescue is a wonderful thing to do — you're giving a long-lived bird a second home. For a first-time owner who wants a predictable, socialised start, a hand-raised baby from a breeder is usually the gentler path. Neither is "better"; they suit different homes.</p>
+        <p class={p}>If you have lived with parrots before and enjoy earning trust slowly, this can be the most rewarding route of all. If it is your first parrot, a hand-raised baby is usually easier going. Our <a href="/african-grey-adoption/" class={lnk} style="color:#b04228">African Grey adoption guide</a> explains how adoption works and what to ask.</p>
 
-        <h3 class={h3}>3. Bird Expo — Mixed Risk, Verify on the Day</h3>
-        <p class={p}>Bird expos and avicultural shows sit in the middle. The good news is you meet the seller and the bird in person, which beats any photo. The catch is that an expo compresses a big decision into a loud afternoon, and not every table is a licensed breeder — some are resellers. Treat an expo as a place to <em>meet</em> breeders, not to make an impulse purchase; take the card, run the same checks later, and buy when you've verified, not because the show ends at five.</p>
+        <h3 class={h3}>3. Bird Expo — Great for Meeting Breeders</h3>
+        <p class={p}>Expos are fun. You can see a dozen species in an afternoon and talk to the people who raise them. They are also loud, so a shy bird will not be at its best. We suggest using the day to meet breeders and collect cards, then choosing your bird calmly at home the week after.</p>
 
-        <h3 class={h3}>4. Pet Store — Medium Risk, High Price</h3>
-        <p class={p}>A pet store is usually safer than a random online listing but pricier and shallower than a breeder. You can see the bird, and a good store health-checks its stock — but staff rarely know the bird's hatch history or socialisation, documentation is often thin, and African Greys command $3,000–$5,000 or more at retail. You're paying a premium for convenience and getting less of the paperwork and lifetime support a breeder builds in.</p>
+        <h3 class={h3}>4. Pet Store — Handy, at a Higher Price</h3>
+        <p class={p}>A store lets you see a bird the same day, and some have staff who know parrots well. African Greys usually cost more there, often $3,000–$5,000 or above, and the team may not know much about the bird's first weeks. Ask who raised it and whether you can have their details.</p>
 
-        <h3 class={h3}>5. Online Marketplace &amp; Social Sellers — the Highest Risk</h3>
-        <p class={p}>Anonymous classified listings, Facebook groups and Instagram "aviaries" you can't verify are where the overwhelming majority of African Grey scams live. This is the source the forums are warning each other about. Some legitimate breeders do advertise here — but the platform gives you nothing to verify, so you must do all the checking yourself, and a seller who resists any check is telling you what you need to know.</p>
-        <h4 class={h4}>Why the cheapest listing is the most dangerous</h4>
-        <p class={p}>On a marketplace, the lowest price is bait, not a bargain. A documented, hand-raised African Grey costs more than $1,500 to produce, so a listing well under that is almost always missing the bird, the papers, or both. The cheap number exists to switch off your caution — and once you've wired a deposit for a bird you never verified, there's usually no getting it back.</p>
-        <h5 class={h5}>Example: the $600 "African Grey" math that never adds up</h5>
-        <p class={p}>A "$600 African Grey, shipping included" cannot exist honestly: the DNA test, avian-vet exam, weeks of hand-feeding and CITES paperwork alone cost a real breeder more than that before the bird is even priced. So the $600 is paying for none of it. Either the papers don't exist, the bird was never properly raised, or — most often on marketplaces — there is no bird, just an advance-fee scam collecting "shipping deposits." The math is the tell.</p>
-        <h6 class={h6} style="color:#b04228">Breeder note: what it really costs us to raise one</h6>
-        <p class={p}>Before we ever set a price, a chick has already run up months of hand-feeding, a DNA test, an avian-vet exam and its CITES paperwork. That floor is why we can't — and wouldn't — sell a documented Grey for a marketplace "bargain," and why a listing that undercuts it is undercutting the bird's own health and legality.</p>
+        <h3 class={h3}>5. Online Listings &amp; Social Media — Good for Browsing</h3>
+        <p class={p}>Classifieds and social pages show you what is out there, and plenty of breeders use them to share news. Treat them as a starting point. Once you like a bird, follow the link back to the breeder's own site, where you will find the price, the paperwork and a way to ask questions.</p>
+        <h4 class={h4}>Why African Grey prices differ so much</h4>
+        <p class={p}>Most of the difference is time. A chick needs feeding every few hours at first, then weeks of weaning and daily handling. Add a DNA test, a vet exam and the CITES paperwork, and you can see why a hand-raised Grey costs what it does.</p>
+        <h5 class={h5}>What goes into one hand-raised chick</h5>
+        <p class={p}>Night feeds, warm formula, weighing, first solids, first flights across the living room, and a great deal of talking. By the time a chick is ready to travel, at 12 to 16 weeks, it has had somebody's full attention for months.</p>
+        <h6 class={h6} style="color:#b04228">Breeder note: the part we enjoy most</h6>
+        <p class={p}>Watching each one turn into somebody. Out of a single clutch you might get a clown, a thinker and one who only wants to sit on Teri's shoulder. That is why we like to hear about your home before we suggest a bird.</p>
 
         <div class="cag-seam" aria-hidden="true"><span class="cag-seam__line"></span><img src="/cag-seam-logo.webp" alt="" width="160" height="53" loading="lazy" /><span class="cag-seam__line"></span></div>
 
         <!-- 8. H2-3 Compare sources -->
-        <h2 id="compare" class={h2}>Breeder vs Marketplace vs Rescue vs Pet Store: Side by Side</h2>
-        <p class={p}>If you only look at one thing on this page, make it this comparison. It's the block competitors leave out — most tell you where you <em>can</em> buy without ever telling you how the sources actually stack up on the things that decide whether you're happy in a year: price, scam risk, health record and trust. Read across the row and the safe choice tends to make itself.</p>
+        <h2 id="compare" class={h2}>Breeder vs Rescue vs Expo vs Pet Store: Side by Side</h2>
+        <p class={p}>The table above has all five. If we had to narrow it down for a friend, we would send them to one of these two.</p>
 
         <figure class="m-0 my-6">
-          <img src={igSource.src} srcset={igSource.srcset} sizes={igSource.sizes} width="1200" height="655" loading="lazy" decoding="async" class="w-full rounded-2xl border border-stone-200" alt="Breeder versus online marketplace versus rescue versus pet store compared across price, scam risk, health record and overall trust" title="Where to buy an African Grey — source comparison | C.A.Gs" />
-          <figcaption class={figc}>Where to buy compared — price, scam risk, health record and trust.</figcaption>
+          <img src={igSource.src} srcset={igSource.srcset} sizes={igSource.sizes} width="1200" height="655" loading="lazy" decoding="async" class="w-full rounded-2xl border border-stone-200" alt="Family breeder and parrot rescue side by side: known from hatching, easy for beginners and help for life, or a second home, experienced owners and a lower fee" title="Buying sources side by side | C.A.Gs" />
+          <figcaption class={figc}>Our two favorites, and what each one does best.</figcaption>
         </figure>
 
-        <h3 class={h3}>How to Read This Table as a Buyer</h3>
-        <p class={p}>Don't read down the price column and stop — that's the mistake the marketplace listing is counting on. Read <em>across</em> each row. A low price paired with "very high" scam risk and "rarely any" health record isn't a deal; it's the profile of exactly the loss you're trying to avoid. The row that stays green across all four columns is the one worth paying for.</p>
-        <h4 class={h4}>The column most buyers ignore (post-sale support)</h4>
-        <p class={p}>There's a fifth column the table can't fully show, and it's the one seasoned owners care about most: what happens after the money's sent. A breeder answers your questions in year three when your Grey starts plucking or stops eating; a marketplace seller is unreachable by the time the box arrives. Over a 40–60 year life, that ongoing relationship is worth more than any price difference on day one — and it only exists at the top of the ranking.</p>
+        <h3 class={h3}>How to Choose for Your Own Home</h3>
+        <p class={p}>Start with the column you care about most. If you work full time, help afterwards may matter more than anything else. If you have a vet you love, the health record might. There is no single right answer, only the one that fits your week.</p>
+        <h4 class={h4}>The column people forget: help afterwards</h4>
+        <p class={p}>Every Grey owner has a few puzzling days. The bird goes quiet, or drops a feather, or decides it hates carrots. A quick message to someone who knows that exact bird usually sorts it out, and over 40–60 years you will send more of those than you expect.</p>
 
         <div class="cag-seam" aria-hidden="true"><span class="cag-seam__line"></span><img src="/cag-seam-logo.webp" alt="" width="160" height="53" loading="lazy" /><span class="cag-seam__line"></span></div>
 
-        <!-- 9. H2-4 Identify a reputable breeder -->
-        <h2 id="reputable" class={h2}>How Do You Identify a Reputable African Grey Breeder?</h2>
-        <p class={p}>A reputable breeder isn't defined by a nice website — it's defined by what they'll let you check. Every genuine breeder clears the same five signals without complaint, because they have nothing to hide and everything to gain from an informed buyer. Here's what to look for, and what a risky seller does instead when you ask.</p>
+        <!-- 9. H2-4 A great breeder -->
+        <h2 id="reputable" class={h2}>What Should You Look For in an African Grey Breeder?</h2>
+        <p class={p}>Good breeders tend to be a little obsessed with their birds. These are the five things we would look for if we were buying one ourselves, and how each of them helps you later on.</p>
 
         <figure class="m-0 my-6">
-          <img src={igVerify.src} srcset={igVerify.srcset} sizes={igVerify.sizes} width="1200" height="655" loading="lazy" decoding="async" class="w-full rounded-2xl border border-stone-200" alt="How to spot a reputable African Grey breeder: does a live video call, provides CITES, DNA and vet papers, shows a USDA licence, quotes one fair price, takes a reversible deposit" title="How to spot a reputable African Grey breeder | C.A.Gs" />
-          <figcaption class={figc}>The five-point check a reputable breeder passes without hesitation.</figcaption>
+          <img src={igLook.src} srcset={igLook.srcset} sizes={igLook.sizes} width="1200" height="655" loading="lazy" decoding="async" class="w-full rounded-2xl border border-stone-200" alt="What to look for in an African Grey breeder: home-raised chicks, natural weaning, DNA and vet checks, CITES papers and lasting support" title="What to look for in a breeder | C.A.Gs" />
+          <figcaption class={figc}>Five things we would look for ourselves.</figcaption>
         </figure>
 
-        <ComparisonTable columns={reputableCols} rows={reputableRows} verdict="A reputable breeder makes verification easy; a risky seller makes it awkward. If checking a seller feels like pulling teeth, that resistance is your answer." />
+        <ComparisonTable columns={lookCols} rows={lookRows} verdict="All five come down to time spent with the bird, and that is what you feel when it steps onto your hand." />
 
-        <h3 class={h3}>Will They Do a Live Video Call?</h3>
-        <p class={p}>This is the first and most powerful test, so lead with it. A reputable breeder will happily video-call you with the actual bird in hand — we treat it as a normal part of every sale. If a seller dodges, delays, or only ever sends photos and pre-recorded clips, stop there. Everything else on this list matters, but nothing substitutes for seeing the specific bird, alive, on demand.</p>
+        <h3 class={h3}>Are the Chicks Raised Around People?</h3>
+        <p class={p}>This makes the biggest difference. A chick that is handled every day, by more than one person, grows up relaxed. Ask where the birds spend their time. In our house the answer is the living room, mostly, and occasionally the laundry basket.</p>
 
-        <h3 class={h3}>Do They Provide Health Testing &amp; DNA Paperwork?</h3>
-        <p class={p}>A genuine breeder tests and documents, and hands you the proof. That means a PCR DNA-sexing certificate that tells you for certain whether your Grey is male or female, and a real avian-vet examination — not a glance, but a wellness check by a qualified avian vet. If the "paperwork" is always arriving after payment, it usually never arrives at all.</p>
+        <h3 class={h3}>What Health Checks Do the Birds Have?</h3>
+        <p class={p}>Each of our Greys sees an avian vet before it travels, and is screened for PBFD and Polyomavirus. You receive the results with the bird, so your own vet can pick up where ours left off.</p>
         <h4 class={h4}>PCR DNA Sexing and the Avian-Vet Exam</h4>
-        <p class={p}>Two documents do the heavy lifting here. A PCR DNA test settles your Grey's sex with certainty rather than a guess, and an avian-vet certificate records a genuine physical exam by a qualified vet. A breeder who provides both unprompted is showing you the testing a cheap seller quietly skips.</p>
-        <h5 class={h5}>Phone the vet on the certificate before you pay</h5>
-        <p class={p}>The certificate is only as good as the vet behind it, so call them. A legitimate breeder will gladly give you the clinic's number and encourage the check; a forged certificate falls apart the moment a real practice says they've never seen the bird.</p>
-        <h6 class={h6} style="color:#b04228">Citation: the Association of Avian Veterinarians on pre-purchase exams</h6>
-        <p class={p}>A pre-purchase or new-bird veterinary exam is standard best practice, and the <a href="https://www.aav.org/" class={lnk} style="color:#b04228" target="_blank" rel="noopener noreferrer">Association of Avian Veterinarians ↗</a> maintains the professional standards behind it. A breeder who works with a real avian vet — and lets you phone that vet to confirm the certificate — is showing you the single clearest sign of a legitimate operation.</p>
+        <p class={p}>Male and female African Greys look the same, so a small lab test settles it. The vet exam covers weight, feathers, eyes, beak and breathing. Together they tell you who your bird is and how it is doing.</p>
+        <h5 class={h5}>Plan a first checkup at home</h5>
+        <p class={p}>Book your own vet for the first few days. It is a calm, short appointment, your bird gets a baseline weight on file, and you meet the person who will look after it for years.</p>
+        <h6 class={h6} style="color:#b04228">Citation: finding an avian vet near you</h6>
+        <p class={p}>The <a href="https://www.aav.org/" class={lnk} style="color:#b04228" target="_blank" rel="noopener noreferrer">Association of Avian Veterinarians ↗</a> has a directory you can search by location. It is worth doing before your bird arrives, since not every clinic sees parrots.</p>
 
-        <h3 class={h3}>Can They Show CITES &amp; Captive-Bred Documentation?</h3>
-        <p class={p}>Because the African Grey is CITES Appendix I, captive-bred documentation isn't optional paperwork — it's what makes owning and transporting the bird legal. A reputable breeder provides it as a matter of course; a seller who can't, or who gets vague when you ask about origin, is exposing you to a bird that may be undocumented or wild-caught.</p>
-        <h4 class={h4}>What the Captive-Bred Papers Actually Prove</h4>
-        <p class={p}>The documentation traces your bird to a captive breeding source rather than the wild, which is what keeps ownership and interstate transport legal. It's the paper equivalent of a clean title on a car — easy to overlook until it's missing, at which point it's the only thing that matters.</p>
-        <h5 class={h5}>Why "origin unknown" is never acceptable for an African Grey</h5>
-        <p class={p}>If a seller can't say where a Grey came from, assume the worst, because on an Appendix I species "origin unknown" is a legal and ethical dead end. A reputable breeder always knows — and can show — a bird's captive-bred lineage.</p>
-        <h6 class={h6} style="color:#b04228">Breeder note: what CITES Appendix I means for you (captive-bred is legal)</h6>
-        <p class={p}>African Greys were uplisted to <strong>CITES Appendix I</strong> in 2017, and the <a href="https://cites.org/eng/app/appendices.php" class={lnk} style="color:#b04228" target="_blank" rel="noopener noreferrer">CITES appendices ↗</a> set the framework. That does <em>not</em> make owning one illegal — a captive-bred bird with proper documentation is entirely legal to own and transfer within the USA. It simply means the paperwork is essential, and any seller who treats it as an afterthought is a seller to avoid.</p>
+        <h3 class={h3}>Which CITES &amp; Captive-Bred Papers Come With the Bird?</h3>
+        <p class={p}>African Greys have a special listing under an international wildlife agreement called CITES, so each captive-bred bird has a certificate that says where it was hatched. Our <a href="/cites-african-grey-documentation/" class={lnk} style="color:#b04228">CITES paperwork guide</a> shows you what each page looks like.</p>
+        <h4 class={h4}>What the Captive-Bred Papers Tell You</h4>
+        <p class={p}>They show that your Grey was hatched in the United States, when, and which band it wears. You will use them when you move, travel or change vets, so keep them somewhere easy to find.</p>
+        <h5 class={h5}>The little ring on your bird's leg</h5>
+        <p class={p}>That closed band goes on when the chick is tiny and stays for life. Its number matches the certificates. It is the closest thing a parrot has to a passport.</p>
+        <h6 class={h6} style="color:#b04228">Breeder note: is it legal to own an African Grey?</h6>
+        <p class={p}>Yes. African Greys moved to <strong>CITES Appendix I</strong> in 2017, as the <a href="https://cites.org/eng/app/appendices.php" class={lnk} style="color:#b04228" target="_blank" rel="noopener noreferrer">CITES appendices ↗</a> show, and a captive-bred bird with its papers is legal to own in the United States. A few states and cities have their own rules on top, so have a quick look at yours.</p>
 
-        <h3 class={h3}>Is Their Pricing Transparent, With Real Reviews?</h3>
-        <p class={p}>A reputable breeder quotes one fair, fixed figure and can point to real, verifiable reviews or references. Watch for the opposite pattern: a headline price that's suspiciously low, then "fees" for shipping, crates or paperwork that inflate it — or a wall of reviews that all sound identical and can't be traced to real buyers. Honest pricing and traceable reputation travel together.</p>
-        <h4 class={h4}>Reading Prices and Reviews Together</h4>
-        <p class={p}>Price and reputation are best read as a pair. An honest figure backed by traceable reviews is reassuring; a bargain figure propped up by identical, unverifiable testimonials is the opposite. Treat a price that seems too good, and reviews that seem too perfect, as the same warning wearing two hats.</p>
-        <h5 class={h5}>What an honest price range looks like ($1,700–$3,500)</h5>
-        <p class={p}>For context, a documented, hand-raised Congo runs $1,700 for a tame adult up to $2,500 for a baby, and a Timneh $1,500–$1,600 — the honest band we <a href="/blog/african-grey-parrot-price-what-you-get/" class={lnk} style="color:#b04228">break down in our price guide</a>. A figure sitting comfortably in that range, quoted plainly and inclusive of the papers, is a good sign. A figure far below it is the loudest red flag there is, which is exactly where the next section starts.</p>
+        <h3 class={h3}>Are the Price and the Extras Clear?</h3>
+        <p class={p}>You should be able to see what a bird costs and what that covers without asking twice. We put the price on every card, and the paperwork, health checks and guarantee are part of it. Delivery is the only addition.</p>
+        <h4 class={h4}>What a Hand-Raised Grey Costs</h4>
+        <p class={p}>Our Congos start at $1,700 for an adult, with babies at $2,300–$2,500. Timnehs are $1,500–$1,600, and our companion pair is $3,500 together.</p>
+        <h5 class={h5}>Where the money goes</h5>
+        <p class={p}>If you are curious, our <a href="/blog/african-grey-parrot-price-what-you-get/" class={lnk} style="color:#b04228">African Grey price guide</a> breaks it down line by line, including what to budget for the first year.</p>
 
-        <Callout variant="tip" title="Verify the breeder even when the birds look perfect">
-          <p>The best-looking listings can be the most dangerous, because scammers steal real breeders' photos. Never let good photos replace the live video call and the paperwork. Run all five checks every time — a genuine breeder will thank you for it.</p>
+        <Callout variant="tip" title="Not sure which bird would suit you?">
+          <p>Tell us three things: who lives at home, how much noise you enjoy, and what you would love your Grey to do. Mark and Teri will suggest one or two birds and explain why.</p>
         </Callout>
 
         <div class="cag-seam" aria-hidden="true"><span class="cag-seam__line"></span><img src="/cag-seam-logo.webp" alt="" width="160" height="53" loading="lazy" /><span class="cag-seam__line"></span></div>
 
         <!-- 10. MIDDLE special element — decision tree -->
         <div class="mt-2">
-          <DecisionTree question="Should You Buy From This Seller?" branches={sellerBranches} headingLevel="h2" />
+          <DecisionTree question="Which Source Is Right for You?" branches={sourceBranches} headingLevel="h2" />
         </div>
 
         <div class="cag-seam" aria-hidden="true"><span class="cag-seam__line"></span><img src="/cag-seam-logo.webp" alt="" width="160" height="53" loading="lazy" /><span class="cag-seam__line"></span></div>
 
-        <!-- 11. H2-5 Red flags -->
-        <h2 id="redflags" class={h2}>Red Flags That Mean Walk Away</h2>
-        <p class={p}>Some warning signs are worth memorising, because they show up in almost every African Grey scam. Any single one of these is a reason to slow down; two or more together is a reason to close the tab. We won't make jokes in this section — this is the part that protects your money, and the con only works while you're excited enough to skip the obvious.</p>
+        <!-- 11. H2-5 Questions -->
+        <h2 id="questions" class={h2}>What Should You Ask Before You Choose a Bird?</h2>
+        <p class={p}>The best questions are about daily life. They are easy to ask, fun to answer, and they help you get ready. Copy these into your first message if you like.</p>
 
         <figure class="m-0 my-6">
-          <img src={igFlags.src} srcset={igFlags.srcset} sizes={igFlags.sizes} width="1200" height="655" loading="lazy" decoding="async" class="w-full rounded-2xl border border-stone-200" alt="African Grey buyer red flags to walk away from: too-low price, no CITES DNA or vet paperwork, no live video call, wire gift-card or crypto payment, and high-pressure urgency" title="African Grey red flags: walk away | C.A.Gs" />
-          <figcaption class={figc}>The red flags that mean walk away — before you pay anyone.</figcaption>
+          <img src={igAsk.src} srcset={igAsk.srcset} sizes={igAsk.sizes} width="1200" height="655" loading="lazy" decoding="async" class="w-full rounded-2xl border border-stone-200" alt="Questions to ask about an African Grey: what does it eat, who handles it, what makes it step up, which sounds it makes, when will it be weaned" title="Questions to ask about an African Grey | C.A.Gs" />
+          <figcaption class={figc}>Five questions worth sending about any bird you like.</figcaption>
         </figure>
 
-        <ComparisonTable columns={["Red flag", "What it usually means"]} rows={flagRows} verdict="Any one of these is a reason to pause. Two or more is a scam in progress — keep your money and move on." />
+        <ComparisonTable columns={["Ask this", "How it helps"]} rows={askRows} verdict="Write the answers down. They become your bird's first-week plan." />
 
-        <h3 class={h3}>The Five Warning Signs, in Detail</h3>
-        <p class={p}>Each of these deserves a closer look, because scammers rely on you recognising none of them until the money's gone. Read them once now and they'll jump out at you the next time a listing feels too good to be true.</p>
-        <h4 class={h4}>Price Far Below Market</h4>
-        <p class={p}>A price well under the $1,700 floor is the most common bait in the trade. A legitimate, documented, hand-raised African Grey simply costs more than that to produce, so a bargain listing isn't generosity — it's the hook. The gap between the "deal" and the real price is precisely the testing, papers and weaning that were skipped, or the bird that was never there.</p>
+        <h3 class={h3}>How to Use the Answers</h3>
+        <p class={p}>Each answer turns into something you can do before your Grey arrives, so that its first day feels familiar.</p>
+        <h4 class={h4}>Food and Routine</h4>
+        <p class={p}>Buy the same pellets and the same fresh foods it already eats. Keep bedtime the same for the first week, too. You can introduce new things once it has settled.</p>
+        <h4 class={h4}>People and Handling</h4>
+        <p class={p}>If your bird is used to one person, let one person start. If it has been passed around a busy family, it will probably be happy to meet everyone by dinner.</p>
+        <h4 class={h4}>Sounds and First Words</h4>
+        <p class={p}>Repeat what it already says. It is the quickest way to start a conversation, and Greys seem to enjoy being understood.</p>
+        <h5 class={h5}>Most Greys start talking later than you think</h5>
+        <p class={p}>Many begin somewhere between six months and two years. Until then you will hear muttering, whistling and some very good impressions of your phone.</p>
+        <h6 class={h6} style="color:#b04228">Citation: the grey parrot at a glance</h6>
+        <p class={p}>For a short, reliable overview of the species, the <a href="https://parrots.org/encyclopedia/grey-parrot/" class={lnk} style="color:#b04228" target="_blank" rel="noopener noreferrer">World Parrot Trust profile ↗</a> is a good read while you wait.</p>
 
-        <h4 class={h4}>No Paperwork or Vet Records</h4>
-        <p class={p}>If a seller can't produce CITES documentation, a DNA certificate and an avian-vet record before you pay, treat the bird as undocumented — because that's what it is. "Papers coming later" is the single most reliable phrase in a bird scam. Real documentation exists before the sale; a promise of documentation after payment is a promise scammers make and never keep.</p>
-
-        <h4 class={h4}>Crypto, Gift-Card or Wire-Only Payment</h4>
-        <p class={p}>The payment method is often the clearest tell of all. Scammers insist on wire transfers, gift cards or cryptocurrency for one reason: those payments are irreversible, so once you've sent the money it's gone. A legitimate breeder takes a payment you can dispute and reverse. Anyone who <em>only</em> accepts irreversible methods is choosing the one option that leaves you no recourse.</p>
-        <h5 class={h5}>Reversible payment is your only real safety net</h5>
-        <p class={p}>A payment you can dispute is the difference between a bad experience and an unrecoverable loss. Insist on one, and a scammer's favourite tools — wire, gift cards, crypto — lose their power entirely.</p>
-        <h6 class={h6} style="color:#b04228">Citation: the FTC on reversible vs irreversible payments</h6>
-        <p class={p}>Consumer-protection guidance is blunt on this point. As <a href="https://consumer.ftc.gov/consumer-alerts/2024/12/getting-pet-avoid-scams" class={lnk} style="color:#b04228" target="_blank" rel="noopener noreferrer">the FTC's advice on avoiding pet scams ↗</a> spells out, demands for wire transfers, gift cards or crypto are a defining signature of pet-purchase fraud, and the <a href="https://www.bbb.org/scamtracker" class={lnk} style="color:#b04228" target="_blank" rel="noopener noreferrer">Better Business Bureau's scam tracker ↗</a> logs these advance-fee pet cons by the thousand. Use a reversible method, every time.</p>
-
-        <h4 class={h4}>Urgency &amp; Pressure Tactics</h4>
-        <p class={p}>"Another buyer is deciding tonight." "I need the deposit in the next hour to hold her." Manufactured urgency exists to stop you running the checks in this guide. A real breeder understands that a 40–60 year commitment deserves a few days' thought and will hold a reasonable, reversible deposit without drama. If someone is rushing you, they're rushing you past the very step that would expose them.</p>
+        <h4 class={h4}>Timing and Travel</h4>
+        <p class={p}>Ask when the bird will be weaned and pick a quiet week. A long weekend at home is ideal. Avoid the holidays if your house fills up with visitors.</p>
 
         <MythFact
-          myth="If the seller has lots of photos and a professional-looking website, the bird must be real and it's safe to pay."
-          fact="Photos and slick sites are the easiest things to fake — scammers routinely steal real breeders' images. Legitimacy is proven by a live video call, verifiable paperwork and a reversible payment, not by how polished the listing looks. Verify the seller, not the screenshots." />
+          myth="You have to find a breeder in your own town to get a good African Grey."
+          fact="Very few towns have one. Most Greys travel to their new homes, and a healthy, weaned bird copes well with a short flight. What matters is how it was raised before that." />
 
         <div class="cag-seam" aria-hidden="true"><span class="cag-seam__line"></span><img src="/cag-seam-logo.webp" alt="" width="160" height="53" loading="lazy" /><span class="cag-seam__line"></span></div>
 
         <!-- 12. H2-6 Why C.A.Gs -->
-        <h2 id="why" class={h2}>Why Buyers Choose C.A.Gs (and How We Rank Ourselves Honestly)</h2>
-        <p class={p}>We put ourselves at the top of the ranking, so it's only fair we show our work. Here at C.A.Gs, we're not the cheapest listing you'll find and we'd never pretend to be — we're the source that passes every check in this guide, because we built the aviary around exactly those checks. Most of our buyers reach us after a scare somewhere else, wanting a bird they can verify, and here's what that looks like.</p>
+        <h2 id="why" class={h2}>Why Do Families Choose C.A.Gs?</h2>
+        <p class={p}>Mostly, they tell us, because we answer. We are Mark and Teri Benjamin, and we raise Congo and Timneh African Greys in our own home in Midland, Texas. When you write to us you get one of us, and we will know which bird you mean.</p>
 
         <figure class="m-0 my-6">
-          <img src={igTrust.src} srcset={igTrust.srcset} sizes={igTrust.sizes} width="1200" height="900" loading="lazy" decoding="async" class="w-full rounded-2xl border border-stone-200" alt="Mark and Teri Benjamin with a hand-raised Congo African Grey at C.A.Gs in Midland, Texas — a verifiable, USDA-licensed breeder" title="Why buyers choose C.A.Gs | C.A.Gs" />
-          <figcaption class={figc}>A verifiable, USDA-licensed breeder — real people, real birds, real paperwork.</figcaption>
+          <img src={igTrust.src} srcset={igTrust.srcset} sizes={igTrust.sizes} width="1200" height="900" loading="lazy" decoding="async" class="w-full rounded-2xl border border-stone-200" alt="A hand-raised Congo African Grey taking food from a spoon at the C.A.Gs family aviary in Midland, Texas" title="Feeding time at C.A.Gs | C.A.Gs" />
+          <figcaption class={figc}>Feeding time. The spoon is not negotiable.</figcaption>
         </figure>
 
         <h3 class={h3}>Health Testing &amp; a Written Guarantee</h3>
-        <p class={p}>Every C.A.Gs Grey is PCR DNA-sexed, examined by an avian vet, and screened for the diseases that matter, then sent home with a written health guarantee and the certificates to match. You're not hoping the bird is healthy; you're holding the paperwork that proves it — and you're welcome to call the vet on the certificate to confirm every word before you commit.</p>
+        <p class={p}>Every Grey is DNA-sexed, screened and examined by an avian vet before it leaves. It comes with a 3-day written health guarantee, and our <a href="/african-grey-parrot-health-guarantee/" class={lnk} style="color:#b04228">health guarantee page</a> has the full terms.</p>
 
-        <h3 class={h3}>Hand-Raising &amp; Socialisation</h3>
-        <p class={p}>Our birds are hand-raised in our home in Midland, Texas — fed, handled and gentled every day from hatching — so they arrive bonded to people and ready to learn. That daily work is the whole reason a well-raised Grey is calm on your hand and quick to <a href="/blog/african-grey-parrot-training/" class={lnk} style="color:#b04228">start training and talking</a>, and it's the one thing a marketplace flipper can't fake with a stolen photo.</p>
+        <h3 class={h3}>Hand-Raising &amp; Socialization</h3>
+        <p class={p}>Our chicks are fed, held and talked to every day from hatching. That is why they are quick to step up, and why <a href="/blog/african-grey-parrot-training/" class={lnk} style="color:#b04228">training</a> tends to go smoothly from the first week.</p>
 
-        <h3 class={h3}>Lifetime Breeder Support + Nationwide Shipping</h3>
-        <p class={p}>When you buy from us, the relationship doesn't end at the airport. We answer questions for the life of the bird — the plucking scare in year three, the diet question in year eight — and we ship nationwide on IATA-compliant flights, $185 to your nearest airport or $350 home delivery. That combination of verifiable documentation and a breeder who stays reachable is exactly what the top of the ranking is supposed to mean.</p>
+        <h3 class={h3}>Lifetime Support + Nationwide Shipping</h3>
+        <p class={p}>Your bird can fly to your nearest major airport for $185 or come to your door for $350. After that, we are a message away for as long as you have your Grey.</p>
         <h4 class={h4}>What "Lifetime Support" Means in Practice</h4>
-        <p class={p}>It means you have a number to call for the next four decades, not just until the sale clears. New Grey owners hit the same milestones — the first moult, the first tantrum, the first vet scare — and having the breeder who raised the bird on the other end of the line is worth more than any discount.</p>
-        <h5 class={h5}>Shipping that's safe, tracked and IATA-compliant</h5>
-        <p class={p}>Distance rarely needs to decide this purchase. Our birds travel on IATA-compliant Delta, United or American flights — $185 to your nearest airport or $350 home — crated, monitored and documented the whole way, so a verifiable breeder a few states away is still the safer choice.</p>
-        <h6 class={h6} style="color:#b04228">Breeder note: the buyers who came to us after nearly losing a deposit</h6>
-        <p class={p}>We hear the same story constantly: a "$700 African Grey" on a marketplace, a seller pushing gift cards, a knot in the stomach — and a search that finally led somewhere they could verify. It's why this whole page exists. We'd genuinely rather you ran every check in this guide on <em>us</em> and bought with total confidence than sent a hopeful deposit to someone who couldn't pass a single one.</p>
+        <p class={p}>The first molt. The first bath that soaks the kitchen. The day it learns the smoke-alarm sound. Send us a message and we will tell you what worked for us.</p>
+        <h5 class={h5}>How your bird travels</h5>
+        <p class={p}>Our Greys fly with Delta, United or American in carriers that meet the <a href="https://www.iata.org/en/programs/cargo/live-animals/" class={lnk} style="color:#b04228" target="_blank" rel="noopener noreferrer">IATA Live Animals Regulations ↗</a>. We check the weather at both ends and tell you when to expect your bird.</p>
+        <h6 class={h6} style="color:#b04228">Breeder note: the message we wait for</h6>
+        <p class={p}>It usually comes the same evening: a photo of the bird on its new perch, and a line saying it has already eaten. We never get tired of those.</p>
 
         <BreederNote>
-          <p>If you remember one line from this page, make it this: you're not choosing a bird, you're choosing a source you can verify. Run the live-video and paperwork checks on every seller — including us — and buy from whoever passes without flinching. The right African Grey from the right source is a 40–60 year joy; the wrong one from the wrong source is a heartbreak you can avoid with five minutes of questions.</p>
+          <p>If you remember one thing from this page, choose the person as carefully as you choose the bird. Find someone who loves telling you about it, ask them everything, and take your time. The right African Grey is worth a week or two of thinking.</p>
         </BreederNote>
 
         <div class="cag-seam" aria-hidden="true"><span class="cag-seam__line"></span><img src="/cag-seam-logo.webp" alt="" width="160" height="53" loading="lazy" /><span class="cag-seam__line"></span></div>
 
         <!-- 13. BOTTOM conversion — available birds -->
         <h2 id="available" class={h2}>See Our Available Hand-Raised Greys</h2>
-        <p class={p}>Here are the African Greys available now — each one hand-raised in Midland, Texas, PCR DNA-sexed, vet-checked and CITES-documented, at one fair, fixed price with nothing hidden behind it. Every card shows exactly what you'd verify on a live call before reserving with a $200 deposit.</p>
+        <p class={p}>These are the African Greys we have at home now, each one hand-raised in Midland, Texas, DNA-sexed and vet-checked. The price on the card includes the papers and the guarantee, and a $200 deposit holds the one you like.</p>
         <div class="grid sm:grid-cols-2 gap-5 mt-2">
           {birds.map((b) => (
             <BirdCard
@@ -512,11 +509,11 @@ const figc = "block text-center text-sm text-stone-600 mt-2";
           ))}
         </div>
         <div class="bg-white rounded-2xl border border-stone-200 p-6 text-center mt-6 mb-2">
-          <p class="font-lora font-bold text-2xl mb-2 text-logo-dark">Want to verify us before you commit?</p>
+          <p class="font-lora font-bold text-2xl mb-2 text-logo-dark">Have your eye on one of them?</p>
           <p class="text-stone-600 mb-1">Ships nationwide · $185 airport · $350 home</p>
           <p class="text-stone-500 text-sm mb-5">IATA-compliant transport · Delta / United / American · IATA LAR</p>
           <a href="/available/" class="inline-block bg-clay text-white font-sora font-semibold px-7 py-3 mr-2" style="border-radius:50px">See all available African Greys</a>
-          <a href="/contact-us/" class="inline-block font-sora font-semibold px-7 py-3 underline" style="color:#b04228">Book a live video call</a>
+          <a href="/contact-us/" class="inline-block font-sora font-semibold px-7 py-3 underline" style="color:#b04228">Ask about a bird</a>
         </div>
 
         <p class="font-lora italic text-stone-600 text-center mt-8 mb-0">— Written by Mark &amp; Teri Benjamin, the breeders behind C.A.Gs · USDA-licensed African Grey aviary, Midland, TX</p>

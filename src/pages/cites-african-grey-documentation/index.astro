@@ -24,7 +24,7 @@ const jumpSections = [
   { id: 'is-it-legal',               label: 'Is It Legal?',  part: 1 },
   { id: 'documents',                 label: 'The 4 Docs',    part: 2 },
   { id: 'domestic-vs-international', label: 'Permits',       part: 2 },
-  { id: 'verify',                    label: 'Verify Us',     part: 3 },
+  { id: 'verify',                    label: 'Reading Papers',     part: 3 },
   { id: 'faq',                       label: 'FAQ',           part: 3 },
   { id: 'eggs-pairs',                label: 'Eggs & Pairs',  part: 3 },
   { id: 'contact',                   label: 'Ask Us',        part: 3 },
@@ -32,7 +32,7 @@ const jumpSections = [
 const jumpPartNames = {
   1: 'CITES Explained',
   2: 'Your Papers',
-  3: 'Verify & Ask',
+  3: 'Read & Ask',
 };
 
 // ─── FAQ (PAA-sourced: current page + competitor union + Google PAA) — mirrored into FAQPage schema ───
@@ -47,10 +47,10 @@ const faqs = [
     a: "A federal CITES export or import permit is only required when a bird crosses an international border — it is not needed for an intrastate or interstate sale of a captive-bred bird inside the United States.\n\nThat said, some states have their own permit or record rules, and your Grey will travel for vet visits, moves and shipping over a 40-to-60-year life.\n\nThat is why we provide the full captive-bred certificate, hatch certificate and closed-band record with every bird regardless of where you live — the documentation protects you in every scenario." },
   { q: "Can I travel internationally with my African Grey parrot?",
     a: "Taking an African Grey across a national border requires a CITES export permit from the United States and an import permit from the destination country, because Appendix I covers personal as well as commercial movement.\n\nContact USDA APHIS Wildlife Services and the U.S. Fish & Wildlife Service for current export requirements well before you travel, and confirm the destination's own rules — some countries restrict or ban parrot import outright.\n\nThis is separate from the domestic ownership paperwork that travels with every Grey we sell." },
-  { q: "How do I verify a breeder is selling legitimately CITES-documented African Greys?",
-    a: "Ask for three things before any money changes hands: a verifiable USDA Animal Welfare Act license number you can check at aphis.usda.gov; a CITES captive-bred certificate for the exact bird you are reserving, not a generic letter; and the name of the avian veterinarian who issued its health certificate.\n\nA legitimate breeder produces all three willingly. If a seller says documentation 'comes after payment,' cannot name their vet, or offers a price far below the market floor, treat it as a red flag and read our guide to avoiding African Grey scams first." },
-  { q: "What happens if I buy an African Grey without CITES documentation?",
-    a: "An undocumented African Grey leaves you legally exposed.\n\nWildlife enforcement agencies such as the U.S. Fish & Wildlife Service can seize a bird whose captive-bred origin cannot be proven, and if the bird turns out to be wild-caught you could face penalties under the Lacey Act.\n\nEven an honest buyer struggles to prove good faith without papers. The fix is simple: demand the CITES captive-bred certificate, hatch certificate and closed-band record before you pay, every time." },
+  { q: "How do I read my African Grey's CITES papers?",
+    a: "Start with the closed-band number. The number on your bird's leg is the one printed on its hatch certificate, and the captive-bred certificate names the same bird.\n\nThe DNA result then tells you male or female, and the vet certificate shows the exam date. Keep all of it together in one folder, and take a photo of each page for your phone.\n\nIf anything on the page is unclear, ask us. We are happy to go through it with you line by line." },
+  { q: "Why does captive-bred paperwork matter so much?",
+    a: "It shows your Grey was hatched here in the United States, which is what makes it lawful to keep and to pass on.\n\nThe U.S. Fish & Wildlife Service can ask for proof of origin, and a bird with its captive-bred certificate, hatch certificate and closed-band record answers that question straight away.\n\nIt is also simply useful: vets, insurers, boarding homes and airlines all ask for parts of the same file." },
   { q: "Are African Grey parrots endangered, and does buying one harm wild flocks?",
     a: "Wild African Grey populations are listed as Endangered on the IUCN Red List, driven by habitat loss and decades of trapping for the pet trade — which is exactly why the species was uplisted to CITES Appendix I.\n\nA documented captive-bred bird does the opposite of harm: every captive-bred sale removes a unit of demand that might otherwise fund poaching.\n\nChoosing a closed-banded, CITES-documented Grey from a USDA-licensed aviary touches no wild bird and supports the conservation intent behind the Appendix I listing." },
 ];
@@ -99,7 +99,7 @@ const articleSchema = {
 const docs = [
   { tag: "DOC 1", title: "CITES Appendix I Captive-Bred Certificate",
     body: "Issued from our USDA-registered aviary, this confirms your bird was hatched in captivity in the United States from captive parents — not imported from Africa. It is the primary proof that your Grey is the legal, captive-bred kind.",
-    foot: "Protects you from: seizure and any liability for wild-caught trafficking." },
+    foot: "Why it matters: shows your bird was hatched here in the USA." },
   { tag: "DOC 2", title: "Hatch Certificate + Closed-Band Number",
     body: "Records the hatch date and the seamless closed leg-band number we slip onto each chick in its first weeks. Because that band cannot be fitted to an adult, it is tamper-evident, lifelong proof of where and when the bird was hatched.",
     foot: "Why it matters: physically ties the specific bird to its paperwork." },
@@ -111,16 +111,16 @@ const docs = [
     foot: "Required for: interstate transport, airline shipping and your new bird's lifelong health file." },
 ];
 
-// ─── Verify-the-breeder steps ───
-const verifySteps = [
-  { n: 1, t: "Ask for the USDA AWA license number",
-    d: "Go to aphis.usda.gov and use the Animal Care search to confirm the license is valid and active, and that it matches the breeder's name and facility. Ours is available on request before you pay anything." },
-  { n: 2, t: "Request the CITES certificate before payment",
-    d: "Ask to see the captive-bred certificate for the exact bird you are reserving — not a generic aviary letter. A legitimate breeder can show you the documentation practice before a single dollar moves." },
-  { n: 3, t: "Verify the avian veterinarian",
-    d: "Ask for the name and practice of the vet who issues the health certificates, then call to confirm they work with that breeder. It takes two minutes and tells you a great deal." },
-  { n: 4, t: "Never accept 'papers come after payment'",
-    d: "CITES documentation and health certificates are issued before a sale, never after. 'I'll send the papers once you pay' almost always means the papers do not exist. Documentation readiness at the time of sale is non-negotiable." },
+// ─── Reading-the-papers steps ───
+const paperSteps = [
+  { n: 1, t: "Match the band to the hatch certificate",
+    d: "The number on your bird's closed band is written on its hatch certificate, next to the hatch date. That one number ties the whole file together." },
+  { n: 2, t: "Find your bird on the captive-bred certificate",
+    d: "This is the page that shows your Grey was hatched in the United States from captive parents. Each certificate is for one named bird." },
+  { n: 3, t: "Read the vet certificate",
+    d: "It shows the exam date and the screening results, including PBFD and Polyomavirus. Hand a copy to your own avian vet at the first visit so the file carries on from there." },
+  { n: 4, t: "Keep the DNA result with the rest",
+    d: "Males and females look the same, so the lab certificate is the page that settles it. It also helps if you ever add a second Grey." },
 ];
 ---
 
@@ -198,7 +198,7 @@ const verifySteps = [
         { stat: "Banned",   label: "Wild-Caught Trade",   body: "Appendix I bans commercial international trade in wild-caught African Greys — captive-bred birds are the only legal option." },
         { stat: "4 Docs",   label: "Travel With Each Bird", body: "CITES captive-bred certificate, hatch certificate, PCR DNA sexing certificate, and an avian-vet health certificate." },
         { stat: "Closed",   label: "Tamper-Evident Band", body: "A seamless closed leg-band, slipped on as a chick, is the physical proof a bird was aviary-hatched, not poached." },
-        { stat: "USDA",     label: "AWA Licensed",        body: "We hold a verifiable USDA Animal Welfare Act license you can check before you pay anything." },
+        { stat: "USDA",     label: "AWA Licensed",        body: "Our Midland, Texas family aviary is licensed under the federal Animal Welfare Act." },
         { stat: "No Permit", label: "For Domestic Sale",  body: "No federal CITES permit is needed for an intrastate or interstate sale of a captive-bred bird — only for crossing a border." },
         { stat: "Endang.",  label: "In the Wild (IUCN)",  body: "Wild African Greys are Endangered, so buying documented captive-bred protects both you and the species." },
       ]}
@@ -237,12 +237,12 @@ const verifySteps = [
                 <span class="font-sora text-xs font-bold uppercase tracking-[0.12em] text-clay">Part Two</span>
                 <span class="h-px flex-1 bg-black/[0.08]"></span>
               </div>
-              <p class="font-lora mb-3 text-lg font-semibold italic text-green">Your papers &amp; how to verify</p>
+              <p class="font-lora mb-3 text-lg font-semibold italic text-green">Your papers &amp; how to read them</p>
               <ol class="space-y-0">
                 {[
                   { n: 4, t: "Which Documents Come With Every C.A.Gs Grey?", href: "#documents" },
                   { n: 5, t: "Domestic Transfer vs International Export — What's Needed?", href: "#domestic-vs-international" },
-                  { n: 6, t: "How Do You Verify a Breeder Is CITES Compliant?", href: "#verify" },
+                  { n: 6, t: "How Do You Read Your African Grey's CITES Papers?", href: "#verify" },
                   { n: 7, t: "CITES & African Grey Ownership — Your Questions", href: "#faq" },
                   { n: 8, t: "Do African Grey Eggs and Breeding Pairs Carry CITES Documentation?", href: "#eggs-pairs" },
                 ].map((it) => (
@@ -313,9 +313,9 @@ const verifySteps = [
           <p>Every African Grey lawfully available in the USA today is captive-bred, and its paperwork is what proves which category it belongs to.</p>
           <p>That is why, honestly, the documentation is the product as much as the bird is.</p>
           <p>Here at C.A.Gs, every Congo and Timneh Grey is hatched in our Midland, Texas home, closed-banded as a chick, and matched to an individual CITES Appendix I captive-bred certificate before it goes anywhere.</p>
-          <p>A bird without that paper trail is a legal liability no matter how healthy it looks — which is also why a price far below our $1,500 floor almost always signals a wild-caught bird, a sick bird, or no bird at all.</p>
+          <p>With that folder in hand, a vet visit, a move or a new insurance policy is a five-minute job rather than a search through old emails.</p>
           <p>If you ever face a wildlife inspection, a state move, or a future sale, the captive-bred certificate, hatch certificate and closed-band record are what let you prove, in seconds, that your Grey is the lawful kind.</p>
-          <p>That protection is the reason we never treat documentation as an upsell — it travels with every bird, and you receive it before any money changes hands. Our <a href="/trusted-african-grey-parrot-breeders/">trusted breeders page</a> shows exactly what that verification process looks like.</p>
+          <p>That protection is the reason we never treat documentation as an upsell — it travels with every bird, and it is part of the price. Our <a href="/trusted-african-grey-parrot-breeders/">trusted breeders page</a> introduces the family behind those papers.</p>
           <h3 class="font-sora font-bold text-sm uppercase tracking-wide text-green mt-5 mb-1.5">Does "Legal Federally" Mean Legal Everywhere?</h3>
           <p>Federal law is the floor, not the whole answer.</p>
           <p>CITES and the federal rules make a documented captive-bred Grey lawful to own and transfer domestically — but individual states and cities can layer their own exotic-bird rules on top.</p>
@@ -335,7 +335,7 @@ const verifySteps = [
         <div class="mb-8 border-l-4 border-green pl-4">
           <p class="text-clay font-sora text-xs font-semibold uppercase tracking-widest mb-2">Proof, Not Promises</p>
           <h2 class="font-lora font-bold text-logo-dark">Which Documents Come With Every C.A.Gs African Grey?</h2>
-          <p class="text-stone-600 leading-relaxed mt-3 text-[15px]" style="max-width:70ch;">Every Grey we place ships with a complete documentation packet, and you receive all of it <strong>before</strong> any deposit — the opposite of how a scam operates. Here is what each document does and why it matters.</p>
+          <p class="text-stone-600 leading-relaxed mt-3 text-[15px]" style="max-width:70ch;">Every Grey we place ships with a complete documentation packet, all of it included in the price. Here is what each document does and why it matters.</p>
         </div>
 
         <!-- Infographic: the 4-document pack at a glance (mirrors the detailed cards below) -->
@@ -366,7 +366,7 @@ const verifySteps = [
               <span>Examined and cleared before travel</span>
             </div>
           </div>
-          <figcaption class="ig-cites-note">A seller who can't produce all four before payment is the red flag. Each document is explained in detail below.</figcaption>
+          <figcaption class="ig-cites-note">All four come home with your bird. Each one is explained in more detail below.</figcaption>
         </figure>
 
         <div class="space-y-4">
@@ -431,7 +431,7 @@ const verifySteps = [
                 </tr>
                 <tr>
                   <td class="cites-feat">Best first step</td>
-                  <td class="cites-good"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="#2D6A4F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.125em" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="8 12.5 11 15.5 16.5 9"/></svg> Confirm the documentation packet before you pay</td>
+                  <td class="cites-good"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="#2D6A4F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-0.125em" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="8 12.5 11 15.5 16.5 9"/></svg> Keep all four papers in one folder</td>
                   <td class="cites-cross">Contact USFWS / APHIS months before you travel</td>
                 </tr>
               </tbody>
@@ -443,53 +443,53 @@ const verifySteps = [
       </div>
     </section>
 
-    <!-- 5f. VERIFY THE BREEDER -->
+    <!-- 5f. READING THE PAPERS -->
     <section id="verify" class="scroll-mt-20 bg-cream py-14 px-4 md:py-16">
       <div class="max-w-3xl mx-auto">
         <div class="mb-7 border-l-4 border-green pl-4">
-          <p class="text-clay font-sora text-xs font-semibold uppercase tracking-widest mb-2">Before You Pay</p>
-          <h2 class="font-lora font-bold text-logo-dark">How Do You Verify a Breeder Is CITES Compliant?</h2>
-          <p class="text-stone-600 leading-relaxed mt-3 text-[15px]" style="max-width:70ch;">You should never have to take a breeder's word for any of this.</p>
-          <p class="text-stone-600 leading-relaxed mt-2.5 text-[15px]" style="max-width:70ch;">Real documentation is something a scammer cannot fake on demand, so a few minutes of verification separates a legitimate aviary from a fraudulent listing.</p>
+          <p class="text-clay font-sora text-xs font-semibold uppercase tracking-widest mb-2">Your Paper Trail</p>
+          <h2 class="font-lora font-bold text-logo-dark">How Do You Read Your African Grey's CITES Papers?</h2>
+          <p class="text-stone-600 leading-relaxed mt-3 text-[15px]" style="max-width:70ch;">It looks like a lot of paper the first time you open the folder. It is simpler than it seems.</p>
+          <p class="text-stone-600 leading-relaxed mt-2.5 text-[15px]" style="max-width:70ch;">Every page describes the same bird, and one number connects them. Here is what to look for on each.</p>
         </div>
 
-        <figure class="ig-verify" aria-label="Infographic: the buyer's six-point CITES verification checklist for African Grey parrots — request the Appendix I captive-bred certificate for the exact bird, verify the USDA AWA license at aphis.usda.gov, match the hatch certificate and closed-band number, confirm the named avian vet, ask for a live video call, and treat 'papers come after payment' as a scam red flag.">
+        <figure class="ig-verify" aria-label="Infographic: what to find on each African Grey paper — the bird on the Appendix I captive-bred certificate, the closed-band number on the hatch certificate, male or female on the DNA certificate, the exam date on the vet certificate, the USDA health certificate used for travel, and C.A.Gs contact details for questions.">
           <div class="ig-verify-head">
-            <span class="ig-verify-eyebrow">Save This Before You Pay</span>
-            <h3 class="ig-verify-title">The Buyer's CITES Verification Checklist</h3>
-            <p class="ig-verify-sub">Six checks that work on any African Grey breeder, not just us.</p>
+            <span class="ig-verify-eyebrow">Save This for Your Bird's Folder</span>
+            <h3 class="ig-verify-title">Your CITES Paperwork at a Glance</h3>
+            <p class="ig-verify-sub">Six things in the folder, and what each one tells you.</p>
           </div>
           <div class="ig-verify-grid">
             <div class="ig-verify-item">
               <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="#2D6A4F" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="8 12.5 11 15.5 16.5 9"/></svg>
-              <div><strong>Appendix I captive-bred certificate</strong><span>For the exact bird, not a generic aviary letter.</span></div>
+              <div><strong>Appendix I captive-bred certificate</strong><span>Shows your bird was hatched in the USA.</span></div>
             </div>
             <div class="ig-verify-item">
               <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="#2D6A4F" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="8 12.5 11 15.5 16.5 9"/></svg>
-              <div><strong>USDA AWA license number</strong><span>Verify it live at aphis.usda.gov before paying.</span></div>
+              <div><strong>Hatch certificate</strong><span>The hatch date, beside the closed-band number.</span></div>
             </div>
             <div class="ig-verify-item">
               <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="#2D6A4F" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="8 12.5 11 15.5 16.5 9"/></svg>
-              <div><strong>Hatch certificate + closed band</strong><span>The band number must match your bird.</span></div>
+              <div><strong>Closed leg band</strong><span>The same number, on your bird's own leg.</span></div>
             </div>
             <div class="ig-verify-item">
               <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="#2D6A4F" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="8 12.5 11 15.5 16.5 9"/></svg>
-              <div><strong>A named avian veterinarian</strong><span>Call the practice to confirm the relationship.</span></div>
+              <div><strong>PCR DNA certificate</strong><span>Male or female, confirmed by a lab.</span></div>
             </div>
             <div class="ig-verify-item">
               <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="#2D6A4F" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="8 12.5 11 15.5 16.5 9"/></svg>
-              <div><strong>A live video call with the bird</strong><span>On request, before any deposit changes hands.</span></div>
+              <div><strong>Avian-vet health certificate</strong><span>The exam, dated close to travel day.</span></div>
             </div>
-            <div class="ig-verify-item ig-verify-item--flag">
-              <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="#b04228" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
-              <div><strong>Red flag: "papers come after payment"</strong><span>Real CITES documents are always issued pre-sale.</span></div>
+            <div class="ig-verify-item">
+              <svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="#2D6A4F" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="8 12.5 11 15.5 16.5 9"/></svg>
+              <div><strong>USDA travel certificate</strong><span>Issued for birds crossing state lines.</span></div>
             </div>
           </div>
-          <figcaption class="ig-verify-note">Every C.A.Gs Grey clears all six before a deposit. <a href="#contact">Ask us to walk you through the paperwork &rarr;</a></figcaption>
+          <figcaption class="ig-verify-note">Every C.A.Gs Grey comes home with all six. <a href="#contact">Ask us to walk you through the paperwork &rarr;</a></figcaption>
         </figure>
 
         <ol class="space-y-4">
-          {verifySteps.map(s => (
+          {paperSteps.map(s => (
             <li class="flex gap-4">
               <span class="bg-green text-white font-sora font-bold rounded-full w-8 h-8 flex items-center justify-center flex-shrink-0 text-sm mt-0.5">{s.n}</span>
               <div>
@@ -499,8 +499,8 @@ const verifySteps = [
             </li>
           ))}
         </ol>
-        <p class="font-sora text-stone-600 text-sm leading-relaxed mt-7" style="max-width:70ch;">These four checks are the spine of every safe purchase.</p>
-        <p class="font-sora text-stone-600 text-sm leading-relaxed mt-2.5" style="max-width:70ch;">For the full playbook on spotting fake listings, cloned aviary websites and documentation that does not hold up, read our detailed <a href="/how-to-avoid-african-grey-parrot-scams/">guide to avoiding African Grey scams</a> before you send a deposit anywhere.</p>
+        <p class="font-sora text-stone-600 text-sm leading-relaxed mt-7" style="max-width:70ch;">Once you have read one set, you can read any of them.</p>
+        <p class="font-sora text-stone-600 text-sm leading-relaxed mt-2.5" style="max-width:70ch;">New to buying a parrot? Our <a href="/how-to-avoid-african-grey-parrot-scams/">African Grey buyer's guide</a> covers the rest of the process, from first message to first night home.</p>
         <div class="mt-7">
           <a href="/trusted-african-grey-parrot-breeders/" class="inline-block rounded-full bg-clay px-7 py-3.5 font-sora text-sm font-semibold text-white transition-colors hover:bg-clay-dk">See Our CITES-Documented Breeders &rarr;</a>
         </div>
@@ -618,7 +618,7 @@ const verifySteps = [
         'is-it-legal': 'Is It Legal to Own One?',
         'documents': 'The 4-Document Packet',
         'domestic-vs-international': 'Domestic vs International',
-        'verify': 'Verify the Breeder',
+        'verify': 'Reading Your Papers',
         'faq': 'CITES Questions',
         'contact': 'Ask About Documentation'
       };

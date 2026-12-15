@@ -28,10 +28,10 @@ const ig = (base: string) => ({
   srcset: `/${base}-760w.webp 760w, /${base}.webp 1200w`,
   sizes: "(min-width: 768px) 712px, 92vw",
 });
-const igTiers   = ig("african-grey-price-tiers-2026-infographic");
-const igInc     = ig("african-grey-whats-included-breeder-vs-marketplace");
+const igTiers   = ig("african-grey-prices-by-bird-2026");
+const igInc     = ig("what-your-african-grey-price-includes");
 const igCost    = ig("african-grey-first-year-cost-roadmap");
-const igCompare = ig("congo-vs-timneh-price-value-comparison");
+const igCompare = ig("congo-vs-timneh-price-value-comparison"); const igSave = ig("ways-to-keep-african-grey-costs-down");
 
 const breadcrumbs = [
   { name: "Home", url: "/" },
@@ -43,7 +43,7 @@ const jumpLinks = [
   { label: "Quick Answer", href: "#quick" },
   { label: "Cost", href: "#cost" },
   { label: "What You Get", href: "#included" },
-  { label: "Cheap = Costly", href: "#cheap" },
+  { label: "Ways to Save", href: "#save" },
   { label: "True Cost", href: "#ownership" },
   { label: "Worth It?", href: "#worth" },
   { label: "Available", href: "#available" },
@@ -51,7 +51,7 @@ const jumpLinks = [
 ];
 
 const counterStats = [
-  { num: "$1,700",  label: "Honest Floor" },
+  { num: "$1,700",  label: "Adult Congo" },
   { num: "Included", label: "Docs & Tests" },
   { num: "40–60 yr", label: "Commitment" },
   { num: "$185",     label: "Ships Nationwide" },
@@ -66,20 +66,20 @@ const quickFacts = [
 
 const tierCols = ["Bird", "Typical price", "What it is"];
 const tierRows = [
-  { item: "Congo baby (3–6 mo)", values: ["$2,300–$2,500", "Hand-raised, weaned, socialised — our main bird"] },
+  { item: "Congo baby (3–6 mo)", values: ["$2,300–$2,500", "Hand-raised, weaned, socialized — our main bird"] },
   { item: "Congo adult", values: ["$1,700", "Tame, established personality"] },
   { item: "Timneh African Grey", values: ["$1,500–$1,600", "Smaller, often an earlier talker"] },
-  { item: "Suspiciously cheap", values: ["under $1,500", "Red flag — see the cheap-bird section"] },
+  { item: "Companion pair", values: ["$3,500", "Two young Congos who travel together"] },
 ];
 
-const incCols = ["What you get", "Real C.A.Gs breeder", "Cheap marketplace"];
+const incCols = ["What you get", "In the price?", "Why it helps you"];
 const incRows = [
-  { item: "PCR DNA sexing certificate", values: ["Included", "Rarely"] },
-  { item: "Avian-vet health certificate", values: ["Included", "Almost never"] },
-  { item: "CITES Appendix I papers", values: ["Included", "Often missing"] },
-  { item: "Weaned & hand-socialised", values: ["Yes", "Often sold unweaned"] },
-  { item: "3-day written health guarantee", values: ["Yes", "No"] },
-  { item: "Lifetime breeder support", values: ["Yes", "None"] },
+  { item: "PCR DNA sexing certificate", values: ["Included", "You know if it is a he or a she"] },
+  { item: "Avian-vet health certificate", values: ["Included", "Your own vet has a starting point"] },
+  { item: "CITES Appendix I papers", values: ["Included", "Travel, moves and vet visits are simple"] },
+  { item: "Weaned & hand-socialized", values: ["Yes", "It eats on its own and likes company"] },
+  { item: "3-day written health guarantee", values: ["Yes", "Time for your own vet to have a look"] },
+  { item: "Lifetime breeder support", values: ["Yes", "Answers from the people who raised it"] },
 ];
 
 const costCols = ["First-year item", "Typical range"];
@@ -93,10 +93,10 @@ const costRows = [
 ];
 
 const planBranches = [
-  { answer: "You want a hand-raised baby that bonds and talks early", result: "Budget $2,300–$2,500 for a Congo baby, plus roughly $1,000 of first-year setup. You're paying for months of hand-feeding and daily socialising — the work that turns a chick into a confident, tame talker." },
-  { answer: "You're experienced and open to an adult", result: "A tame adult Congo runs about $1,700. You skip the baby premium and get an established personality — just insist on the same PCR DNA, CITES and avian-vet paperwork a baby comes with." },
+  { answer: "You want a hand-raised baby that bonds and talks early", result: "Budget $2,300–$2,500 for a Congo baby, plus roughly $1,000 of first-year setup. You're paying for months of hand-feeding and daily socializing — the work that turns a chick into a confident, tame talker." },
+  { answer: "You're experienced and open to an adult", result: "A tame adult Congo runs about $1,700. You get to know its personality before it comes home, and it has the same DNA, CITES and vet papers as our babies." },
   { answer: "You want a real Grey but you're cost-conscious", result: "A Timneh ($1,500–$1,600) is the value pick — a little smaller, often an earlier talker, every bit a true African Grey, and fully documented." },
-  { answer: "You've found one well under $1,500", result: "Stop. A price that low almost always means no papers, an unweaned or sick bird, or an outright scam. Run the 5-minute seller check before you send a cent." },
+    { answer: "You would love two birds", result: "Our young Congo companion pair is $3,500 together, which is less than two babies bought one at a time. Plan for a wider cage and double the toys." },
 ];
 
 const birds = [
@@ -109,12 +109,12 @@ const birds = [
     tag: 'Baby Boy', tagType: 'new' as const, variant: 'Congo African Grey',
     image: '/roys-congo-african-grey-male-4-months.webp', objectPos: 'object-center',
     hook: 'Curious, food-motivated baby boy.',
-    notes: "Hand-raised male, 4 months old. Same documentation and health-testing as every C.A.Gs Grey, weaned and socialised." },
+    notes: "Hand-raised male, 4 months old. Same documentation and health-testing as every C.A.Gs Grey, weaned and socialized." },
   { id: 'bery', name: 'Bery', sex: 'Female', age: '1 yr', price: '$1,700',
     tag: 'Best Value', tagType: 'value' as const, variant: 'Congo African Grey',
     image: '/bery-congo-african-grey-female-1-year.webp', objectPos: 'object-center',
     hook: 'Gentle, established — our value Congo.',
-    notes: 'Soft temperament, 1-year-old female at the $1,700 honest floor — tame, documented and ready.' },
+    notes: 'Soft temperament, 1-year-old female at the $1,700 — tame, documented and ready.' },
   { id: 'jins-jeni', name: 'Jins + Jeni', sex: 'Pair', age: '4–6 mo', price: '$3,500 pair',
     tag: 'Bonded Duo', tagType: 'family' as const, variant: 'Congo African Grey',
     image: '/jins-jeni-congo-african-grey-pair-talking-birds.webp', objectPos: 'object-center',
@@ -124,17 +124,17 @@ const birds = [
 
 const faqs = [
   { q: "Why are African Greys so expensive?",
-    a: "Because the price reflects months of hand-feeding, daily socialising, PCR DNA sexing, an avian-vet health check and CITES Appendix I documentation — not just a bird. African Greys are slow to breed and labour-intensive to raise well, and the figure you pay a real breeder buys a healthy, tame, fully papered companion rather than a gamble. The cheap ones look like a bargain right up until the vet bill or the missing paperwork arrives." },
+    a: "Because the price reflects months of hand-feeding, daily socializing, PCR DNA sexing, an avian-vet health check and CITES Appendix I documentation — not just a bird. African Greys are slow to breed and labor-intensive to raise well, and the price covers all of it, so your bird comes home healthy, tame and ready to settle in." },
   { q: "How much is a baby African Grey?",
-    a: "A hand-raised Congo African Grey baby (3–6 months) from us runs $2,300–$2,500. That's the upper end of our range on purpose: a weaned, socialised baby is the most labour to produce and the easiest bird to bond with and train. A tame adult Congo sits lower at about $1,700, and a Timneh runs $1,500–$1,600." },
-  { q: "Is a cheap African Grey a scam?",
-    a: "Very often, yes. A Grey priced well under $1,500 usually means one of three things: no real paperwork (no CITES, no DNA, no vet certificate), an unweaned or unwell bird, or a pure advance-fee scam where the bird doesn't exist at all. A legitimate, documented, hand-raised African Grey simply costs more to produce than that, so an unusually low price is a warning, not a win." },
+    a: "A hand-raised Congo African Grey baby (3–6 months) from us runs $2,300–$2,500. That's the upper end of our range on purpose: a weaned, socialized baby is the most labor to produce and the easiest bird to bond with and train. A tame adult Congo sits lower at about $1,700, and a Timneh runs $1,500–$1,600." },
+  { q: "How can I spend less on an African Grey?",
+    a: "Look at an adult first. A tame adult Congo is $1,700, compared with $2,300–$2,500 for a baby, and a Timneh is $1,500–$1,600. You can also save on delivery by choosing your nearest airport at $185 instead of home delivery at $350, and by buying one good cage that lasts rather than two that don't." },
   { q: "What's included when you buy from C.A.Gs?",
-    a: "Every Grey ships with a PCR DNA-sexing certificate, an avian-vet health certificate, CITES Appendix I captive-bred documentation, a hatch certificate and closed band, a 3-day written health guarantee, and lifetime breeder support — all in the price, never an add-on. The bird is weaned, hand-socialised and captive-bred in the USA." },
+    a: "Every Grey ships with a PCR DNA-sexing certificate, an avian-vet health certificate, CITES Appendix I captive-bred documentation, a hatch certificate and closed band, a 3-day written health guarantee, and lifetime breeder support — all in the price, never an add-on. The bird is weaned, hand-socialized and captive-bred in the USA." },
   { q: "Congo vs Timneh — which is better value?",
     a: "Both are true African Greys and both talk beautifully. A Timneh ($1,500–$1,600) is the value pick — a little smaller, often an earlier talker, and calmer settling into a new home. A Congo ($1,700–$2,500) is larger with the classic red tail and tends toward clearer pronunciation. Choose on temperament and household fit; the price gap is modest and either is documented identically." },
   { q: "Are African Greys worth the money?",
-    a: "For the right owner, yes — but go in clear-eyed. You're buying a 40–60 year relationship with one of the most intelligent companion animals on earth, not a low-maintenance pet. Factor the lifetime cost honestly, and an African Grey is worth every dollar; underestimate the commitment and no price is low enough." },
+    a: "For the right owner, yes — but go in clear-eyed. You're buying a 40–60 year relationship with one of the most intelligent companion animals on earth, not a low-maintenance pet. Plan for the lifetime cost, and an African Grey is worth every dollar; the company, the conversation and the jokes come free." },
   { q: "How much does an African Grey cost per year?",
     a: "Plan on roughly $400–$1,100 a year after the first: pelleted food and fresh produce ($200–$400), an avian-vet wellness check ($75–$200), toy and enrichment replacement ($100–$250), and a buffer for the unexpected vet bill ($0–$500). The first year runs higher once you add the cage and setup." },
   { q: "Can I pay a deposit to hold a bird?",
@@ -152,19 +152,19 @@ const imageObjects = [
   img(hero, 1408, 768,
     "A hand-raised Congo African Grey beside its documents — what an African Grey's price buys",
     "What the price buys: a healthy, hand-raised, fully documented Congo African Grey.",
-    "A hand-raised Congo African Grey raised by Mark and Teri Benjamin at C.A.Gs in Midland, Texas, perched on a warm wood stand beside a neat stack of health and ownership paperwork. The image illustrates what an African Grey's $1,700–$3,500 price actually buys: a weaned, socialised, PCR DNA-sexed, avian-vet-checked and CITES Appendix I-documented captive-bred companion, rather than an undocumented bird from a marketplace. It anchors this guide's central point that price reflects the months of hand-feeding and the testing and paperwork a real breeder includes."),
+    "A hand-raised Congo African Grey raised by Mark and Teri Benjamin at C.A.Gs in Midland, Texas, perched on a warm wood stand beside a neat stack of health and ownership paperwork. The image illustrates what an African Grey's $1,700–$3,500 price actually buys: a weaned, socialized, PCR DNA-sexed, avian-vet-checked and CITES Appendix I-documented captive-bred companion. It anchors this guide's central point that price reflects the months of hand-feeding and the testing and paperwork we include."),
   img(igTiers.src, 1200, 655,
     "African Grey price tiers for 2026 shown as a bar chart",
-    "African Grey price tiers, and the under-$1,500 red flag.",
-    "A flat-design bar chart titled 'African Grey Price Tiers — 2026' showing the four pricing tiers covered in this guide: a Congo baby aged three to six months at $2,300–$2,500 (the longest bar), a tame Congo adult at $1,700, a Timneh African Grey at $1,500–$1,600, and a faded, striped 'suspiciously cheap' bar for birds under $1,500 marked with a red flag. The chart visualises that legitimate, documented, hand-raised African Greys sit in a predictable band, and that an unusually low price is a warning sign rather than a bargain."),
+    "What each of our African Greys costs.",
+        "A bar chart of African Grey prices at C.A.Gs in 2026: a hand-raised Congo baby at $2,300–$2,500, a tame adult Congo at $1,700 and a Timneh African Grey at $1,500–$1,600."),
   img(igInc.src, 1200, 655,
-    "What a real C.A.Gs breeder includes versus a cheap marketplace, as a two-column checklist",
-    "What the price includes, and what a cheap marketplace leaves out.",
-    "A two-column comparison titled 'What's Included: Real Breeder vs Cheap Marketplace'. The left column, headed 'Real C.A.Gs Breeder', shows green check marks beside PCR DNA sexing, an avian-vet health certificate, CITES Appendix I papers, a weaned and socialised bird, a three-day written guarantee, and lifetime support. The right column, headed 'Cheap Marketplace', shows the same rows marked 'rarely / no / missing'. The graphic makes the point that the price difference between a real breeder and a cheap listing is precisely this column of testing, documentation and support."),
-  img("/african-grey-5-minute-seller-check-infographic.webp", 640, 1075,
-    "The five-minute African Grey seller check shown as a numbered five-step flow",
-    "Run this five-step check before you pay anyone.",
-    "A flat-design vertical flow titled 'The 5-Minute Seller Check' listing the five steps a buyer should run before paying for an African Grey: verify the USDA licence, demand the documents (CITES, DNA and an avian-vet certificate), get the seller on a live video call, use a reversible payment method, and confirm a physical location. A clay banner at the foot reads 'Under $1,500 = Red Flag'. The graphic doubles as a consumer-protection checklist for spotting advance-fee scams and undocumented birds."),
+    "Six things included in the price of a C.A.Gs African Grey",
+    "Six things that are already in the price.",
+        "A six-panel graphic of what the price of a C.A.Gs African Grey includes: PCR DNA result, avian-vet certificate, CITES captive-bred papers, full weaning, a three-day written health guarantee and lifetime support from the breeder."),
+    img(igSave.src, 1200, 655,
+        "Four ways to keep the cost of an African Grey down",
+        "Four simple ways to spend less.",
+        "A four-panel graphic of ways to keep African Grey costs down: choose an adult Congo, consider a Timneh, collect your bird from the nearest airport, and buy one good cage that lasts."),
   img(igCost.src, 1200, 655,
     "First-year African Grey costs beyond the bird shown as a stepped roadmap",
     "First-year setup beyond the bird, roughly $1,100–$2,400.",
@@ -172,7 +172,7 @@ const imageObjects = [
   img(igCompare.src, 1200, 655,
     "Congo versus Timneh African Grey value comparison card",
     "Congo vs Timneh: larger and clearer, or smaller, cheaper and often earlier to talk.",
-    "A side-by-side comparison card titled 'Congo vs Timneh — Which Is the Better Value?'. The left panel shows a true-to-life Congo African Grey with its light-grey body and bright red tail, priced $1,700–$2,500, larger, and a classic clear talker. The right panel shows a Timneh African Grey with its darker charcoal body, maroon tail and horn-coloured beak, priced $1,500–$1,600, smaller, and often an earlier talker. The graphic helps buyers choose between the two subspecies on temperament and household fit rather than price alone."),
+    "A side-by-side comparison card titled 'Congo vs Timneh — Which Is the Better Value?'. The left panel shows a true-to-life Congo African Grey with its light-grey body and bright red tail, priced $1,700–$2,500, larger, and a classic clear talker. The right panel shows a Timneh African Grey with its darker charcoal body, maroon tail and horn-colored beak, priced $1,500–$1,600, smaller, and often an earlier talker. The graphic helps buyers choose between the two subspecies on temperament and household fit rather than price alone."),
 ];
 
 const articleSchema = {
@@ -184,7 +184,7 @@ const articleSchema = {
   author: { "@type": "Person", name: "Mark & Teri Benjamin" },
   publisher: { "@type": "Organization", name: "CongoAfricanGreys.com", url: "https://congoafricangreys.com" },
   datePublished: "2026-06-03",
-  dateModified: "2026-06-29",
+  dateModified: "2026-12-15",
   mainEntityOfPage: canonical,
   url: canonical,
 };
@@ -192,14 +192,14 @@ const articleSchema = {
 const howToSchema = {
   "@context": "https://schema.org",
   "@type": "HowTo",
-  name: "The 5-minute African Grey seller check",
-  description: "A breeder's quick screen for spotting an unsafe or scam African Grey listing before you pay.",
+  name: "How to plan the cost of an African Grey",
+  description: "Five steps to a comfortable budget for your bird and its first year.",
   step: [
-    { "@type": "HowToStep", name: "Verify the licence", text: "Ask for the seller's USDA licence and breeder details, and confirm they are real." },
-    { "@type": "HowToStep", name: "Demand the documents", text: "Insist on CITES Appendix I papers, a PCR DNA-sexing certificate and an avian-vet health certificate before paying." },
-    { "@type": "HowToStep", name: "Get on a live video call", text: "Ask to see the actual bird, live, on video — a refusal is a red flag." },
-    { "@type": "HowToStep", name: "Use a reversible payment", text: "Never send wire, gift cards or crypto; use a payment method you can dispute." },
-    { "@type": "HowToStep", name: "Confirm a physical location", text: "Verify the breeder's address and that the bird is where they say it is." },
+        { "@type": "HowToStep", name: "Choose your bird", text: "Decide between a Congo baby, an adult Congo and a Timneh. That sets the biggest number." },
+        { "@type": "HowToStep", name: "Pick your delivery", text: "Airport delivery is $185 and home delivery is $350." },
+        { "@type": "HowToStep", name: "Buy the cage", text: "Set aside $300–$800 for one large cage that will last for years." },
+        { "@type": "HowToStep", name: "Stock up", text: "Budget $200–$400 for a year of food and $100–$300 for perches and toys." },
+        { "@type": "HowToStep", name: "Book the vet", text: "A first avian-vet appointment is usually $75–$200." },
   ],
 };
 
@@ -251,7 +251,7 @@ const figc = "block text-center text-sm text-stone-600 mt-2";
           <div class="order-2 md:order-1">
             <p class="font-sora text-xs font-medium tracking-wide mb-3" style="color:#ffd6c9">Price Guide · What You Get · Midland, TX</p>
             <h1 class="font-lora font-bold mb-4" style="color:#faf7f4">African Grey Parrot Price: What $1,700–$3,500 Actually Gets You</h1>
-            <p class="text-lg mb-6" style="color:rgba(250,247,244,0.85)">Not just a number — what the money buys. The real Congo and Timneh ranges, exactly what's included, and why the cheapest bird is almost always the costliest.</p>
+            <p class="text-lg mb-6" style="color:rgba(250,247,244,0.85)">Here is what the money buys: the Congo and Timneh ranges, exactly what's included, and a few easy ways to spend less.</p>
             <a href="#cost" class="inline-block bg-clay text-white font-sora font-semibold px-7 py-3" style="border-radius:50px">See the real prices</a>
             <p class="font-sora text-xs mt-4 mb-0" style="color:rgba(250,247,244,0.85)">Written by <strong style="color:#faf7f4">Mark &amp; Teri Benjamin</strong> · C.A.Gs African Grey breeders, Midland TX · USDA-licensed since 2014</p>
           </div>
@@ -268,7 +268,7 @@ const figc = "block text-center text-sm text-stone-600 mt-2";
 
     <!-- 3. Top lead-capture strip -->
     <div style="max-width:1100px;margin:0 auto;" class="px-4 mt-6 relative z-10">
-      <InquiryCompact heading="Want the full price, in writing, with nothing hidden?" subtext="Tell us what you're looking for and we'll send the exact price, what's included, and the birds available now — no pressure." subject="African Grey price enquiry" page="blog/price" idPrefix="top" />
+      <InquiryCompact heading="Want to Know What Your Bird Would Cost?" subtext="Tell us what you're looking for and we'll send the exact price, what's included, and the birds available now." subject="African Grey price enquiry" page="blog/price" idPrefix="top" />
     </div>
 
     <!-- 4. Jump nav -->
@@ -288,7 +288,7 @@ const figc = "block text-center text-sm text-stone-600 mt-2";
               <h2 class="font-lora font-bold text-xl sm:text-2xl leading-snug" style="color:#faf7f4">What Does an African Grey Parrot Cost?</h2>
             </div>
             <div class="p-6 sm:p-8">
-              <p class="font-sora text-stone-700 leading-relaxed mb-6">A hand-raised African Grey from a real breeder runs <strong>$1,700–$3,500</strong>: our Congo babies are <strong>$2,300–$2,500</strong>, a tame adult Congo about <strong>$1,700</strong>, and a Timneh <strong>$1,500–$1,600</strong>. That price includes <strong>PCR DNA sexing, an avian-vet certificate and CITES Appendix I papers</strong> — anything far cheaper usually isn't a bargain, it's a missing bird, missing papers, or a sick one.</p>
+              <p class="font-sora text-stone-700 leading-relaxed mb-6">A hand-raised African Grey runs <strong>$1,700–$3,500</strong>: our Congo babies are <strong>$2,300–$2,500</strong>, a tame adult Congo about <strong>$1,700</strong>, and a Timneh <strong>$1,500–$1,600</strong>. That price includes <strong>PCR DNA sexing, an avian-vet certificate and CITES Appendix I papers</strong>, along with a written guarantee and our help for life.</p>
               <div class="grid grid-cols-2 gap-3">
                 {quickFacts.map((r) => (
                   <div class="rounded-xl border border-stone-200 bg-cream/60 px-4 py-3">
@@ -303,112 +303,111 @@ const figc = "block text-center text-sm text-stone-600 mt-2";
 
         <!-- 6. H2-1 Cost -->
         <h2 id="cost" class={h2}>How Much Does an African Grey Parrot Cost?</h2>
-        <p class={p}>Ask the internet what an African Grey costs and you'll get everything from $500 to $13,000 — forums, marketplaces and cost-guides that never quite agree. Here's the honest version from people who actually raise them: a documented, hand-raised African Grey sits between <strong>$1,700 and $3,500</strong> — African Greys are slow to breed and demanding to raise, as <a href="https://parrots.org/encyclopedia/grey-parrot/" class={lnk} style="color:#b04228" target="_blank" rel="noopener noreferrer">the World Parrot Trust's grey parrot profile ↗</a> makes clear — and where a bird lands in that band comes down to age, subspecies and how much real work went into it.</p>
+        <p class={p}>Ask the internet what an African Grey costs and you'll get everything from $500 to $13,000 — forums, classifieds and cost guides that never quite agree. Here is the version from people who raise them: a hand-raised African Grey sits between <strong>$1,700 and $3,500</strong> — African Greys are slow to breed and demanding to raise, as <a href="https://parrots.org/encyclopedia/grey-parrot/" class={lnk} style="color:#b04228" target="_blank" rel="noopener noreferrer">the World Parrot Trust's grey parrot profile ↗</a> makes clear — and where a bird lands in that band comes down to age, subspecies and how much real work went into it.</p>
 
         <figure class="m-0 my-6">
-          <img src={igTiers.src} srcset={igTiers.srcset} sizes={igTiers.sizes} width="1200" height="655" loading="lazy" decoding="async" class="w-full rounded-2xl border border-stone-200" alt="African Grey price tiers for 2026: Congo baby $2,300–$2,500, Congo adult $1,700, Timneh $1,500–$1,600, and 'suspiciously cheap' under $1,500 flagged as a red flag" title="African Grey price tiers 2026 | C.A.Gs" />
-          <figcaption class={figc}>African Grey price tiers — where each bird falls, and the under-$1,500 red flag.</figcaption>
+          <img src={igTiers.src} srcset={igTiers.srcset} sizes={igTiers.sizes} width="1200" height="655" loading="lazy" decoding="async" class="w-full rounded-2xl border border-stone-200" alt="African Grey prices by bird for 2026: Congo baby $2,300–$2,500, adult Congo $1,700 and Timneh $1,500–$1,600" title="African Grey prices by bird 2026 | C.A.Gs" />
+                    <figcaption class={figc}>What each bird costs, with the papers and vet check included.</figcaption>
         </figure>
 
-        <ComparisonTable columns={tierCols} rows={tierRows} verdict="Our hand-raised Congo baby sits at the top on purpose — it's the most work to produce and the easiest bird to bond with. A Timneh is the value pick; anything under $1,500 is a warning, not a deal." />
+        <ComparisonTable columns={tierCols} rows={tierRows} verdict="Our hand-raised Congo baby sits at the top on purpose — it's the most work to produce and the easiest bird to bond with. An adult Congo and a Timneh are the two value picks." />
 
         <h3 class={h3}>What's the Real Price Range in 2026?</h3>
         <h4 class={h4}>Congo vs Timneh vs Baby vs Adult Pricing</h4>
-        <p class={p}>The two subspecies set the floor and the tiers set the rest. A <a href="/congo-african-grey-for-sale/" class={lnk} style="color:#b04228">Congo African Grey</a> — the larger, red-tailed bird — runs $1,700 for a tame adult up to $2,500 for a hand-raised baby. A <a href="/timneh-african-grey-for-sale/" class={lnk} style="color:#b04228">Timneh</a> is a little smaller and a little cheaper at $1,500–$1,600. Babies cost more than adults everywhere, because a weaned, socialised chick is months of daily labour, not a markup.</p>
+        <p class={p}>The two subspecies set the floor and the tiers set the rest. A <a href="/congo-african-grey-for-sale/" class={lnk} style="color:#b04228">Congo African Grey</a> — the larger, red-tailed bird — runs $1,700 for a tame adult up to $2,500 for a hand-raised baby. A <a href="/timneh-african-grey-for-sale/" class={lnk} style="color:#b04228">Timneh</a> is a little smaller and a little cheaper at $1,500–$1,600. Babies cost more than adults everywhere, because a weaned, socialized chick is months of daily labor, not a markup.</p>
         <h5 class={h5}>Why hand-raised babies sit at the top of the range</h5>
         <p class={p}>A hand-raised baby is the most expensive bird to produce and the easiest to live with — and those two facts are connected. Every day from hatching, that chick is hand-fed, handled and gentled, so it arrives bonded to people and ready to train. You're not paying a premium for a younger bird; you're paying for the work that makes it tame.</p>
         <h6 class={h6} style="color:#b04228">Breeder note: where our birds fall on that range</h6>
-        <p class={p}>We price honestly and narrowly: $2,300–$2,500 for a hand-raised Congo baby, $1,700 for a tame adult, $1,500–$1,600 for a Timneh. We'd rather quote a fair, fixed figure than dangle a low headline price and claw it back in "extras" — the papers, testing and support are all already in it.</p>
+        <p class={p}>Our prices are simple: $2,300–$2,500 for a hand-raised Congo baby, $1,700 for a tame adult, $1,500–$1,600 for a Timneh. The papers, the testing and our help afterwards are already in those figures.</p>
 
         <h3 class={h3}>Why Do African Grey Prices Vary So Much?</h3>
         <h4 class={h4}>The Factors That Move the Price</h4>
-        <p class={p}>Most of the spread you see online is the difference between a documented breeder bird and an undocumented one — and because the African Grey is, in the wild, <a href="https://www.worldwildlife.org/species/african-grey-parrot" class={lnk} style="color:#b04228" target="_blank" rel="noopener noreferrer">a species the World Wildlife Fund flags as heavily trapped ↗</a>, captive-bred documentation is exactly what keeps a legitimate bird legitimate. Age, subspecies, how socialised the bird is, the testing and paperwork behind it, and the breeder's track record all move the number — and the gap between a $1,700 papered Grey and a $700 "bargain" is exactly the gap in everything that protects you.</p>
-        <h5 class={h5}>Age, socialisation, testing and breeder reputation</h5>
-        <p class={p}>A hand-raised, fully tested baby from an established aviary costs more than an unweaned, untested bird from an unknown seller — and it should. The cheaper bird hasn't skipped a markup; it's skipped the DNA test, the vet check, the weeks of weaning and the lifetime support. You pay the difference later, usually at the vet.</p>
+        <p class={p}>Mostly, it comes down to time. A baby takes more of it than an adult, a Congo takes a little more than a Timneh, and a bird that has been handled every day takes the most of all. Supply matters too: African Greys lay small clutches, and with wild birds protected (the <a href="https://www.worldwildlife.org/species/african-grey-parrot" class={lnk} style="color:#b04228" target="_blank" rel="noopener noreferrer">World Wildlife Fund explains why ↗</a>), every pet Grey in the country comes from a home-bred chick.</p>
+                <h5 class={h5}>Age, socialization and testing</h5>
+        <p class={p}>A young bird straight out of weaning sits at the top, because the work is recent and you get the whole of its life ahead. An adult costs less and has already shown you who it is. The DNA test and vet exam cost us the same for both.</p>
         <h6 class={h6} style="color:#b04228">Breeder note: what we won't cut to hit a price</h6>
-        <p class={p}>There are corners we won't cut to advertise a lower number: the PCR DNA test, the avian-vet certificate, the full weaning, and the time each chick spends being socialised. Cut those and the price drops — but so does everything that makes the bird healthy and tame, which defeats the entire point of buying one.</p>
+        <p class={p}>Four things are always part of the price: the PCR DNA test, the avian-vet certificate, the full weaning, and the time each chick spends being socialized. They are the reason our birds settle in so quickly.</p>
 
         <div class="cag-seam" aria-hidden="true"><span class="cag-seam__line"></span><img src="/cag-seam-logo.webp" alt="" width="160" height="53" loading="lazy" /><span class="cag-seam__line"></span></div>
 
         <!-- 7. H2-2 What you get -->
         <h2 id="included" class={h2}>What Do You Actually Get for $1,700–$3,500?</h2>
-        <p class={p}>This is the question competitors never answer. They'll tell you a number; almost none tell you what the number <em>buys</em>. Here at C.A.Gs every figure is an all-in price — the documentation, the health testing and the support are part of the bird, not upsells bolted on at checkout. Here's the line-by-line.</p>
+        <p class={p}>A lot more than a bird in a box. Everything below is already in the price, so the only thing you add is delivery. Here it is, line by line.</p>
 
         <figure class="m-0 my-6">
-          <img src={igInc.src} srcset={igInc.srcset} sizes={igInc.sizes} width="1200" height="655" loading="lazy" decoding="async" class="w-full rounded-2xl border border-stone-200" alt="What a real C.A.Gs breeder includes versus a cheap marketplace: PCR DNA sexing, avian-vet certificate, CITES papers, weaning, written guarantee and lifetime support" title="What's included: breeder vs marketplace | C.A.Gs" />
-          <figcaption class={figc}>What the price includes — and what a cheap marketplace leaves out.</figcaption>
+          <img src={igInc.src} srcset={igInc.srcset} sizes={igInc.sizes} width="1200" height="655" loading="lazy" decoding="async" class="w-full rounded-2xl border border-stone-200" alt="What the price of a C.A.Gs African Grey includes: DNA result, vet certificate, CITES papers, full weaning, written guarantee and lifetime support" title="What your African Grey price includes | C.A.Gs" />
+                    <figcaption class={figc}>Six things that are already in the price.</figcaption>
         </figure>
 
-        <ComparisonTable columns={incCols} rows={incRows} verdict="The price gap between a real breeder and a cheap marketplace is exactly this column of inclusions — testing, papers, weaning and support. That's what you're buying, not just the bird." />
+        <ComparisonTable columns={incCols} rows={incRows} verdict="Add $185 for your nearest airport or $350 for delivery to your door, and that is the whole bill." />
 
         <h3 class={h3}>What's Included With Every C.A.Gs Grey?</h3>
         <h4 class={h4}>Documentation, Testing and Health</h4>
-        <p class={p}>Every Grey leaves us with a full paper trail: a PCR DNA-sexing certificate, an avian-vet health certificate, CITES Appendix I captive-bred documentation, a hatch certificate and closed band, and a 3-day written health guarantee. None of it is optional or extra — it's the difference between a documented companion and a bird you simply hope is healthy and legal.</p>
+        <p class={p}>Every Grey leaves us with a full paper trail: a PCR DNA-sexing certificate, an avian-vet health certificate, CITES Appendix I captive-bred documentation, a hatch certificate and closed band, and a 3-day written health guarantee. It all goes in one folder, with a note about what your bird likes to eat.</p>
         <h5 class={h5}>PCR DNA sexing, avian-vet certificate and CITES papers</h5>
-        <p class={p}>The PCR DNA test tells you, for certain, whether your Grey is male or female — not a guess. The avian-vet certificate is a real exam by a member of the <a href="https://www.aav.org/" class={lnk} style="color:#b04228" target="_blank" rel="noopener noreferrer">Association of Avian Veterinarians ↗</a>, not a glance. And because African Greys are CITES Appendix I, the captive-bred paperwork is what makes owning and transporting one fully legal. A seller who can't produce all three is selling you risk.</p>
+        <p class={p}>The PCR DNA test tells you, for certain, whether your Grey is male or female — not a guess. The avian-vet certificate is a real exam by a member of the <a href="https://www.aav.org/" class={lnk} style="color:#b04228" target="_blank" rel="noopener noreferrer">Association of Avian Veterinarians ↗</a>, not a glance. And because African Greys are CITES Appendix I, the captive-bred paperwork is what makes owning and transporting one fully legal. Your own vet will be glad to have all three.</p>
         <h6 class={h6} style="color:#b04228">Citation: CITES Appendix I captive-bred status</h6>
-        <p class={p}>African Greys are listed on <strong>CITES Appendix I</strong> (uplisted in 2017), so every bird must be captive-bred with documentation to be legally owned and shipped. The <a href="https://www.cites.org/" class={lnk} style="color:#b04228" target="_blank" rel="noopener noreferrer">CITES convention text ↗</a> sets the framework, and our birds are captive-bred in the USA with the papers to prove it — never wild-caught.</p>
+        <p class={p}>African Greys are listed on <strong>CITES Appendix I</strong> (uplisted in 2017), so every bird must be captive-bred with documentation to be legally owned and shipped. The <a href="https://www.cites.org/" class={lnk} style="color:#b04228" target="_blank" rel="noopener noreferrer">CITES convention text ↗</a> sets the framework, and our birds are captive-bred in the USA and never wild-caught.</p>
 
-        <h3 class={h3}>What Hidden Labour Are You Paying For?</h3>
-        <h4 class={h4}>Hand-Feeding, Weaning and Socialisation</h4>
-        <p class={p}>The biggest line item you'll never see itemised is time. A hand-raised Grey represents months of feeding a chick by hand every few hours, weaning it onto solid food, and handling it daily so it grows up trusting people. That labour is the whole reason our birds arrive tame and trainable — and it's the single hardest thing for a cheap seller to fake.</p>
+        <h3 class={h3}>What Hidden Labor Are You Paying For?</h3>
+        <h4 class={h4}>Hand-Feeding, Weaning and Socialization</h4>
+        <p class={p}>The biggest line item you'll never see itemized is time. A hand-raised Grey represents months of feeding a chick by hand every few hours, weaning it onto solid food, and handling it daily so it grows up trusting people. That is the reason our birds arrive tame and keen to learn.</p>
         <h5 class={h5}>The months of daily work behind a tame chick</h5>
-        <p class={p}>From hatching to going home, a baby Grey is handled, talked to and gentled every single day. By the time it ships it already reads a hand as safe and a person as family — the foundation that makes <a href="/blog/african-grey-parrot-training/" class={lnk} style="color:#b04228">training</a> work and the reason a well-raised bird is worth more than a bargain one.</p>
+        <p class={p}>From hatching to going home, a baby Grey is handled, talked to and gentled every single day. By the time it ships it already reads a hand as safe and a person as family — the foundation that makes <a href="/blog/african-grey-parrot-training/" class={lnk} style="color:#b04228">training</a> work and the first week so easy.</p>
         <h6 class={h6} style="color:#b04228">Breeder note: the real cost of hand-raising</h6>
-        <p class={p}>People are sometimes startled that a bird costs as much as it does until they watch what a clutch actually takes — the 2am feeds, the weeks of weaning, the daily socialising. The price isn't a markup on a wild animal; it's the honest cost of raising a healthy, human-bonded companion the right way.</p>
+        <p class={p}>People are sometimes startled that a bird costs as much as it does until they watch what a clutch actually takes — the 2am feeds, the weeks of weaning, the daily socializing. The price isn't a markup on a wild animal; it's what it takes to raise a healthy companion who likes people.</p>
 
         <BreederNote>
-          <p>If you only remember one thing from this page, make it this: with African Greys you are not comparing birds, you're comparing <em>what comes with them</em>. The $1,700 papered, weaned, vet-checked Grey and the $700 "bargain" are not the same product at different prices — they're two completely different purchases, and only one of them protects you.</p>
+          <p>If you only remember one thing from this page, make it this: the price covers the first few months of your bird's life, done well. Somebody got up at two in the morning for that chick, taught it that hands are friendly, and wrote down its favorite treat. You get to enjoy the next forty years.</p>
         </BreederNote>
 
         <div class="cag-seam" aria-hidden="true"><span class="cag-seam__line"></span><img src="/cag-seam-logo.webp" alt="" width="160" height="53" loading="lazy" /><span class="cag-seam__line"></span></div>
 
-        <!-- 8. H2-3 Cheap = costly -->
-        <h2 id="cheap" class={h2}>Why Is a Cheap African Grey the Most Expensive Mistake?</h2>
-        <p class={p}>Nothing on this page matters more than this section, so we'll be blunt and we won't joke about it: the cheapest African Grey listing is almost never the cheapest bird. A suspiciously low price is the single most reliable sign of a sick, undocumented, unweaned — or entirely imaginary — bird, and the savings vanish the moment reality arrives.</p>
+        <!-- 8. H2-3 Ways to save -->
+        <h2 id="save" class={h2}>How Can You Keep the Cost of an African Grey Down?</h2>
+        <p class={p}>Quite easily, as it turns out. The choice of bird makes the biggest difference, then delivery, then the cage. None of these ideas mean settling for less; they are what we would suggest to a friend.</p>
 
-        <ComparisonTable columns={["Low-price red flag", "What it usually means"]} rows={[
-          { item: "Priced under $1,500", values: ["No papers, unweaned, or a scam"] },
-          { item: "No CITES / DNA / vet certificate", values: ["Illegal, untested, or wild-caught risk"] },
-          { item: "Won't do a live video call", values: ["The bird may not exist"] },
-          { item: "Wants wire, gift card or crypto", values: ["Irreversible — classic advance-fee scam"] },
-          { item: "No verifiable address or licence", values: ["Nobody to hold accountable"] },
-        ]} verdict="Any one of these is a reason to walk away. Two or more is a scam in progress — keep your money." />
-
-        <h3 class={h3}>What Does a Suspiciously Low Price Really Mean?</h3>
-        <h4 class={h4}>The $1,500 Price-Floor Red Flag</h4>
-        <p class={p}>A legitimate, documented, hand-raised African Grey simply costs more than $1,500 to produce, so a price below that floor is doing something other than being generous. Usually it means the paperwork doesn't exist, the bird was never properly weaned or vetted, or the listing is bait for an advance-fee scam where you pay "shipping" for a bird that never ships. The <a href="https://www.bbb.org/scamtracker" class={lnk} style="color:#b04228" target="_blank" rel="noopener noreferrer">Better Business Bureau's scam tracker ↗</a> logs these advance-fee pet cons by the thousand.</p>
-        <h5 class={h5}>Sick, unweaned or undocumented — the cheap-bird risks</h5>
-        <p class={p}>The three cheap-bird outcomes all end at the same place. A sick bird means avian-vet bills that dwarf the saving. An unweaned chick can die in an inexperienced home. An undocumented Grey can't be legally proven captive-bred. You didn't save money — you bought a problem with a discount sticker on it.</p>
-
-        <MythFact
-          myth="A cheaper African Grey is the same bird for less money — a smart buy if I can find one."
-          fact="It's almost never the same bird. The price difference is the testing, papers, weaning and support that were skipped. A cheap Grey is a different, riskier purchase wearing a lower number — and the gap reappears, with interest, at the vet or in a scam you can't reverse." />
-
-        <h3 class={h3}>How Do You Spot a Price Scam?</h3>
-        <h4 class={h4}>The 5-Minute Seller Check</h4>
-        <p class={p}>Before you send a deposit to anyone, run this five-step check. It takes about five minutes and it's the cheapest insurance in birds. If a seller fails any single step, that's your answer — and the more they resist, the clearer the answer gets.</p>
-
-        <figure class="m-0 my-6 mx-auto max-w-[320px] sm:max-w-sm">
-          <img src="/african-grey-5-minute-seller-check-infographic.webp" srcset="/african-grey-5-minute-seller-check-infographic-420w.webp 420w, /african-grey-5-minute-seller-check-infographic.webp 640w" sizes="(min-width:640px) 384px, 90vw" width="640" height="1075" loading="lazy" decoding="async" class="w-full rounded-2xl border border-stone-200" alt="The five-minute African Grey seller check: verify the USDA licence, demand CITES, DNA and vet papers, get a live video call, use reversible payment, confirm a physical location" title="The 5-minute seller check | C.A.Gs" />
-          <figcaption class={figc}>Run this five-step check before you pay anyone — under $1,500 is a red flag.</figcaption>
+        <figure class="m-0 my-6">
+          <img src={igSave.src} srcset={igSave.srcset} sizes={igSave.sizes} width="1200" height="655" loading="lazy" decoding="async" class="w-full rounded-2xl border border-stone-200" alt="Four ways to keep African Grey costs down: choose an adult Congo, consider a Timneh, use your nearest airport, buy one good cage" title="Ways to keep African Grey costs down | C.A.Gs" />
+          <figcaption class={figc}>Four simple ways to spend less.</figcaption>
         </figure>
 
+        <ComparisonTable columns={["What you could do", "What it saves"]} rows={[
+          { item: "Choose an adult Congo instead of a baby", values: ["$600–$800"] },
+          { item: "Choose a Timneh instead of a Congo baby", values: ["$700–$1,000"] },
+          { item: "Meet your bird at the airport", values: ["$165"] },
+          { item: "Buy one good cage instead of upgrading later", values: ["The price of the first cage"] },
+          { item: "Make some toys at home", values: ["A little every month"] },
+        ]} verdict="An adult Congo delivered to your nearest airport comes to $1,885, with every paper included." />
+
+        <h3 class={h3}>Which African Grey Is the Best Value?</h3>
+        <h4 class={h4}>An Adult Congo at $1,700</h4>
+        <p class={p}>People often overlook adults because the babies are so photogenic. An adult Grey still bonds with a new family, and you already know whether it is bold or gentle, loud or quiet. For a first-time owner that can be a real comfort.</p>
+        <h5 class={h5}>Or a Timneh, from $1,500</h5>
+        <p class={p}>Timnehs are smaller and darker, with a maroon tail and a reputation for settling in fast. They eat a little less and are happy in a slightly smaller cage, so you save a bit every year as well. Our <a href="/congo-vs-timneh-african-grey/" class={lnk} style="color:#b04228">Congo and Timneh comparison</a> shows them next to each other.</p>
+
+        <MythFact
+          myth="An adult African Grey won't bond with me the way a baby would."
+          fact="Adults bond too. They may take a few weeks longer to relax, and then they pick their person just as firmly. Many of them have already worked out how to ask for a head scratch." />
+
+        <h3 class={h3}>Where Can You Save After Your Bird Comes Home?</h3>
+        <h4 class={h4}>Four Small Habits That Add Up</h4>
+        <p class={p}>The yearly costs are where good habits pay off. These are the ones we use ourselves.</p>
+
         <ol class="space-y-3 mt-4 mb-2 list-none pl-0">
-          <li class="text-stone-700 leading-relaxed text-[15px]"><strong class="text-logo-dark">1. Verify the licence.</strong> Ask for the USDA licence and breeder details, and confirm they're real before anything else.</li>
-          <li class="text-stone-700 leading-relaxed text-[15px]"><strong class="text-logo-dark">2. Demand the documents.</strong> CITES Appendix I papers, a PCR DNA certificate and an avian-vet certificate — see them before you pay.</li>
-          <li class="text-stone-700 leading-relaxed text-[15px]"><strong class="text-logo-dark">3. Get a live video call.</strong> Ask to see the actual bird, live, on video. A refusal almost always means there's no bird.</li>
-          <li class="text-stone-700 leading-relaxed text-[15px]"><strong class="text-logo-dark">4. Use a reversible payment.</strong> Never wire money or send gift cards or crypto. Use something you can dispute and claw back.</li>
-          <li class="text-stone-700 leading-relaxed text-[15px]"><strong class="text-logo-dark">5. Confirm a physical location.</strong> Verify the address and that the bird is genuinely where the seller says it is.</li>
+          <li class="text-stone-700 leading-relaxed text-[15px]"><strong class="text-logo-dark">1. Share your vegetables.</strong> Peppers, carrots, cooked sweet potato and leafy greens can come straight from your own shopping.</li>
+          <li class="text-stone-700 leading-relaxed text-[15px]"><strong class="text-logo-dark">2. Save your cardboard.</strong> Plain boxes and paper rolls make excellent toys, and your Grey will enjoy the demolition.</li>
+          <li class="text-stone-700 leading-relaxed text-[15px]"><strong class="text-logo-dark">3. Rotate the toys.</strong> Put half away and swap them every couple of weeks. Old toys feel new again.</li>
+          <li class="text-stone-700 leading-relaxed text-[15px]"><strong class="text-logo-dark">4. Keep the yearly checkup.</strong> A short appointment is the cheapest way to stay ahead of any health problem.</li>
         </ol>
 
-        <h5 class={h5}>Licence, papers, video call, reversible payment, location</h5>
-        <p class={p}>Those five are deliberately simple. As <a href="https://consumer.ftc.gov/consumer-alerts/2024/12/getting-pet-avoid-scams" class={lnk} style="color:#b04228" target="_blank" rel="noopener noreferrer">the FTC's guidance on avoiding pet scams ↗</a> documents, the cons rely on you skipping the boring checks in the excitement of a "deal." A real breeder will happily clear every one — we'd rather you ran this check on us than lost money to someone who couldn't. For more, our full <a href="/how-to-avoid-african-grey-parrot-scams/" class={lnk} style="color:#b04228">guide to avoiding African Grey scams</a> walks through the cons in detail.</p>
-        <h6 class={h6} style="color:#b04228">Breeder note: the calls we tell every buyer to make</h6>
-        <p class={p}>We tell buyers to phone the avian vet on the health certificate and to verify the USDA licence — even when the bird is ours. A legitimate breeder has nothing to hide and everything to gain from you checking; the only person who fears a five-minute verification is the one running a scam.</p>
+        <h5 class={h5}>What not to economize on</h5>
+        <p class={p}>The cage, the vet and the pellets. Everything else has room to play with. If you would like help planning it all, our <a href="/how-to-avoid-african-grey-parrot-scams/" class={lnk} style="color:#b04228">African Grey buyer's guide</a> covers the process from first message to first night home.</p>
+        <h6 class={h6} style="color:#b04228">Breeder note: tell us your budget</h6>
+        <p class={p}>We mean that kindly. If you give us a number, we will tell you which of our birds fit it and what is left for the cage. Sometimes the best match turns out to be the less expensive bird.</p>
 
-        <Callout variant="alert" title="Never pay by wire, gift card or crypto for a bird you haven't verified">
-          <p>Irreversible payment is the engine of every bird scam. If a seller pushes wire transfer, gift cards or cryptocurrency — especially with urgency ("another buyer is waiting") — stop. Use a payment method you can dispute, and only after you've seen the bird live and the paperwork in full.</p>
+        <Callout variant="tip" title="A $200 deposit spreads the cost">
+          <p>The deposit holds your bird and comes off the price. The balance isn't due until before travel day, so you can buy the cage and the first bag of food in between.</p>
         </Callout>
 
         <div class="cag-seam" aria-hidden="true"><span class="cag-seam__line"></span><img src="/cag-seam-logo.webp" alt="" width="160" height="53" loading="lazy" /><span class="cag-seam__line"></span></div>
@@ -422,13 +421,13 @@ const figc = "block text-center text-sm text-stone-600 mt-2";
           <figcaption class={figc}>First-year setup beyond the bird — roughly $1,100–$2,400.</figcaption>
         </figure>
 
-        <ComparisonTable columns={costCols} rows={costRows} verdict="Budget roughly $1,100–$2,400 of first-year setup on top of the bird. The cage is the one place not to economise — a Grey lives in it for decades." />
+        <ComparisonTable columns={costCols} rows={costRows} verdict="Budget roughly $1,100–$2,400 of first-year setup on top of the bird. The cage is the one place not to economize — a Grey lives in it for decades." />
 
         <h3 class={h3}>What Are the First-Year Setup Costs?</h3>
         <h4 class={h4}>Cage, Perches, Vet and Food</h4>
         <p class={p}>The big first-year items are a large, safe <a href="/blog/african-grey-parrot-cage-setup/" class={lnk} style="color:#b04228">cage and its perches</a>, a first avian-vet wellness visit, and a few months of good pelleted food and fresh produce. Buy the cage right the first time — a cramped or unsafe one costs more in stress, vet bills and replacement than simply buying well at the start.</p>
         <h5 class={h5}>A realistic first-year budget</h5>
-        <p class={p}>Add it up and a sensible first year beyond the bird runs about $1,100 on the lean end to $2,400 if you go premium on the cage and setup. Shipping belongs in that first-year figure too: our Greys travel on <a href="https://www.iata.org/en/programs/cargo/live-animals/" class={lnk} style="color:#b04228" target="_blank" rel="noopener noreferrer">IATA Live Animals Regulations-compliant ↗</a> flights — $185 to your nearest airport, $350 home. That's the honest number competitors' "just the price" headlines leave out — and knowing it up front is exactly what separates a happy owner from an overwhelmed one.</p>
+        <p class={p}>Add it up and a sensible first year beyond the bird runs about $1,100 on the lean end to $2,400 if you go premium on the cage and setup. Shipping belongs in that first-year figure too: our Greys travel on <a href="https://www.iata.org/en/programs/cargo/live-animals/" class={lnk} style="color:#b04228" target="_blank" rel="noopener noreferrer">IATA Live Animals Regulations-compliant ↗</a> flights — $185 to your nearest airport, $350 home. That's the full first-year picture, and it is nicer to know it now than to meet it one receipt at a time.</p>
 
         <h3 class={h3}>What Does It Cost Every Year After That?</h3>
         <h4 class={h4}>Food, Vet and Toy Replacement</h4>
@@ -458,10 +457,10 @@ const figc = "block text-center text-sm text-stone-600 mt-2";
         <div class="cag-seam" aria-hidden="true"><span class="cag-seam__line"></span><img src="/cag-seam-logo.webp" alt="" width="160" height="53" loading="lazy" /><span class="cag-seam__line"></span></div>
 
         <!-- 11. H2-6 Trust band + birds -->
-        <h2 id="available" class={h2}>What Do You Get From a Breeder Who Prices Honestly?</h2>
-        <p class={p}>You get a price with nothing hidden behind it. Here at C.A.Gs every Grey is hand-raised in Midland, Texas and sold at one fair, fixed figure that already includes <a href="/captive-bred-african-grey-parrot/" class={lnk} style="color:#b04228">PCR DNA sexing, an avian-vet certificate and CITES Appendix I paperwork</a> — captive-bred in the USA, weaned, socialised, and backed by lifetime support and a written health guarantee.</p>
-        <h3 class={h3}>Which of Our Greys Are Available Now?</h3>
-        <p class={p}>Each bird below is priced exactly as described — no "extras," no surprises. PCR DNA-sexed, vet-checked, CITES-documented and ready to reserve with a $200 deposit:</p>
+        <h2 id="available" class={h2}>Which African Greys Are Ready for a New Home?</h2>
+        <p class={p}>Here at C.A.Gs every Grey is hand-raised in Midland, Texas and sold at one fair, fixed figure that already includes <a href="/captive-bred-african-grey-parrot/" class={lnk} style="color:#b04228">PCR DNA sexing, an avian-vet certificate and CITES Appendix I paperwork</a> — captive-bred in the USA, weaned, socialized, and backed by lifetime support and a written health guarantee.</p>
+        <h3 class={h3}>Meet the Birds</h3>
+        <p class={p}>The price on each card is the price of the bird, papers included. PCR DNA-sexed, vet-checked, CITES-documented and ready to reserve with a $200 deposit:</p>
         <div class="grid sm:grid-cols-2 gap-5 mt-2">
           {birds.map((b) => (
             <BirdCard
@@ -472,7 +471,7 @@ const figc = "block text-center text-sm text-stone-600 mt-2";
           ))}
         </div>
         <div class="bg-white rounded-2xl border border-stone-200 p-6 text-center mt-6 mb-2">
-          <p class="font-lora font-bold text-2xl mb-2 text-logo-dark">Want the full price, in writing?</p>
+          <p class="font-lora font-bold text-2xl mb-2 text-logo-dark">Found one you like?</p>
           <p class="text-stone-600 mb-1">Ships nationwide · $185 airport · $350 home</p>
           <p class="text-stone-500 text-sm mb-5">IATA-compliant transport · Delta / United / American · IATA LAR</p>
           <a href="/available/" class="inline-block bg-clay text-white font-sora font-semibold px-7 py-3 mr-2" style="border-radius:50px">See all available African Greys</a>
@@ -508,7 +507,7 @@ const figc = "block text-center text-sm text-stone-600 mt-2";
   </div>
 
   <!-- Newsletter -->
-  <Newsletter variant="bottom" action="https://formspree.io/f/xrejpnvn" bottomText="New hand-raised clutches and honest pricing before they're listed — socialised families first." />
+  <Newsletter variant="bottom" action="https://formspree.io/f/xrejpnvn" bottomText="Hear about new hand-raised clutches and their prices before they go on the site." />
 
   <StickyCta label="See available African Greys" href="/available/" />
 </BaseLayout>
