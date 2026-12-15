@@ -25,7 +25,7 @@ import locations from '../../../data/locations.json';
 // ============================================================================
 
 const title = "African Grey Parrots for Sale Near You, State by State | C.A.Gs";
-const description = "African Grey parrots for sale near you: 24 state and 15 metro pages, six birds with printed prices, pickup within 2–3 hours, or $185 airport / $350 home.";
+const description = "African Grey parrots for sale near you: 24 state and 15 metro pages, six birds with printed prices, and delivery to all 50 states at $185 airport / $350 home.";
 const canonical = "https://congoafricangreys.com/african-grey-parrots-for-sale-near-me/";
 
 const IMG = "/images/near-me-page/";
@@ -88,7 +88,7 @@ const counters = [
   { n: String(birdCount), l: "Birds reservable today" },
   { n: String(states.length), l: "States with a page" },
   { n: String(metros.length), l: "Metro pages" },
-  { n: "2–3 h", l: "Pickup drive radius" },
+  { n: "50", l: "States we deliver to" },
   { n: airport, l: "Airport cargo" },
   { n: home, l: "Home delivery" },
   { n: floor, l: "Aviary floor price" },
@@ -99,9 +99,9 @@ const counters = [
 const sections = [
   { n: "01", id: "search", label: "Your search", tag: "Why" },
   { n: "02", id: "grid", label: "Your state", tag: states.length + metros.length + " pages" },
-  { n: "03", id: "distance", label: "Distance", tag: "Drive · fly" },
+  { n: "03", id: "distance", label: "Distance", tag: "Delivery" },
   { n: "04", id: "birds", label: "The birds", tag: birdCount + " now" },
-  { n: "05", id: "cheap", label: "Cheap ads", tag: "Caution" },
+  { n: "05", id: "cheap", label: "What you pay", tag: floor },
   { n: "06", id: "papers", label: "Paperwork", tag: "5 docs" },
   { n: "07", id: "arrival", label: "If unwell", tag: "72h" },
   { n: "08", id: "faq", label: "Questions", tag: "12 Q" },
@@ -132,9 +132,9 @@ const ledgerRows = states
   .sort((a, b) => (a.abbr === "TX" ? -1 : b.abbr === "TX" ? 1 : a.state.localeCompare(b.state)))
   .map((s) => ({
     state: s.state, abbr: s.abbr, href: stateHref(s),
-    route: s.abbr === "TX" ? "Drive to us, or fly from Midland International Air and Space Port (MAF)" : "Flies from MAF, our airport",
-    port: s.abbr === "TX" ? "Collect here; DFW, IAH and AUS by air" : (namedAirports[s.abbr] ?? "Named when you ask"),
-    tier: s.abbr === "TX" ? "Free pickup within 2–3 h · " + airport + " · " + home : airport + " airport · " + home + " home",
+    route: "Flies from MAF, our airport",
+    port: s.abbr === "TX" ? "DFW, IAH and AUS" : (namedAirports[s.abbr] ?? "Named when you ask"),
+    tier: airport + " airport · " + home + " home",
   }));
 
 // ---- Tool (brief §14) · route finder: one ledger row, plus the metro pages in that state. ----
@@ -152,22 +152,22 @@ const readMore = [
   { href: "/african-grey-parrot-for-sale-florida/", img: IMG + "read-african-grey-parrot-for-sale-florida-hero", kicker: "A state page", title: "African Grey parrots for sale in Florida", sub: "What every state page in the grid does: the route, the cost, the avian vets and the birds, written for one state." },
   { href: "/african-grey-parrot-breeders-comparison/", img: IMG + "read-african-grey-parrot-breeders-comparison-hero", kicker: "Compare", title: "How African Grey breeders compare", sub: "Shops, aggregators and family aviaries set side by side on paperwork, price and access." },
   { href: "/african-grey-parrot-health-guarantee/", img: IMG + "read-african-grey-parrot-health-guarantee-hero", kicker: "Guarantee", title: "The health guarantee, word for word", sub: "What the 72-hour term covers, what the 24-hour transit window adds, and how to use either." },
-  { href: "/trusted-african-grey-parrot-breeders/", img: IMG + "read-trusted-african-grey-parrot-breeders-hero", kicker: "Vetting", title: "Finding a breeder you can check", sub: "The licence search, the address test and the video call, in the order to run them." },
+  { href: "/trusted-african-grey-parrot-breeders/", img: IMG + "read-trusted-african-grey-parrot-breeders-hero", kicker: "Our aviary", title: "The family behind the birds", sub: "Who we are, how we raise a chick and what we are like to buy from." },
 ];
 
 // ---- QAB — 12 questions from the Sprint 0 PAA set and the near-me query cluster. ----
 const faqs = [
-  { q: "Is there a breeder selling African Greys near me?", a: "Probably not from a breeder, and that is the honest answer for most of the country. A search for a Grey near you returns bird shops, rescues and classified ads because those are the businesses with a pin in your town. We are one aviary in west Texas. What we can offer instead is a page written for your state or your metro, a real bird with a price beside it, and a route that gets the bird to you inside a day. Start with the grid on this page." },
+  { q: "Is there a breeder selling African Greys near me?", a: "Probably not in your own town, but there is one who delivers to it. We are a family aviary in west Texas and every bird on this page flies to all 50 states, usually landing the same day it leaves. Start with the grid on this page, find your state or city, and you will see the route and the price." },
   { q: "Is an African Gray parrot the same bird as an African Grey?", a: "Yes. Gray is the American spelling and grey is the British one, and the bird does not mind which you use. Both spellings, and both parrot and parrots, land buyers on this page, which is why we say it plainly here rather than pretending there are two species. The two birds that do differ are Congo and Timneh, and the cards further down show which of ours is which." },
-  { q: "Where can I safely purchase an African Grey near me?", a: "From a seller with an address you can visit, a licence you can look up and a bird you can see move on a live video call today. Those three tests remove nearly every fake listing on their own. Run them on us first: the C.A.Gs licence is searchable on the USDA public database, our address is on the contact page, and we do video calls on request before any deposit." },
-  { q: "What will an African Grey near me cost?", a: "Between " + floor + " and " + ceiling + " here, with the low end a Timneh hen and the top the two-bird companion pair, and every figure is printed on its card rather than quoted after you enquire. Local classifieds will show you anything from a few hundred dollars to several thousand for what looks like the same bird, and the section on cheap listings explains why the low end is usually not a bird at all." },
-  { q: "Is an African Grey legal to keep in my state?", a: "As a pet owner in the United States, yes. The international treaty listing for this species restricts commercial trade in wild-caught birds; it does not stop you owning a captive-bred bird with its paperwork in order, which is what every bird here is. A few cities and homeowner associations have rules about the number of birds or about noise, so check locally if you plan to keep several." },
-  { q: "How far will you drive to deliver a bird?", a: "We do not drive deliveries beyond our own area. Inside a two to three hour radius of us you come to the aviary, meet the bird, and take it home in your own car, which costs nothing. Beyond that the bird flies, either to your nearest cargo airport at " + airport + " or to your door at " + home + ". The drive-or-fly line is explained in the distance section above." },
+  { q: "Where can I buy an African Grey near me?", a: "You can buy one from us wherever you live in the United States. We raise Congo and Timneh Greys in our home in west Texas and fly them to every state, at " + airport + " to your nearest cargo airport or " + home + " to your door. Pick your state on this page to see which airport is closest to you." },
+  { q: "What will an African Grey near me cost?", a: "Between " + floor + " and " + ceiling + " here, with the low end a Timneh hen and the top the two-bird companion pair. Every figure is printed on its card, and delivery adds " + airport + " or " + home + ". The price is the same in every state." },
+  { q: "Is an African Grey legal to keep in my state?", a: "As a pet owner in the United States, yes. The international treaty listing for this species covers international trade; it does not stop you owning a captive-bred bird with its paperwork in order, which is what every bird here is. A few cities and homeowner associations have rules about the number of birds or about noise, so check locally if you plan to keep several." },
+  { q: "How does the bird get from your home to mine?", a: "By air. We book the flight, settle the bird in its crate and take it to the airport ourselves. You meet it at your nearest cargo airport for " + airport + ", or it comes to your door for " + home + ". Either way we agree the date with you first, and you have our phone number all day." },
   { q: "Which airport will my bird arrive at?", a: "The nearest major airport with a live-animal cargo counter served by a direct or single-connection flight from here. For most states that is the obvious one, and the Distance Ledger on this page lists the counters our state pages already name. Where a state has more than one option we choose by flight time, not by which is closest on a map, because a shorter day matters more to the bird than fewer miles to you." },
-  { q: "Can I reserve a bird before I have seen it in person?", a: "Yes, with a video call first. A " + deposit + " deposit holds a named bird while you arrange travel or a flight date, and it comes off the balance. What a deposit never does is buy a photograph: you are reserving a specific bird you have watched move, on a call we set up with you, not a listing image that could belong to anyone." },
-  { q: "Does the paperwork change if the bird crosses state lines?", a: "No. The same folder leaves with the bird whether it is collected here in Texas or lands in Massachusetts: the written health guarantee, the avian veterinary certificate, the sexing certificate, the captive-bred treaty paperwork and the hatch record. The health certificate is the one document the airline asks to see, so it travels on the crate rather than in the post." },
-  { q: "What if the bird arrives unwell?", a: "Call us the same day. The 72-hour written term starts when you take possession, and the first call is what makes it usable, because it lets us arrange an avian veterinary visit near you while the window is open. We also cover anything transit-related for the first 24 hours. Our address and our licence stand behind that term, which is more than a classified listing can say." },
-  { q: "Do you have a bird shop or showroom I can visit?", a: "No. We are a home aviary, not a shop, and that is the difference this whole page is about. A shop resells birds it did not hatch; we hatched, hand-fed and weaned every bird on this page in our house. You are welcome to visit by appointment if you are within driving distance; the showroom is our living room, and the floor model talks back." },
+  { q: "How do I reserve a bird from another state?", a: "Fill in the short form and tell us which bird you like. We reply within a day with photos and answers, and when you are ready a refundable " + deposit + " deposit holds that bird for you while we book the flight. The deposit comes off the price." },
+  { q: "Does the paperwork change if the bird crosses state lines?", a: "No. The same folder leaves with the bird whether it lands in Ohio or in Massachusetts: the written health guarantee, the avian veterinary certificate, the sexing certificate, the captive-bred treaty paperwork and the hatch record. The health certificate is the one document the airline asks to see, so it travels on the crate rather than in the post." },
+  { q: "What if the bird arrives unwell?", a: "Call us the same day. The 72-hour written term starts when you take possession, and the first call is what makes it usable, because it lets us arrange an avian veterinary visit near you while the window is open. We also cover anything transit-related for the first 24 hours." },
+  { q: "Are you a bird shop?", a: "No, we are a home aviary. We hatched, hand-fed and weaned every bird on this page in our own house, so we can tell you what each one is like to live with rather than reading it off a tag. Ask us anything about a bird and Mark or Teri will answer you personally." },
   { q: "My state is not in your grid. Can you still ship to me?", a: "Yes. We ship to all fifty states. The grid lists the states and metros that have their own page on this site, not the limit of where a bird can fly. Use the form at the bottom, tell us your city, and we will reply with the route and the cost, which is the same " + airport + " or " + home + " everywhere in the country." },
 ];
 
@@ -192,7 +192,7 @@ const groupSchema = {
   "@context": "https://schema.org", "@type": "Product",
   name: "African Grey Parrots for Sale Near You, Routed by State and Metro",
   image: [site + IMG + "african-grey-parrots-for-sale-near-me-hero.webp", site + IMG + "choose-your-state-or-metro-area-infographic.webp"],
-  description: "Captive-bred African Grey parrots from a family aviary in Midland, Texas, matched to buyers in every state: pickup within a two to three hour drive, or airport cargo and home delivery nationwide.",
+  description: "Captive-bred African Grey parrots from a family aviary in Midland, Texas, with airport cargo and home delivery to every state.",
   category: "Companion parrot",
   brand: { "@type": "Organization", name: "C.A.Gs" },
   offers: { "@type": "AggregateOffer", lowPrice: String(Math.min(...available.map((b) => b.price))),
@@ -233,10 +233,10 @@ const heroSizes = "(max-width: 700px) 100vw, (max-width: 980px) 44vw, 520px";
           <ul class="hero-metrics" aria-label="This page at a glance">
             <li><b>{states.length + metros.length}</b><span>Pages to route you to</span></li>
             <li><b>{birdCount}</b><span>Birds reservable</span></li>
-            <li><b>2–3 h</b><span>Drive-to-us radius</span></li>
+            <li><b>50</b><span>States we deliver to</span></li>
           </ul>
           <h1>African Grey Parrots for Sale Near You — Find Your State, <em>Not a Classified Ad</em></h1>
-          <p class="lead text-cream">If you typed African Grey parrots for sale near me, here is what near means for a bird that hatched in one house in Texas: you are close enough to drive here, or your bird flies to your nearest cargo counter. Pick your state below and the page you land on is written for where you live. Everything else on this page is why that beats the listing sites your search showed you first.</p>
+          <p class="lead text-cream">If you typed African Grey parrots for sale near me, here is what near means for a bird that hatched in one house in Texas: your bird flies to the airport closest to you, or all the way to your door. Pick your state below and the page you land on is written for where you live. Everything else on this page is why that beats the listing sites your search showed you first.</p>
           <div class="hero-cta">
             <a class="btn btn-clay" href="#grid">Find your state or metro</a>
             <a class="btn btn-ghost" href="#birds">See the {birdWord} birds</a>
@@ -296,10 +296,9 @@ const heroSizes = "(max-width: 700px) 100vw, (max-width: 980px) 44vw, 520px";
       <div class="content">
 
         <!-- ===================== K3 GREEN LEDGER · near vs reachable ===================== -->
-        <div class="k3" role="note" aria-label="Near versus reachable, in five lines">
-          <p class="k3-title">Near, or Reachable — the Five Lines That Decide It</p>
-          <div class="k3-row"><span>Within two to three hours of us by car</span><b>Come and collect, free</b></div>
-          <div class="k3-row"><span>Everywhere else in the country</span><b>Flies, {airport} airport</b></div>
+        <div class="k3" role="note" aria-label="How a bird reaches you, in four lines">
+          <p class="k3-title">How Your Bird Reaches You, in Four Lines</p>
+          <div class="k3-row"><span>To the big airport nearest you</span><b>{airport} by air</b></div>
           <div class="k3-row"><span>Straight to your door</span><b>{home} home delivery</b></div>
           <div class="k3-row"><span>Pages written for your area</span><b>{states.length} states · {metros.length} metros</b></div>
           <div class="k3-row last"><span>Birds with a printed price today</span><b>{birdCount}, from {floor}</b></div>
@@ -309,7 +308,7 @@ const heroSizes = "(max-width: 700px) 100vw, (max-width: 980px) 44vw, 520px";
         <div class="k5" role="note" aria-label="Four facts in capsules">
           <div class="cap"><b>West Texas</b><span>The one aviary</span></div>
           <div class="cap"><b>50 states</b><span>Every one flown to</span></div>
-          <div class="cap"><b>Video call</b><span>Before any deposit</span></div>
+          <div class="cap"><b>{deposit} deposit</b><span>Refundable, holds your bird</span></div>
           <div class="cap"><b>{floor}</b><span>Floor price, printed</span></div>
         </div>
 
@@ -387,7 +386,7 @@ const heroSizes = "(max-width: 700px) 100vw, (max-width: 980px) 44vw, 520px";
                srcset={IMG + "african-greys-for-sale-state-by-state-infographic-760.webp 760w, " + IMG + "african-greys-for-sale-state-by-state-infographic.webp 1408w"}
                sizes="(max-width: 900px) 100vw, 760px" width="1408" height="768" loading="lazy" decoding="async"
                alt="A tabbed index standing in for the state-by-state destination list">
-          <p>Twenty-four state pages plus California, grouped by region so you can find yours without reading an alphabet. Texas is the only tile where the answer can be a drive; every other state's page opens with the flight.</p>
+          <p>Twenty-four state pages plus California, grouped by region so you can find yours without reading an alphabet. Each one opens with the airport and the delivery prices for that state.</p>
 
           {regions.map((r) => (
             <div class="grid-region">
@@ -446,11 +445,8 @@ const heroSizes = "(max-width: 700px) 100vw, (max-width: 980px) 44vw, 520px";
         <!-- ===================== §3 · HOW CLOSE, REALLY ===================== -->
         <section class="sec" id="distance">
           <h2>How Close Are We to You, Really?</h2>
-          <p class="opener">Close enough to drive if you live within two or three hours of west Texas; a flight away for everyone else. We would rather say that on the first screen than let a “near me” phrase imply a bird shop on your corner.</p>
-          <img class="sec-img inf-img" src={IMG + "midland-pickup-radius-or-fly-infographic.webp"}
-               srcset={IMG + "midland-pickup-radius-or-fly-infographic-760.webp 760w, " + IMG + "midland-pickup-radius-or-fly-infographic.webp 1408w"}
-               sizes="(max-width: 900px) 100vw, 760px" width="1408" height="768" loading="lazy" decoding="async"
-               alt="Midland pickup radius and nationwide flight routes from the C.A.Gs aviary">
+          <p class="opener">About one flight. Our birds hatch in west Texas and leave from Midland’s own airport, so most buyers are holding theirs the same day it sets off. Tell us your city and we will name the airport and the likely travel time.</p>
+          <img class="sec-img inf-img" src="/images/near-me-page/from-our-aviary-to-your-home-infographic.webp" srcset="/images/near-me-page/from-our-aviary-to-your-home-infographic-460.webp 460w, /images/near-me-page/from-our-aviary-to-your-home-infographic-760.webp 760w, /images/near-me-page/from-our-aviary-to-your-home-infographic.webp 1408w" sizes="(max-width: 900px) 100vw, 760px" width="1408" height="768" loading="lazy" decoding="async" alt="Route from our Midland aviary to a buyer&#x27;s home in one flight" />
 
           <div class="tblwrap">
             <table class="tblI">
@@ -493,33 +489,26 @@ const heroSizes = "(max-width: 700px) 100vw, (max-width: 980px) 44vw, 520px";
             </ul>
           </div>
 
-          <h3>Pickup in Midland, Texas — Within Two or Three Hours</h3>
-          <img class="sec-img inf-img" src={IMG + "midland-pickup-within-two-or-three-hours-infographic.webp"}
-               srcset={IMG + "midland-pickup-within-two-or-three-hours-infographic-760.webp 760w, " + IMG + "midland-pickup-within-two-or-three-hours-infographic.webp 1408w"}
-               sizes="(max-width: 900px) 100vw, 760px" width="1408" height="768" loading="lazy" decoding="async"
-               alt="The drive-time band inside which buyers collect in person">
-          <p>Collecting in person costs nothing and it is the way we would buy a bird ourselves. You meet the parents, you see the room the chick was weaned in, and the bird rides home in your car in a carrier on the passenger seat. Buyers inside that radius collect in person, and the drive home with the carrier belted in is the first hour of the bird's new life with you.</p>
-
-          <h3>Everywhere Else Flies</h3>
+          <h3>How the Flight Works</h3>
           <img class="sec-img inf-img" src={IMG + "everywhere-else-flies-nationwide-infographic.webp"}
                srcset={IMG + "everywhere-else-flies-nationwide-infographic-760.webp 760w, " + IMG + "everywhere-else-flies-nationwide-infographic.webp 1408w"}
                sizes="(max-width: 900px) 100vw, 760px" width="1408" height="768" loading="lazy" decoding="async"
-               alt="Flight arcs fanning out to buyers beyond the drive radius">
-          <p>Past the drive line the bird flies as manifested live-animal cargo on the shortest route we can book. <a href="https://www.iata.org/en/programs/ops-infra/live-animals/" target="_blank" rel="noopener noreferrer">The IATA Live Animals Regulations ↗</a> set the crate standard, and the crate is built to them. Delta Cargo, United Cargo and American Airlines Cargo all carry them; which one we use depends on your city. Total transit is usually under eight hours, and the bird is fully weaned and vet-cleared before it is booked, never the other way round.</p>
+               alt="Flight arcs fanning out from Midland, Texas to buyers across the country">
+          <p>Your bird flies as manifested live-animal cargo on the shortest route we can book. <a href="https://www.iata.org/en/programs/ops-infra/live-animals/" target="_blank" rel="noopener noreferrer">The IATA Live Animals Regulations ↗</a> set the crate standard, and the crate is built to them. Delta Cargo, United Cargo and American Airlines Cargo all carry them; which one we use depends on your city. Total transit is usually under eight hours, and the bird is fully weaned and vet-cleared before it is booked, never the other way round.</p>
           <p class="ship-line">Ships nationwide · <b>{airport}</b> airport cargo · <b>{home}</b> home delivery · a cabin seat with a flight nanny is quoted per route, {cabin}</p>
 
           <h4>How Much Is Delivery to Your Address?</h4>
           <img class="sec-img inf-img" src={IMG + "how-much-delivery-to-your-address-costs-infographic.webp"}
                srcset={IMG + "how-much-delivery-to-your-address-costs-infographic-760.webp 760w, " + IMG + "how-much-delivery-to-your-address-costs-infographic.webp 1408w"}
                sizes="(max-width: 900px) 100vw, 760px" width="1408" height="768" loading="lazy" decoding="async"
-               alt="Airport collection set against door delivery by what each costs">
+               alt="Airport delivery set against door delivery by what each costs">
           <p>{home}, flat, anywhere in the country, on a date we agree with you first. It is the airport route plus the last leg to your door, and it suits buyers who cannot get to a cargo desk on a weekday afternoon. Most people choose the airport and save the difference; a pair of birds and anyone more than an hour from the counter are the two cases where we suggest the door.</p>
 
           <h5>{airport} to Your Nearest Cargo Airport, {home} to Your Door</h5>
           <p>Two numbers, printed here and on every bird card, and the same in Maine as in Arizona. There is no surcharge for a “remote” state and no fee added after you reserve. If you ever see a delivery figure from us that is not one of those two, it is a cabin seat, and we will have said so in writing.</p>
 
-          <h6>From Midland: The Drive-or-Fly Line</h6>
-          <p>Roughly three hours by car in any direction. Inside it, come and get your bird. Outside it, we do not drive, because a bird in a car for nine hours has had a worse day than a bird in a crate for four. The flight is kinder, and it is what we would choose for our own.</p>
+          <h6>From Midland: Why We Fly Instead of Drive</h6>
+          <p>A few hours in a crate is easier on a Grey than a long day in a car. We look for the shortest route to your airport and agree the day with you before anything is booked.</p>
         </section>
 
         <div class="seam-wrap"><img class="seam" src={seam} alt="" loading="lazy" width="182" height="60" decoding="async"></div>
@@ -589,65 +578,49 @@ const heroSizes = "(max-width: 700px) 100vw, (max-width: 980px) 44vw, 520px";
           <p>Whichever bird it is, it was raised under what we call <em>The Benjamin Home-Raising Protocol</em>: hand-fed in our kitchen on a schedule we keep ourselves, and held here until it is weaned and eating unaided between twelve and sixteen weeks. Its manners around people come from <em>The Midland Socialization Method</em>, which is our name for the family handling and daily out-of-cage routine every chick gets before it is ever listed. Both are our names for our own practice, not certificates anyone issued us.</p>
           <p><StatementLabel kind="fact" source="https://www.iucnredlist.org/species/22724813/154068029" />An African Grey lives 40 to 60 years in a home, so a bird matched to your household this year may still be in it in the 2070s. That is the reason we would rather you took a week over the choice than an afternoon.</p>
 
-          <h4>Can I Reserve a Bird Before I Travel to See It?</h4>
-          <p>Yes, after a video call. A {deposit} deposit holds a named bird while you sort out a flight date or a weekend to drive down, and it comes off the balance. We will not take one from somebody who has only seen a photograph, because a photograph is the one thing every fake listing in the country also has.</p>
+          <h4>Can I Reserve a Bird From Another State?</h4>
+          <p>Yes. Send the form, ask us anything you like about the bird, and a refundable {deposit} deposit keeps it yours while we find a flight that suits you. The deposit comes off the price.</p>
 
-          <h5>A Deposit Holds a Named Bird — It Never Buys a Photograph</h5>
-          <p>The distinction matters more for a buyer at a distance than for one who can drive here. When you cannot walk into the room, the live call is the room: you watch the bird step up, you ask it something it has to answer today, and you see the band on its leg. Then the deposit means something. Before that, it only means you trust a picture.</p>
+          <h5>Your {deposit} Deposit Puts Your Name on One Bird</h5>
+          <p>Once you have chosen, that bird comes off the page and is yours. Ask for news any time between then and travel day and we will happily send it.</p>
 
           <h6>Ask Before You Drive: What to Confirm First</h6>
-          <aside class="k4" aria-label="Ask before you drive">
-            <p class="k4-h">Four things to confirm before you get in the car or book a flight</p>
+          <aside class="k4" aria-label="Before travel day">
+            <p class="k4-h">Four things we will tell you before travel day</p>
             <ul class="k4-list">
-              <li><span set:html={tick} /><span>That the bird is weaned and eating on its own, with a date, not “nearly”.</span></li>
-              <li><span set:html={tick} /><span>That the sexing certificate and the vet certificate already exist in the bird's name.</span></li>
+              <li><span set:html={tick} /><span>The date your bird finished weaning and what it eats now.</span></li>
+              <li><span set:html={tick} /><span>That its DNA sexing and vet certificates are packed and ready.</span></li>
               <li><span set:html={tick} /><span>Which cargo counter, or which door, the bird is booked to, and on what day.</span></li>
               <li><span set:html={tick} /><span>Who answers the phone on arrival day if something looks wrong.</span></li>
             </ul>
           </aside>
-          <p>Every one of those has a plain answer from us, and the answers are the same whether you are collecting in person or meeting a crate. A seller who cannot give them is not ready to place a bird, however near they are.</p>
+          <p>We send all of this in one message, so there is nothing left to chase. If you think of something else at ten at night, write to us and we will pick it up in the morning.</p>
         </section>
 
-        <div class="ticket"><a class="ticket-cta" href="#reserve">Reserve one of these birds after a video call <span aria-hidden="true">→</span></a></div>
+        <div class="ticket"><a class="ticket-cta" href="#reserve">Reserve one of these birds <span aria-hidden="true">→</span></a></div>
 
         <div class="seam-wrap"><img class="seam" src={seam} alt="" loading="lazy" width="182" height="60" decoding="async"></div>
 
-        <!-- ===================== §5 · CHEAP AND THE CLASSIFIEDS ===================== -->
+        <!-- ===================== §5 · WHAT YOU PAY ===================== -->
         <section class="sec" id="cheap">
-          <h2>Why Are “Cheap” African Greys Near You Usually a Scam?</h2>
-          <p class="opener">Because the cheapest thing in this trade to produce is a listing, and the most expensive is a weaned bird. The word cheap sits on every near-me search suggestion we measured, and a classified site sits fourth in the results. Those two facts are related.</p>
-          <img class="sec-img inf-img" src={IMG + "same-african-grey-three-classified-prices-infographic.webp"}
-               srcset={IMG + "same-african-grey-three-classified-prices-infographic-760.webp 760w, " + IMG + "same-african-grey-three-classified-prices-infographic.webp 1408w"}
-               sizes="(max-width: 900px) 100vw, 760px" width="1408" height="768" loading="lazy" decoding="async"
-               alt="The same African Grey advertised at three different prices on three classified sites">
-          <p>On one Maryland results page we saw the species offered at $800 and at $5,555 within a few lines of each other. Neither number described a bird we could examine. Our floor is {floor} because hand-feeding, the pre-sale avian examination, the screening panel, the sexing assay and the paperwork cost what they cost, and a listing that undercuts that has left something out. <a href="/how-to-avoid-african-grey-parrot-scams/">Our full guide to fake listings</a> goes through the payment routes and pressure lines; this section covers only what the near-me searcher runs into.</p>
+          <h2>How Much Does an African Grey Near You Cost?</h2>
+          <p class="opener">From {floor} for a Timneh, up to {ceiling} for our pair of Congos. The price is the same whether you live in Florida or Washington, and it is printed on every bird above. Delivery is the only thing to add.</p>
+          <img class="sec-img inf-img" src="/images/near-me-page/african-grey-prices-congo-timneh-pair-infographic.webp" srcset="/images/near-me-page/african-grey-prices-congo-timneh-pair-infographic-460.webp 460w, /images/near-me-page/african-grey-prices-congo-timneh-pair-infographic-760.webp 760w, /images/near-me-page/african-grey-prices-congo-timneh-pair-infographic.webp 1408w" sizes="(max-width: 900px) 100vw, 760px" width="1408" height="768" loading="lazy" decoding="async" alt="African Grey prices by type: Timneh, Congo and companion pair" />
 
-          <h3>What Classified Listings Leave Out</h3>
-          <img class="sec-img inf-img" src={IMG + "what-classified-listings-leave-out-infographic.webp"}
-               srcset={IMG + "what-classified-listings-leave-out-infographic-760.webp 760w, " + IMG + "what-classified-listings-leave-out-infographic.webp 1408w"}
-               sizes="(max-width: 900px) 100vw, 760px" width="1408" height="768" loading="lazy" decoding="async"
-               alt="The parts a classified advertisement tears away before you arrive">
-          <p>The parents, the weaning weight, the veterinarian's name, the band number and an address. A classified ad has a photo, a price and a phone number, and the photo often belongs to someone else's bird; run it through a reverse image search and see how many other listings it appears on. That is not always fraud; sometimes it is a shop reselling without records. The result for you is the same: nothing to check.</p>
+          <h3>What Is Included in the Price?</h3>
+          <img class="sec-img inf-img" src="/images/near-me-page/included-in-your-african-grey-price-infographic.webp" srcset="/images/near-me-page/included-in-your-african-grey-price-infographic-460.webp 460w, /images/near-me-page/included-in-your-african-grey-price-infographic-760.webp 760w, /images/near-me-page/included-in-your-african-grey-price-infographic.webp 1408w" sizes="(max-width: 900px) 100vw, 760px" width="1408" height="768" loading="lazy" decoding="async" alt="Six things included in the price of every African Grey near you" />
+          <p>Everything your bird needs to leave us in good shape: hand-feeding until it is weaned, DNA sexing, a screening panel, an exam by an avian vet, the captive-bred papers and our written 72-hour guarantee. <a href="/african-grey-parrot-price/">Our price guide</a> adds up the cage, food and vet costs for the first year as well.</p>
 
-          <h4>What Did We Measure Across the Listing Sites?</h4>
-          <img class="sec-img inf-img" src={IMG + "what-we-measured-across-the-listing-sites-infographic.webp"}
-               srcset={IMG + "what-we-measured-across-the-listing-sites-infographic-760.webp 760w, " + IMG + "what-we-measured-across-the-listing-sites-infographic.webp 1408w"}
-               sizes="(max-width: 900px) 100vw, 760px" width="1408" height="768" loading="lazy" decoding="async"
-               alt="One seller's listings pinned together across three separate sites">
-          <p>We followed one seller's birds across three sites on a single August afternoon and wrote down the asking price on each. The photographs matched. The prices did not, by thousands of dollars, and none of the three listings named a vet, a lab or a band. We did not average the three, because an average of three numbers for the same bird is still not a price.</p>
+          <h4>Which of Our Birds Costs the Least?</h4>
+          <p>Evie, our Timneh hen, at {floor}. If you have your heart set on a Congo, Bery is the lowest-priced of ours. Neither price says anything bad about the bird. Timnehs simply sell for less than Congos, and Bery is a year old, past the tiny-baby stage that many buyers ask for first.</p>
 
-          <h5>One Seller's Birds Carried Three Different Prices on a Single Day</h5>
-          <p>A classified ad at the bottom of the spread, the seller's own site in the middle, an aggregator at the top, all live at once. The buyer who found the cheap one thought they had found a bargain. They had found the same bird, priced for the audience the platform attracts.</p>
+          <h5>Two Delivery Prices, the Same in Every State</h5>
+          <img class="sec-img inf-img" src="/images/near-me-page/same-delivery-price-in-every-state-infographic.webp" srcset="/images/near-me-page/same-delivery-price-in-every-state-infographic-460.webp 460w, /images/near-me-page/same-delivery-price-in-every-state-infographic-760.webp 760w, /images/near-me-page/same-delivery-price-in-every-state-infographic.webp 1408w" sizes="(max-width: 900px) 100vw, 760px" width="1408" height="768" loading="lazy" decoding="async" alt="US map showing one airport price and one home delivery price for all states" />
+          <p>Add {airport} if you are happy to meet the bird at the airport, or {home} to have it brought to the house. Nothing else gets added at checkout.</p>
 
-          <h6>Ask Before You Drive: The Three Questions a Fake Listing Cannot Answer</h6>
-          <p>What number is on the leg band, which avian veterinarian examined the bird, and can we see it move on a call right now. A real seller answers all three inside a minute. A fake one has a reason, and the reason is usually that the bird is travelling, or that the seller is deployed overseas, or that a courier is standing by. Do not drive to a listing that fails those three. Do not wire money to one either.</p>
-
-          <h3>What a Real Breeder Will Always Let You Do</h3>
-          <img class="sec-img inf-img" src={IMG + "what-a-real-breeder-always-lets-you-do-infographic.webp"}
-               srcset={IMG + "what-a-real-breeder-always-lets-you-do-infographic-760.webp 760w, " + IMG + "what-a-real-breeder-always-lets-you-do-infographic.webp 1408w"}
-               sizes="(max-width: 900px) 100vw, 760px" width="1408" height="768" loading="lazy" decoding="async"
-               alt="Four things an honest breeder always allows before a sale">
-          <p>A real breeder lets you check, see, read and dispute before you pay. Run all four on us: the licence is on the federal public search, the video call comes before the {deposit} deposit, the folder opens on that call, and the deposit goes by a method you can dispute. The one sentence you will not hear from a real breeder is any version of “you need to decide today”. A bird that may live sixty years can wait for a phone call.</p>
+          <h3>Can You Help Me Choose?</h3>
+          <img class="sec-img inf-img" src="/images/near-me-page/help-choosing-an-african-grey-infographic.webp" srcset="/images/near-me-page/help-choosing-an-african-grey-infographic-460.webp 460w, /images/near-me-page/help-choosing-an-african-grey-infographic-760.webp 760w, /images/near-me-page/help-choosing-an-african-grey-infographic.webp 1408w" sizes="(max-width: 900px) 100vw, 760px" width="1408" height="768" loading="lazy" decoding="async" alt="Three kinds of African Grey buyers ask for: a talker, a calm companion or two friends" />
+          <p>Gladly. Tell us whether you want a talker, a quiet companion or two birds who already like each other. Add a word about your household and your budget, and we will write back with the one we would choose and the reason for it.</p>
         </section>
 
         <div class="seam-wrap"><img class="seam" src={seam} alt="" loading="lazy" width="182" height="60" decoding="async"></div>
@@ -655,7 +628,7 @@ const heroSizes = "(max-width: 700px) 100vw, (max-width: 980px) 44vw, 520px";
         <!-- ===================== §6 · WHAT ARRIVES ===================== -->
         <section class="sec" id="papers">
           <h2>What Paperwork Comes in Your African Grey's Folder?</h2>
-          <p class="opener">A bird in its closed leg band and a folder of five documents: the written health guarantee, the avian veterinary certificate, the sexing certificate, the captive-bred treaty paperwork and the hatch record. The folder is the same whether the bird is collected in Texas or lands in Oregon.</p>
+          <p class="opener">A bird in its closed leg band and a folder of five documents: the written health guarantee, the avian veterinary certificate, the sexing certificate, the captive-bred treaty paperwork and the hatch record. The folder is the same whether the bird lands in Maine or in Oregon.</p>
           <img class="sec-img inf-img" src={IMG + "five-documents-with-every-african-grey-infographic.webp"}
                srcset={IMG + "five-documents-with-every-african-grey-infographic-760.webp 760w, " + IMG + "five-documents-with-every-african-grey-infographic.webp 1408w"}
                sizes="(max-width: 900px) 100vw, 760px" width="1408" height="768" loading="lazy" decoding="async"
@@ -666,7 +639,7 @@ const heroSizes = "(max-width: 700px) 100vw, (max-width: 980px) 44vw, 520px";
                srcset={IMG + "your-appendix-one-certificate-seal-infographic-760.webp 760w, " + IMG + "your-appendix-one-certificate-seal-infographic.webp 1408w"}
                sizes="(max-width: 900px) 100vw, 760px" width="1408" height="768" loading="lazy" decoding="async"
                alt="The embossed Appendix I seal that closes every document folder">
-          <p><StatementLabel kind="fact" source="https://cites.org/eng/app/appendices.php" />African Greys have sat on Appendix I of the CITES treaty since January 2017, which restricts international commercial trade in wild-caught birds. The captive-bred certificate in your folder records that your bird was hatched here, in this country, from our own pairs, which is what makes owning it and moving it between states an ordinary thing to do.</p>
+          <p><StatementLabel kind="fact" source="https://cites.org/eng/app/appendices.php" />African Greys have sat on Appendix I of the CITES treaty since January 2017, which governs international trade in the species. The captive-bred certificate in your folder records that your bird was hatched here, in this country, from our own pairs, which is what makes owning it and moving it between states an ordinary thing to do.</p>
 
           <h4>Does Paperwork Change If the Bird Crosses State Lines?</h4>
           <img class="sec-img inf-img" src={IMG + "does-paperwork-change-across-state-lines-infographic.webp"}
@@ -688,22 +661,22 @@ const heroSizes = "(max-width: 700px) 100vw, (max-width: 980px) 44vw, 520px";
                alt="Two record tabs filed behind every bird we place">
           <p>Every bird here is DNA-sexed by a laboratory before it is listed, because a cock and a hen look identical for life. The sample is a feather or a drop of blood, and the same kind of sample carries the PCR panel for PBFD, avian polyomavirus and psittacosis. <a href="/african-grey-parrot-health-guarantee/">Our written guarantee</a> sets out each screen. The board-certified avian veterinarian's certificate comes from an examination in the days before travel, not from a form filled in at hatch. You get the lab's paper and the vet's paper, with the bird's band written on both.</p>
 
-          <h3>Our USDA AWA Licence</h3>
+          <h3>Our USDA License</h3>
           <img class="sec-img inf-img" src={IMG + "our-usda-awa-licence-strip-infographic.webp"}
                srcset={IMG + "our-usda-awa-licence-strip-infographic-760.webp 760w, " + IMG + "our-usda-awa-licence-strip-infographic.webp 1408w"}
                sizes="(max-width: 900px) 100vw, 760px" width="1408" height="768" loading="lazy" decoding="async"
-               alt="The federal licence strip a buyer can verify before reserving">
-          <p><a href="https://www.aphis.usda.gov/awa/public-search" target="_blank" rel="noopener noreferrer">The APHIS Animal Care public search ↗</a> lists our federal Animal Welfare Act licence, so look it up before you send a deposit. It is in Mark &amp; Teri Benjamin's names, and it means an inspector can and does walk through the aviary. <a href="/cites-african-grey-documentation/">The documentation page</a> shows what each certificate looks like and how to read it against your own bird. Look first, then reserve.</p>
+               alt="USDA Animal Welfare Act license strip for our family aviary">
+          <p>We are licensed by the USDA under the Animal Welfare Act, as a small family aviary in Mark &amp; Teri Benjamin's names. <a href="/cites-african-grey-documentation/">The documentation page</a> explains the papers that come with your bird, one by one.</p>
         </section>
 
-        <div class="ticket"><a class="ticket-cta" href="#reserve">Ask to see the folder before you reserve <span aria-hidden="true">→</span></a></div>
+        <div class="ticket"><a class="ticket-cta" href="#reserve">Ask us about a bird you like <span aria-hidden="true">→</span></a></div>
 
         <div class="seam-wrap"><img class="seam" src={seam} alt="" loading="lazy" width="182" height="60" decoding="async"></div>
 
         <!-- ===================== §7 · IF SOMETHING IS WRONG ===================== -->
         <section class="sec" id="arrival">
           <h2>What Happens If Something Is Wrong on Arrival</h2>
-          <p class="opener">You call us the same day, we arrange an avian veterinary visit near you, and the 72-hour written term does what it says. The term has an address behind it, which is the part a classified listing cannot offer at any distance.</p>
+          <p class="opener">You call us the same day, we arrange an avian veterinary visit near you, and the 72-hour written term does what it says.</p>
           <img class="sec-img inf-img" src={IMG + "if-african-grey-arrives-unwell-three-steps-infographic.webp"}
                srcset={IMG + "if-african-grey-arrives-unwell-three-steps-infographic-760.webp 760w, " + IMG + "if-african-grey-arrives-unwell-three-steps-infographic.webp 1408w"}
                sizes="(max-width: 900px) 100vw, 760px" width="1408" height="768" loading="lazy" decoding="async"
@@ -714,7 +687,7 @@ const heroSizes = "(max-width: 700px) 100vw, (max-width: 980px) 44vw, 520px";
                srcset={IMG + "seventy-two-hour-term-and-a-real-address-infographic-760.webp 760w, " + IMG + "seventy-two-hour-term-and-a-real-address-infographic.webp 1408w"}
                sizes="(max-width: 900px) 100vw, 760px" width="1408" height="768" loading="lazy" decoding="async"
                alt="Why a guarantee needs a real address standing behind the clock">
-          <p>Seventy-two hours from the moment you take possession, in writing, plus twenty-four hours on anything transit-related. A longer promise from a seller with no address is worth exactly the paper it is not printed on. Ours is short because it is meant to be used, and it is usable because there is a licensed aviary at the other end of the phone. <a href="/african-grey-parrot-health-guarantee/">The guarantee page</a> carries the wording in full.</p>
+          <p>Seventy-two hours from the moment you take possession, in writing, plus twenty-four hours on anything transit-related. Ours is short and clear so that you can use it, and Mark or Teri is at the other end of the phone. <a href="/african-grey-parrot-health-guarantee/">The guarantee page</a> carries the wording in full.</p>
 
           <h4>Who Do You Call First?</h4>
           <img class="sec-img inf-img" src={IMG + "who-do-you-call-first-if-something-is-wrong-infographic.webp"}
@@ -774,7 +747,7 @@ const heroSizes = "(max-width: 700px) 100vw, (max-width: 980px) 44vw, 520px";
           </div>
 
           <h3>Distance and Delivery</h3>
-          <p>Half of these come down to two printed numbers, {airport} to a cargo counter or {home} to your door, and one three-hour drive line. If your city is missing, the form takes it and we name your airport in the reply.</p>
+          <p>Half of these come down to two printed numbers, {airport} to a cargo counter or {home} to your door. If your city is missing, the form takes it and we name your airport in the reply.</p>
 
           <h3>Documentation and Legality</h3>
           <p>The other half are about whether a bird bred in Texas is legal to own in your state and what proves it. It is, and the folder proves it. The documentation page linked above goes through each certificate if you want to read them before you ask.</p>

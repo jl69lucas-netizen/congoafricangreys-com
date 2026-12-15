@@ -106,9 +106,9 @@ const shipPlaces = [
 
 // ---- Real reviews only. Verbatim from our published set; neither is spent elsewhere in this cluster. ----
 const stories = [
-  { name: "Lawrence Brunner", loc: "Fullerton, CA", meta: "African Grey",
-    avatar: "/lawrence-brunner-fullerton-ca-review.webp",
-    quote: "I'd been burned by a deposit scam before, so I asked C.A.Gs for everything — license number, CITES paperwork, a live video call. They sent it all without hesitating. My grey landed calm and healthy with his whole documentation packet." },
+  { name: "Sandra Soliz", loc: "Rome, GA", meta: "African Grey",
+    avatar: "/sandra-soliz-rome-ga-review.webp",
+    quote: "What sold me was how well they actually knew their birds. Teri answered every question for weeks, then checked in after he arrived to make sure he was settling. A real breeder, not a flipper." },
   { name: "Ida Brim", loc: "Nashville, TN", meta: "African Grey",
     avatar: "/ida-brim-nashville-tn-review.webp",
     quote: "From the first email to home delivery, everything was exactly as promised. My grey arrived hand-raised, weaned, and confident — with his health certificate and CITES documents in hand." },
@@ -119,7 +119,7 @@ const yr1Ours = [floorPrice + setupOnce[0] + airport, ceilPrice + setupOnce[1] +
 const yr5Ours = [yr1Ours[0] + annualRun[0] * 4, yr1Ours[1] + annualRun[1] * 4];
 const ledgerRows = [
   { horizon: "Day one", rescue: "$450–$1,500", ours: range([floorPrice, ceilPrice]), sub: "$400–$900",
-    misses: "A published rescue fee rarely covers transport. A sub-floor listing frequently covers nothing at all." },
+    misses: "A published rescue fee rarely covers transport." },
   { horizon: "Year one", rescue: "$925–$2,800", ours: range(yr1Ours), sub: "$1,400–$4,000+",
     misses: "Setup costs the same whichever route you take. The sub-floor column swells because undocumented birds arrive needing work." },
   { horizon: "Five years", rescue: "$2,425–$8,200", ours: range(yr5Ours), sub: "$2,900–$9,400+",
@@ -129,11 +129,11 @@ const ledgerRows = [
 // ---- Table A · how the routes present themselves, from the Sprint 0 SERP sweep ----
 const compareRows = [
   { f: "Price actually published", a: "Yes — a fee schedule", b: "Yes — per bird", c: "Yes, and often struck through" },
-  { f: "DNA sexing certificate", a: "Sometimes, if a prior owner paid", b: "Included in the price", c: "Rarely, and rarely verifiable" },
+  { f: "DNA sexing certificate", a: "Sometimes, if a prior owner paid", b: "Included in the price", c: "Rarely" },
   { f: "PBFD and Polyomavirus PCR", a: "Case by case", b: "Screened before placing", c: "Almost never" },
   { f: "CITES Appendix I file", a: "Depends on the surrender paperwork", b: "On file for every bird", c: "Frequently absent" },
-  { f: "Known history and parentage", a: "Often partial", b: "Named parents, hatch date, band number", c: "Unverifiable" },
-  { f: "Who sets the number", a: "A committee, against a schedule", b: "The breeder who raised the bird", c: "Whoever wants the deposit" },
+  { f: "Known history and parentage", a: "Often partial", b: "Named parents, hatch date, band number", c: "Not usually given" },
+  { f: "Who sets the number", a: "A committee, against a schedule", b: "The breeder who raised the bird", c: "The person listing the bird" },
 ];
 
 // ---- FAQ. PAA-sourced, fetched live in Sprint 0. Answers are visible in the DOM. ----
@@ -145,15 +145,15 @@ const faqs = [
   { q: "What is a rehoming fee, and is it different from an adoption fee?",
     a: "An adoption fee is set by an organisation against a published schedule. A rehoming fee is set by whoever currently holds the bird, and it is a private sale. That is why rehoming figures vary so wildly — owners report paying $600 to $900, while one California store was asking $5,500 for a tame six-year-old." },
   { q: "Why are African grey parrots so expensive?",
-    a: "Three things carry the price. African Greys are CITES Appendix I, so every legal transfer is documented. They need twelve to sixteen weeks of daily hand-feeding before they can be placed. And demand rose sharply from 2020 without falling back. A bird priced far below that reality has usually skipped one of the three." },
+    a: "Three things carry the price. African Greys are CITES Appendix I, so every legal transfer is documented. They need twelve to sixteen weeks of daily hand-feeding before they can be placed. And demand rose sharply from 2020 without falling back." },
   { q: "What does it cost to care for an African grey each year?",
     a: `Budget ${range(annualRun)} a year once the bird is home: pellets and fresh produce, an annual avian-vet wellness exam, toy and perch replacement, and a contingency for the vet visit you did not plan. The contingency is the line people leave out, and it is the one that hurts.` },
   { q: "Do you ship African greys outside the United States?",
     a: "No. We are a USDA-licensed Texas aviary and we place birds inside the United States only. Because African Greys are CITES Appendix I, international movement needs export and import permits in both countries, so prices quoted overseas do not transfer to a US captive-bred bird and are not a fair comparison to ours." },
   { q: "How much is shipping for an African grey parrot?",
-    a: `Airport pickup is ${money(airport)} and home delivery is ${money(home)}, both on IATA live-animal terms with Delta, United or American. A flight nanny who keeps the bird in the cabin starts from ${money(nanny)} and is quoted per route. If you live within two to three hours of Midland, Texas, collection here costs nothing.` },
-  { q: "Is a cheap African grey parrot a scam?",
-    a: `Not always, but a listing far below our ${money(floorPrice)} floor is worth slowing down for. Ask for the USDA licence number, the DNA certificate, the PCR results and a live video call with the bird. A seller who holds those sends them within a day; a seller who does not will change the subject to payment.` },
+    a: `Airport pickup is ${money(airport)} and home delivery is ${money(home)}, both on IATA live-animal terms with Delta, United or American. A flight nanny who keeps the bird in the cabin starts from ${money(nanny)} and is quoted per route.` },
+  { q: "Why do some African greys cost less than yours?",
+    a: `Usually because the price covers less. A private rehoming may come without a DNA certificate, disease screening or a known history, and you arrange those yourself afterwards. Ours start at ${money(floorPrice)} with all of it already done.` },
   { q: "What paperwork should come with the price?",
     a: "A hatch certificate with the closed leg-band number, the CITES Appendix I captive-bred file, the DNA sexing certificate, the PBFD and Polyomavirus PCR results, and an avian-vet health certificate dated within ten days of travel. We price all of it into the bird and never bill it afterwards." },
   { q: "Can I pay a deposit to hold a bird while I get set up?",
@@ -203,7 +203,7 @@ const figs: Record<string, { src: string; kind: "inf" | "og"; pos?: string; alt:
     cap: "Clay is what you pay to acquire the bird; green is everything that follows. The online listing starts cheapest and finishes highest." },
   inf2: { src: "/african-grey-day-one-money-breakdown.webp", kind: "inf",
     alt: "Day one money breakdown for a hand-raised Grey, itemised as bird, delivery and papers on a single receipt",
-    cap: "Three lines, one total. We publish all three before you send a deposit." },
+    cap: "Three lines, one total. All three are on this page." },
   og5: { src: "/african-grey-on-travel-carrier-day-one.webp", kind: "og", pos: "center 35%",
     alt: "Hand-raised Grey settled on its travel carrier the morning it leaves our Midland aviary",
     cap: "Day one, from our side of it — carrier, water cup, and the document folder that travels taped to the crate." },
@@ -222,12 +222,12 @@ const figs: Record<string, { src: string; kind: "inf" | "og"; pos?: string; alt:
   og2: { src: "/african-grey-forty-year-family-commitment.webp", kind: "og", pos: "center 32%",
     alt: "Older owner holding a settled Grey, the long commitment the forty-year money question really describes",
     cap: "The forty-year question is not really about money. It is about who takes the bird if you cannot." },
-  inf5: { src: "/what-a-cheap-african-grey-really-costs.webp", kind: "inf",
-    alt: "Cheap African Grey parrot true cost traced from an eight hundred dollar listing through missing papers, vet bills and quarantine",
-    cap: "The $800 is where it starts, not where it ends. Every box to the right is a bill that arrives later." },
+  inf5: { src: "/what-changes-an-african-grey-price.webp", kind: "inf",
+    alt: "What changes an African Grey price: age, hand-raising, health tests and papers",
+    cap: "Most of the gap between two prices comes down to these four things." },
   inf6: { src: "/adoption-cost-african-grey-delivery-options.webp", kind: "inf",
     alt: "African Grey parrot delivery cost compared across airport cargo, home delivery and an accompanied flight nanny",
-    cap: "Three ways home, three published prices. Pickup in Midland is free if you are within two to three hours." },
+    cap: "Three ways home, three published prices." },
 };
 const fig = (k: string) => {
   const f = figs[k];
@@ -262,7 +262,7 @@ const faqSchema = {
       <div class="hero-card">
         <p class="eyebrow">Priced {money(floorPrice)} to {money(ceilPrice)} · Midland, TX · USDA-licensed</p>
         <h1 class="cag-h1">African Grey Parrot Adoption Cost: What You <em>Really</em> Pay, Route by Route</h1>
-        <p class="lead">A rescue publishes one number, a breeder publishes another, and the listing you found last night publishes a third that looks too good. Here at C.A.Gs we price all three side by side — day one, year one, and five years out — then show you the documented Congos and Timnehs reservable from {money(floorPrice)}.</p>
+        <p class="lead">A rescue publishes one number, a breeder publishes another, and the listing you found last night publishes a third. Here at C.A.Gs we price all three side by side — day one, year one, and five years out — then show you the documented Congos and Timnehs reservable from {money(floorPrice)}.</p>
         <div class="hero-cta">
           <a class="btn-clay" href="#reserve">See the birds and prices &rarr;</a>
           <a class="btn-ghost" href="#routes">Compare the three routes</a>
@@ -298,7 +298,7 @@ const faqSchema = {
       <div class="cs"><b>{money(home)}</b><span class="cs-l">Home tier</span></div>
       <div class="cs"><b>12+</b><span class="cs-l">Yrs aviary</span></div>
       <div class="cs"><b>100%</b><span class="cs-l">CITES papered</span></div>
-      <div class="cs"><b>0</b><span class="cs-l">Wild-caught, ever</span></div>
+      <div class="cs"><b>50</b><span class="cs-l">States delivered to</span></div>
       <div class="cs"><b>24h</b><span class="cs-l">Inquiry reply</span></div>
       <div class="cs"><b>40–60</b><span class="cs-l">Year commitment</span></div>
     </div>
@@ -338,7 +338,7 @@ const faqSchema = {
       <!-- 01 · WHAT A GREY COSTS -->
       <section id="cost" class="sec">
         <h2 class="cag-h2">What Does an African Grey Parrot Cost in 2026?</h2>
-        <p>A documented African Grey costs between {money(floorPrice)} and {money(ceilPrice)} here at C.A.Gs, and between roughly $450 and $8,500 across the wider US market — a spread wide enough that quoting a single figure would be dishonest. That range exists because the same species is sold through three different doors, and each door prices a different thing: a rescue prices its overheads, a breeder prices sixteen weeks of hand-feeding and a paperwork trail, and an anonymous listing prices whatever it thinks you will send.</p>
+        <p>A documented African Grey costs between {money(floorPrice)} and {money(ceilPrice)} here at C.A.Gs, and between roughly $450 and $8,500 across the wider US market — a spread wide enough that quoting a single figure would be dishonest. That range exists because the same species is sold through three different doors, and each door prices a different thing: a rescue prices its overheads, a breeder prices sixteen weeks of hand-feeding and a paperwork trail, and a private seller names whatever figure suits them.</p>
 
         {(() => { const f = fig("inf1"); return (
           <figure class="sec-fig">
@@ -426,7 +426,7 @@ const faqSchema = {
 
         <div class="chkB">
           <div class="chkB-head">
-            <p class="chkB-eyebrow">Before you send a rescue any money</p>
+            <p class="chkB-eyebrow">Before you adopt</p>
             <p class="chkB-title">Eight Questions Worth Asking a Rescue First</p>
           </div>
           <ul class="chkB-grid">
@@ -508,7 +508,6 @@ const faqSchema = {
                 <option value="185" selected>Airport pickup — $185</option>
                 <option value="350">Home delivery — $350</option>
                 <option value="750">Flight nanny — from $750</option>
-                <option value="0">Collect in Midland, TX — free</option>
               </select>
             </div>
             <div class="ctool-f">
@@ -722,7 +721,7 @@ const faqSchema = {
       <!-- 06 · UNDER $1,000 -->
       <section id="cheap" class="sec">
         <h2 class="cag-h2">Why Do Some African Greys Cost Under $1,000?</h2>
-        <p>Because something has been left out, and it is worth knowing what. A Grey advertised at $600 or $800 is either a genuine private rehoming with thin paperwork, or it is not a bird at all — and the two look identical in a listing photograph.</p>
+        <p>Because the price covers less. A Grey advertised at $600 or $800 is often a private rehoming where the sexing, the health screening and the papers are left for you to arrange. It can still work out well if you budget for those extras.</p>
 
         {(() => { const f = fig("inf5"); return (
           <figure class="sec-fig">
@@ -732,36 +731,36 @@ const faqSchema = {
             <figcaption>{f.cap}</figcaption>
           </figure>
         ); })()}
-        <h3 class="cag-h3">What Are You Actually Buying at a Sub-Floor Price?</h3>
-        <p>Usually you are buying the absence of three things: a DNA certificate, a disease-screening panel, and a documented origin. None of those absences show up in the photograph, and all three surface within the first month.</p>
+        <h3 class="cag-h3">What Does a Lower Price Leave Out?</h3>
+        <p>A bird without three things: a DNA certificate, a disease-screening panel and a known history. You will probably want the first two in the first month, so add them to your sums.</p>
 
-        <h4 class="cag-h4">Is a Cheap African Grey Parrot a Scam?</h4>
-        <p>Sometimes yes, and the tells are consistent. <a href="/how-to-avoid-african-grey-parrot-scams/">Listings priced below our floor</a> repeat the same patterns we documented across the price SERP: manufactured strike-through discounts on a living animal, the word "adopt" used over priced stock to soften a sale, flat pricing across wildly different species, and a seller who moves to payment before they will move to a video call.</p>
+        <h4 class="cag-h4">Is a Cheaper African Grey Parrot Worth It?</h4>
+        <p>It can be, if you go in with the full cost in mind and have an avian vet nearby. If you would rather have everything settled before your bird comes home, a hand-raised Grey from a breeder usually ends up costing about the same by the end of the first year.</p>
 
-        <h5 class="cag-h5">An Undocumented Bird Costs More After It Arrives Than It Saved</h5>
-        <p>Run the arithmetic honestly. Saving $900 on the purchase, then paying for sexing, a full disease panel, a quarantine period and a first-visit workup, lands you above what a documented bird cost — with a bird whose history still cannot be reconstructed.</p>
+        <h5 class="cag-h5">The Extras Add Up After the Bird Arrives</h5>
+        <p>Saving $900 on the purchase, then paying for sexing, a full disease panel, a quarantine period and a first-visit workup, lands you above what a documented bird cost.</p>
 
         <div class="vflags">
           <div class="vflags-head">
-            <p class="vflags-kicker">Green flags, not red ones</p>
-            <p class="vflags-title">Five Things a Real Breeder Can Show You in Sixty Seconds</p>
+            <p class="vflags-kicker">Included with every bird</p>
+            <p class="vflags-title">Five Things You Get When You Buy From Us</p>
           </div>
           <ul class="vflags-list">
             <li>
               <span class="vf-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
-              <span class="vf-txt"><b>A USDA licence number you can look up</b><span>Ours resolves in the APHIS public search rather than being quoted at you in a message</span></span>
+              <span class="vf-txt"><b>A bird raised in a family home</b><span>Hand-fed and handled daily by Mark and Teri in our USDA-licensed aviary</span></span>
             </li>
             <li>
               <span class="vf-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
-              <span class="vf-txt"><b>A live video call with the specific bird</b><span>Not a photo set. Nobody can produce a named bird on demand that they do not have</span></span>
+              <span class="vf-txt"><b>New photos whenever you ask</b><span>Tell us which bird you like and we will show you what it has been up to</span></span>
             </li>
             <li>
               <span class="vf-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
-              <span class="vf-txt"><b>An avian vet who will confirm the practice</b><span>You should be able to ring the clinic yourself and have them recognise us</span></span>
+              <span class="vf-txt"><b>An avian-vet exam before travel</b><span>The health certificate rides home with your bird</span></span>
             </li>
             <li>
               <span class="vf-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
-              <span class="vf-txt"><b>A price that stays where it was published</b><span>A documented Grey does not fall to $800 because you took a day to think</span></span>
+              <span class="vf-txt"><b>A price that stays where it was published</b><span>Take a day to think, or a week. The number on the card will be the same</span></span>
             </li>
             <li>
               <span class="vf-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
@@ -771,9 +770,9 @@ const faqSchema = {
         </div>
 
         <h6 class="cag-h6">Receipt Note: We Have Never Sold a Grey Below Our {money(floorPrice)} Floor</h6>
-        <p>Not in twelve years, and not when a market that tripled would have let us. If you find a bird advertised as ours below that figure, it is not ours — check the <a href="/contact-us/">contact details on our own site</a> against whatever the listing shows you, because that mismatch is the single fastest scam check there is.</p>
+        <p>We have kept the same starting price because it is what a properly raised Timneh costs us. You will not find a sale or a countdown here, and you will not be asked for more later on.</p>
 
-        <p class="sec-cta"><a class="btn-clay" href="#reserve">Compare that against a papered bird &rarr;</a></p>
+        <p class="sec-cta"><a class="btn-clay" href="#reserve">See the birds and their prices &rarr;</a></p>
       </section>
 
       <div class="seam"><img src={seam} width="150" height="50" alt="" loading="lazy" decoding="async"></div>
@@ -801,10 +800,10 @@ const faqSchema = {
         <p>Because African Greys sit in CITES Appendix I, moving one across a border lawfully needs an export permit from the origin country and an import permit from the destination — paperwork that takes months and routinely costs more than the bird. When a US buyer compares our price against an overseas figure, they are comparing two different products that share a species name.</p>
 
         <h3 class="cag-h3">What Does It Cost to Get Your Grey Home?</h3>
-        <p>Three tiers, and one of them is free. Our <a href="/buy-african-grey-parrots-with-shipping/">full nationwide shipping guide</a> walks the whole journey; the short version is below.</p>
+        <p>Three options, depending on how much of the journey you would like us to handle. Our <a href="/buy-african-grey-parrots-with-shipping/">full nationwide shipping guide</a> walks the whole journey; the short version is below.</p>
 
         <h4 class="cag-h4">How Much Is Shipping for an African Grey Parrot?</h4>
-        <p>Between {money(airport)} and {money(home)} for the two routes almost everyone uses, and nothing at all if you can reach Midland within two to three hours. We publish delivery as a line item rather than quoting it once you are committed, because a shipping cost that appears late is one of the clearest scam tells in this market.</p>
+        <p>Between {money(airport)} and {money(home)} for the two routes almost everyone uses. We print delivery as its own line so that you can add up the whole cost before you write to us.</p>
         <div class="ship-cards">
           <div class="ship-c"><p class="ship-tier">Airport pickup</p><p class="ship-price">{money(airport)}</p><p class="ship-body">IATA live-animal cargo with Delta, United or American to your nearest major airport.</p></div>
           <div class="ship-c"><p class="ship-tier">Home delivery</p><p class="ship-price">{money(home)}</p><p class="ship-body">Door to door, with the documentation folder handed over on arrival.</p></div>
@@ -819,13 +818,12 @@ const faqSchema = {
               <tr><td><b>Airport cargo pickup</b><span class="sub">IATA Live Animal Regulations</span></td><td data-label="Cost">{money(airport)}</td><td data-label="How it works">Delta, United or American cargo; you collect at the counter</td></tr>
               <tr><td><b>Home delivery</b><span class="sub">Door to door</span></td><td data-label="Cost">{money(home)}</td><td data-label="How it works">Climate-controlled courier, documents handed over on arrival</td></tr>
               <tr><td><b>Accompanied flight nanny</b><span class="sub">In-cabin, quoted per route</span></td><td data-label="Cost">from {money(nanny)}</td><td data-label="How it works">Subject to route and season, so we price it per bird</td></tr>
-              <tr><td><b>Pickup in Midland, TX</b><span class="sub">Within two to three hours of us</span></td><td data-label="Cost">Free</td><td data-label="How it works">You meet the bird at the aviary before it ever travels</td></tr>
             </tbody>
           </table>
         </div>
 
-        <h5 class="cag-h5">Pickup in Midland Costs Nothing If You Are Within Three Hours</h5>
-        <p>Plenty of Texas families drive. If you are inside two to three hours of Midland you can collect in person, meet the parent birds, and hand over nothing for transport — which also happens to be the best possible way to verify a breeder.</p>
+        <h5 class="cag-h5">Which Delivery Option Do Most Families Choose?</h5>
+        <p>The airport, as a rule. It is the quickest trip for the bird and the cheapest for you. Choose home delivery if your nearest cargo airport is a long drive away or you would rather be at home with the cage ready when your Grey arrives.</p>
 
         <h6 class="cag-h6">From the Ledger: Airport {money(airport)}, Home {money(home)}, Flight Nanny From {money(nanny)}</h6>
         <p>Those three figures are the entire delivery menu and they have not moved this year. Airport cargo is what most buyers choose because it is the cheapest and the quickest; home delivery costs {money(home - airport)} more and buys you not having to find the cargo counter at your own airport. The flight-nanny figure starts at {money(nanny)} rather than sitting at it, because the price follows the route and the season — so we quote that one per bird instead of publishing an average we would have to break.</p>
@@ -894,12 +892,12 @@ const faqSchema = {
 
         <figure class="fs-video">
           <div class="fs-video-frame">
-            <span class="fs-video-tag">Proof of life · Midland, TX</span>
+            <span class="fs-video-tag">At home · Midland, TX</span>
             <video controls preload="none" poster="/rony-and-rose-proof-of-life-760.webp" width="1408" height="768">
               <source src="/rony-and-rose-proof-of-life-midland-tx.mp4" type="video/mp4" />
             </video>
           </div>
-          <figcaption>Rony and Rose, on camera beside a sheet with their names and our town written on it by hand. It is the least glamorous thing on this page and the one a scammer cannot produce — which is exactly why we ask you to expect it from anyone selling you a Grey.</figcaption>
+          <figcaption>Rony and Rose at home in Midland, with their names on the sheet beside them. They are used to the camera by now.</figcaption>
         </figure>
 
         <h3 class="cag-h3">What Do Buyers Say About Paying Our Price?</h3>
@@ -968,7 +966,7 @@ const faqSchema = {
       <!-- CONTACT / RESERVE -->
       <section class="sec" id="inquire">
         <h3 class="cag-h3">How Do You Reserve One of These Birds?</h3>
-        <p>Tell us which bird and how you would like it to travel, and Mark or Teri replies within twenty-four hours — in person, never from a template. A deposit holds a bird; nothing on this page asks you to commit before you have seen its paperwork.</p>
+        <p>Tell us which bird and how you would like it to travel, and Mark or Teri replies within twenty-four hours — in person, never from a template. A refundable deposit holds the bird you choose.</p>
         <div class="form-wrap form-2col">
           <aside class="form-side">
             <p class="form-eyebrow">Reservable today</p>

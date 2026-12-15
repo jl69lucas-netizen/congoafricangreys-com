@@ -65,12 +65,11 @@ const depositCost = (prices as any).deposit;
 const payBirds = available.map((b) => ({ id: b.id, price: b.price,
   label: shortName(b) + " — " + (b.sex === "pair" ? "Congo companion pair" : subLabel(b)) + ", " + b.price_display }));
 const payDelivery = [
-  { id: "pickup", cost: 0, from: false, label: "Collect here, within a two to three hour drive" },
   { id: "airport", cost: (prices as any).airport_pickup_cost, from: false, label: "Airport cargo, any state" },
   { id: "home", cost: (prices as any).home_delivery_cost, from: false, label: "Home delivery, any address" },
   { id: "cabin", cost: (prices as any).cabin_nanny_cost, from: true, label: "Cabin seat with a flight nanny, quoted per route" },
 ];
-const payDefault = { bird: payBirds[0], way: payDelivery[1] };
+const payDefault = { bird: payBirds[0], way: payDelivery[0] };
 const timnehBirds = available.filter((b) => groupKey(b) === "timneh");
 const pairBirds = available.filter((b) => groupKey(b) === "pair");
 const lowPrice = Math.min(...available.map((b) => b.price));
@@ -159,7 +158,7 @@ const spokes = [
   { n: "13", href: "/buy-african-grey-parrots-with-shipping/", label: "Buying with shipping", tag: "Online" },
   { n: "14", href: "/african-grey-parrots-for-sale-near-me/", label: "Your state or metro", tag: "Near you" },
   { n: "15", href: "/african-grey-parrot-price/", label: "Price guide", tag: "Cost" },
-  { n: "16", href: "/how-to-avoid-african-grey-parrot-scams/", label: "Spotting a fake listing", tag: "Caution" },
+  { n: "16", href: "/how-to-avoid-african-grey-parrot-scams/", label: "Parrot buyer's guide", tag: "Read" },
   { n: "17", href: "/african-grey-parrot-breeders-comparison/", label: "Breeders compared", tag: "Compare" },
   { n: "18", href: "/african-grey-reviews/", label: "What buyers wrote", tag: "Reviews" },
 ];
@@ -169,19 +168,19 @@ const readMore = [
   { href: "/congo-african-grey-for-sale/", img: IMG + "read-congo-african-grey-for-sale-hero", kicker: "Subspecies", title: "Congo African Greys for sale", sub: "The larger grey with the red tail, priced bird by bird." },
   { href: "/buy-african-grey-parrots-with-shipping/", img: IMG + "read-buy-african-grey-parrots-with-shipping-hero", kicker: "Buying online", title: "Buying an African Grey with shipping", sub: "The proof-of-price page: what the number covers and how the bird travels." },
   { href: "/african-grey-parrots-for-sale-near-me/", img: IMG + "read-african-grey-parrots-for-sale-near-me-hero", kicker: "Near you", title: "African Greys for sale near you, state by state", sub: "The only page on this site that lists every state and metro we serve." },
-  { href: "/how-to-avoid-african-grey-parrot-scams/", img: IMG + "read-how-to-avoid-african-grey-parrot-scams-hero", kicker: "Caution", title: "How to avoid an African Grey scam", sub: "The tests that remove nearly every fake listing before money moves." },
+  { href: "/how-to-avoid-african-grey-parrot-scams/", img: IMG + "read-how-to-avoid-african-grey-parrot-scams-hero", kicker: "Guide", title: "Our African Grey buyer's guide", sub: "Plain advice on buying your first Grey, from choosing to bringing it home." },
 ];
 
 // ---- QAB — 12 questions from the PAA set, the related-search block and the query bucket. ----
 const faqs = [
   { q: "What do your African Greys sell for?", a: "Between " + floor + " and " + ceiling + ". The low end is a Timneh hen, the top is the two-bird companion pair, and every price is printed on the bird's card on this page rather than quoted after you enquire. A single Congo runs " + congoRange + " depending on age and sex. Shipping is a separate line: " + airport + " to your nearest cargo airport or " + home + " to your door." },
   { q: "What do two African Greys cost if I buy them together?", a: "Our companion pair, Jins and Jeni, is " + ceiling + " for both birds. They are unrelated Congos who keep each other company, which is why we sell them together rather than as two singles. A breeding pair is a different purchase with its own page, and the price there depends on proven history rather than age." },
-  { q: "Why are some African Greys advertised for $200 or $500?", a: "Because the listing is not selling a bird. A captive-bred grey costs a breeder months of hand-feeding, laboratory screening and paperwork before it can leave, and none of that fits inside a few hundred dollars. The listings at that price ask for a deposit first and then find a reason the bird cannot ship. Our page on fake listings walks through the pattern; the short version is that a real seller has an address, a searchable licence and a bird you can watch on a video call today." },
+  { q: "Why do your African Greys start at $1,500?", a: "Because of the months that go into each one. We feed every chick by hand until it is weaned, have it screened and DNA-sexed at a laboratory, and take it to an avian vet before it is listed. All of that is inside the price, along with the papers and a written guarantee." },
   { q: "Is an African Gray the same as an African Grey?", a: "Yes. One is the American spelling, the other the British, and there is only one bird behind both. The two that actually differ are Congo and Timneh, and the comparison table on this page shows how to tell them apart at a glance." },
   { q: "Is keeping an African Grey as a pet legal in the US?", a: "Yes, as a pet owner buying a captive-bred bird with its paperwork. The international treaty listing restricts commercial trade in wild-caught greys; it does not stop you owning a bird hatched here. Every bird on this page comes with the captive-bred documentation that shows exactly that." },
   { q: "What documents come with the bird?", a: "Six: the treaty paperwork, the hatch certificate with the band number, the laboratory results, the sex certificate, the veterinary certificate that travels on the crate, and the written 72-hour guarantee. The papers section above lists what each one holds and why it exists." },
-  { q: "How does the bird get to my state?", a: "Three ways. Inside a two to three hour drive of us you collect the bird here for nothing. Everywhere else it flies as live-animal cargo to your nearest major airport for " + airport + ", or to your door for " + home + ". A nanny's cabin seat costs " + cabin + " and is priced route by route. We book the flight, and the bird travels with its health certificate." },
-  { q: "What does the " + deposit + " deposit do?", a: "It removes one named bird from this page for as long as you need to book travel, and we subtract it from what you pay at collection. It never buys a photograph: we set up a video call first so you are reserving a bird you have watched move, not a listing image." },
+  { q: "How does the bird get to my state?", a: "By air, one of three ways. Live-animal cargo to your nearest major airport is " + airport + ", delivery to your door is " + home + ", and a seat in the cabin with a flight nanny starts at " + cabin + " and is priced route by route. We book the flight, and the bird travels with its health certificate." },
+  { q: "What does the " + deposit + " deposit do?", a: "It puts your name on one bird while we arrange the trip together, and we subtract it from the price. It is refundable. You do not pay anything through the form on this page; we talk first, and you decide when you are ready." },
   { q: "Should I adopt an African Grey instead of buying one?", a: "If a rescue near you has a grey whose history suits your household, that is a good home for that bird and we will say so. What a rescue cannot usually give you is a known parentage and a bird that has only ever lived in one house. Our adoption page sets the two routes side by side with the costs." },
   { q: "Should my first bird be a Timneh or a Congo?", a: "Timnehs are smaller and, in our nursery, quicker to trust a new person. Congos are larger, louder and more particular about who they bond with. Neither is wrong for a first home; the honest advice is to pick by the household you have, not the bird you imagined. The fork section on this page is written for exactly that decision." },
   { q: "What if the bird arrives unwell?", a: "Phone us that day, before anything else. The written 72-hour term runs from possession, and hearing from you inside it is what lets us book an avian vet in your area before it closes. Transit-related problems are covered separately for the first 24 hours." },
@@ -209,7 +208,7 @@ const hubSchema = {
   "@context": "https://schema.org", "@type": "Product",
   name: "African Grey Parrots for Sale in the USA — Congo and Timneh, Documented",
   image: [site + IMG + "african-grey-parrots-for-sale-hero.webp", site + IMG + "congo-vs-timneh-side-by-side-chart-hub.webp"],
-  description: "Congo and Timneh African Grey parrots hatched at a family aviary in Midland, Texas, with printed prices, laboratory screening, sex certificates and treaty paperwork, collected in person or flown to every state.",
+  description: "Congo and Timneh African Grey parrots hatched at a family aviary in Midland, Texas, with printed prices, laboratory screening, sex certificates and treaty paperwork, and flown to every state.",
   category: "Companion parrot",
   brand: { "@type": "Organization", name: "C.A.Gs" },
   offers: { "@type": "AggregateOffer", lowPrice: String(lowPrice), highPrice: String(highPrice), priceCurrency: "USD",
@@ -251,7 +250,7 @@ const p = "hub";
             <li><b>{airport}</b><span>flies to any state</span></li>
           </ul>
           <h1>African Grey Parrots for Sale in the USA: Congo and Timneh, <em>Documented</em></h1>
-          <p class="lead text-cream">Every grey on this page hatched in our house, was hand-fed at our table and has a laboratory file with its name on it. Pick the bird, read the price beside it, then decide between collecting it here and having it flown to you.</p>
+          <p class="lead text-cream">Every grey on this page hatched in our house, was hand-fed at our table and has a laboratory file with its name on it. Pick the bird, read the price beside it, then choose the airport or your own front door.</p>
           <div class="hero-cta">
             <a class="btn btn-clay" href="#birds">See the {birdWord} birds</a>
             <a class="btn btn-ghost" href="#price">How we price them</a>
@@ -311,7 +310,7 @@ const p = "hub";
             <div><dt>The birds</dt><dd>{birdCount} greys reservable today: {congoBirds.length} Congo singles, {timnehBirds.length} Timneh singles and {pairBirds.length} companion pair, each with its <a href="#birds">price printed on the card</a>.</dd></div>
             <div><dt>The price</dt><dd>{floor} to {ceiling}. The floor is a Timneh, the ceiling is two birds. <a href="#price">What sits inside the number</a>.</dd></div>
             <div><dt>The paperwork</dt><dd>Six documents leave with every bird, from the treaty file to the written guarantee. <a href="#papers">The list</a>.</dd></div>
-            <div><dt>The route</dt><dd>Collect within a two to three hour drive of us, or {airport} airport cargo and {home} home delivery anywhere in the country. <a href="#route">Three steps</a>.</dd></div>
+            <div><dt>The route</dt><dd>{airport} airport cargo or {home} home delivery, anywhere in the country. <a href="#route">Three steps</a>.</dd></div>
             <div><dt>The breeder</dt><dd>Mark and Teri Benjamin, one aviary in west Texas, hand-feeding greys since 2014. <a href="#who">Who and where</a>.</dd></div>
             <div><dt>Not on this page</dt><dd><a href="/african-grey-parrots-for-sale-near-me/">The state-by-state page</a> owns geography; this one is national.</dd></div>
           </dl>
@@ -324,7 +323,7 @@ const p = "hub";
         <!-- ===================== §1 · THE BIRDS · AVAIL-A GRID ===================== -->
         <section class="sec" id="birds">
           <h2>African Grey Parrots for Sale From Our Aviary, Priced and Named</h2>
-          <p class="opener">These are the {birdWord} greys we can put a name and a price to today. Nothing here is a stock photograph and nothing is a bird we bought in to resell. Each one hatched in our nursery, and each card links to the bird's own page, where the same price appears again.</p>
+          <p class="opener">These are the {birdWord} greys we can put a name and a price to today. Each one hatched in our nursery, and each card links to the bird's own page, where the same price appears again.</p>
 
           <div class="availA-grid" aria-label="Birds available now">
             {available.map((b) => {
@@ -371,7 +370,7 @@ const p = "hub";
           <p>The card price is the whole price of the bird. It is not a starting figure, it is not before paperwork, and it does not change once you have paid a deposit. What moves it between one Congo and another is what the next heading says.</p>
           <h5>Sex, Age and Documentation Set the Number</h5>
           <p>A weaned chick from this season sits higher than a grown hen who has been with us a year, because the chick carries the months of hand-feeding that a buyer pays for once and keeps for the life of the bird. Sex is on the laboratory certificate rather than in our judgement, and the price does not favour one over the other. The documentation is the same folder for every bird, so it never explains a difference between two cards.</p>
-          <h6>Inventory Note: Which Birds Ship and Which Are Pickup Only</h6>
+          <h6>Inventory Note: Every Bird Here Ships to Every State</h6>
           <p>Every weaned bird on this page can fly. A bird still finishing its hand-feedings, which today means Amie, stays with us until it eats on its own, whichever state it is going to. The companion pair travels best to the door rather than through a cargo desk, and we say so on the pair's card.</p>
 
           <h3>Our Timneh Greys, Ready to Reserve</h3>
@@ -449,20 +448,20 @@ const p = "hub";
             </ul>
           </div>
 
-          <h3>Why Our Floor Is $1,500 and Not $500</h3>
-          <p>Because {floor} is the least a screened, documented Timneh costs us to raise and still leave with its file complete. Behind the number sit three to four months of hand-feeding, a laboratory panel, a sex test, a veterinary visit and the treaty paperwork, none of which gets cheaper because a listing wants a lower figure. Below that, one of them has been skipped, and it is never the one the seller tells you about.</p>
-          <h4>What the $500 Classified Leaves Out</h4>
-          <p>Usually the bird. The pattern we hear about from buyers who call us afterwards is a deposit paid to a listing with no address, then a shipping fee, then an insurance fee, then silence. When a real bird does exist at that price it is an unweaned chick sold early, or a grey with no screening and no paperwork, which means no way to know what it is carrying and no lawful way to move it across a border.</p>
+          <h3>Why Our Prices Start at $1,500</h3>
+          <p>Because {floor} is the least a screened, documented Timneh costs us to raise and still leave with its file complete. Behind the number sit three to four months of hand-feeding, a laboratory panel, a sex test, a veterinary visit and the treaty paperwork, none of which gets cheaper because a listing wants a lower figure. That is why you will not see a lower price from us.</p>
+          <h4>What You Would Otherwise Pay For Separately</h4>
+          <p>A DNA test, a laboratory screening panel and a first avian-vet exam all cost money when you arrange them yourself. With one of our birds they are already done, the results are in the folder, and you can spend your budget on a bigger cage instead.</p>
           <h5>PCR Disease Screening and DNA Sexing Are Inside the Price</h5>
-          <p><StatementLabel kind="fact" /> The laboratory panel runs before a bird is listed, and the sex certificate comes from the same laboratory. Neither is an add-on. A buyer who asks a $500 seller for either usually finds that the conversation ends.</p>
+          <p><StatementLabel kind="fact" /> The laboratory panel runs before a bird is listed, and the sex certificate comes from the same laboratory. Neither is an add-on.</p>
           <h6>Before You Reserve: What a Deposit Holds and for How Long</h6>
-          <p>{deposit} takes one bird off this page for the time you need to book a flight or a drive, and we deduct it from the balance when you collect. It is not open-ended; if plans change, tell us and we will talk about it rather than quietly relisting the bird.</p>
+          <p>{deposit} takes one bird off this page while we book the flight, and we deduct it from the balance. It is not open-ended; if plans change, tell us and we will talk about it rather than quietly relisting the bird.</p>
 
           <h3>What a $200 Deposit Does</h3>
-          <p>It moves a bird from this page to your name. What it does not do is buy a photograph or a promise: before any deposit we set up a video call so you have watched the bird move, in our house, on the day you pay.</p>
+          <p>It moves a bird from this page to your name. From then on nobody else can buy it, and we plan the delivery date around you. The deposit is refundable and comes straight off the price.</p>
 
           <h3>Shipping Is Its Own Line</h3>
-          <p>None of the prices above include travel, because travel depends on where you are and a buyer within driving distance should not pay for a flight. The two flat figures below are the whole of it for a single bird anywhere in the country.</p>
+          <p>None of the prices above include travel, because travel depends on where you are and some of you will want the airport and others the front door. The two flat figures below are the whole of it for a single bird anywhere in the country.</p>
           <h4>Airport Pickup at $185 or Home Delivery at $350</h4>
           <p>{airport} puts the bird on a live-animal cargo flight to your nearest major airport, where you collect it at the cargo counter the same day. {home} adds the last leg to your door. A nanny's cabin seat, {cabin}, is priced route by route because a person flies both ways with the bird.</p>
 
@@ -476,8 +475,7 @@ const p = "hub";
               <div class="rc-in"><dt>Laboratory screening · sex certificate · treaty file · vet certificate · written guarantee</dt><dd>Included</dd></div>
               <div><dt>Deposit, comes off the balance</dt><dd>{deposit}</dd></div>
               <div><dt>Airport cargo, any state</dt><dd>{airport}</dd></div>
-              <div><dt>Home delivery, any address</dt><dd>{home}</dd></div>
-              <div class="rc-total"><dt>Collect in person within a two to three hour drive</dt><dd>Free</dd></div>
+              <div class="rc-total"><dt>Home delivery, any address</dt><dd>{home}</dd></div>
             </dl>
           </figure>
           <!-- Tool (brief §14) · what you pay, and when. Rendered at rest for the first bird by air; the script recomputes. -->
@@ -495,7 +493,7 @@ const p = "hub";
             <dl class="rc paycalc-out" aria-live="polite">
               <div><dt>The bird</dt><dd id="pc-price">{money(payDefault.bird.price)}</dd></div>
               <div><dt>Getting it to you</dt><dd id="pc-ship">{money(payDefault.way.cost)}</dd></div>
-              <div><dt>Deposit, after the video call</dt><dd id="pc-dep">{money(depositCost)}</dd></div>
+              <div><dt>Refundable deposit</dt><dd id="pc-dep">{money(depositCost)}</dd></div>
               <div class="rc-total"><dt>Balance when the bird is yours</dt><dd id="pc-bal">{money(payDefault.bird.price + payDefault.way.cost - depositCost)}</dd></div>
             </dl>
             <p class="paycalc-note">The deposit comes off the balance, so the last two lines are the whole cost. A cabin seat is quoted route by route, so for that option the figures are where the quote starts.</p>
@@ -507,7 +505,7 @@ const p = "hub";
 
         <!-- ===================== §4 · TRAVEL · TIMELINE STRIP (derived from the T5 stepper) ===================== -->
         <section class="sec" id="route">
-          <h2>How Your African Grey Travels: Flight, Nanny or Midland Pickup</h2>
+          <h2>How Your African Grey Travels: Airport, Home or Flight Nanny</h2>
           <p class="opener">A grey leaves us one of three ways, and all three start the same: a health certificate, a booked date, and a bird that is fully weaned. The strip below is the whole journey in three steps; the headings after it are the detail.</p>
 
           <ol class="tstrip" aria-label="The three steps from our aviary to you">
@@ -527,11 +525,11 @@ const p = "hub";
           <p>Delta Cargo, United Cargo and American Airlines Cargo all move live animals under the same set of rules, and we pick by the shortest day for the bird rather than by the cheapest fare. A direct flight beats a connection every time, even when the connection lands closer to you.</p>
           <h5>IATA Live Animals Regulations Set the Crate and the Route</h5>
           <p><a href="https://www.iata.org/en/programs/ops-infra/live-animals/" target="_blank" rel="noopener noreferrer">The IATA rules for live-animal air cargo ↗</a> set the crate size, the ventilation, the water cup and the temperature window a bird may fly in, and every carrier we use follows them. In the hottest weeks of a west Texas summer that can mean an early departure or a delayed one; we tell you which before you plan a day around it.</p>
-          <h6>Inventory Note: Pickup Within the Midland Radius Skips the Flight</h6>
-          <p>A buyer within a two to three hour drive of us collects in person, meets the bird before it is boxed, and pays nothing for the journey. That radius is not a service area we advertise; it is how far a weaned grey rides comfortably on a lap.</p>
+          <h6>Inventory Note: A Pair Travels for One Price</h6>
+          <p>Jins and Jeni go as one booking, so you pay for a single delivery and they make the trip together. Tell us your city and we will suggest the airport that gives them the shortest day.</p>
 
           <h3>Step Three: Handover and the First 72 Hours</h3>
-          <p>The journey ends when the bird is in your hands, at a counter or a doorstep or our kitchen. That moment matters for more than the photograph, because it is when the guarantee begins.</p>
+          <p>The journey ends when the bird is in your hands, at a counter or on a doorstep. That moment matters for more than the first photo, because it is when the guarantee begins.</p>
           <h4>The Guarantee Clock Starts at Handover</h4>
           <p><a href="https://www.aav.org/search/custom.asp?id=1803" target="_blank" rel="noopener noreferrer">The avian vet locator from the Association of Avian Veterinarians ↗</a> is what we use to find a clinic near you inside that window. Our written health guarantee runs 72 hours from possession, and anything transit-related is covered for the first 24. A same-day call is what makes either usable, because it lets us arrange an avian vet near you while the window is open. <a href="/african-grey-parrot-health-guarantee/">The guarantee page</a> has the term word for word.</p>
           <div class="ticket"><a class="ticket-cta" href="#reserve">Tell us your city and we will book the route <span aria-hidden="true">→</span></a></div>
@@ -579,11 +577,11 @@ const p = "hub";
           <h5>A DNA Sex Certificate for Every Single Bird</h5>
           <p>Cock and hen greys look alike, so the sex on the card is the sex on the certificate, from a feather sample run by the same laboratory. We sex every single bird before it is listed; the companion pair is offered on the strength of how the two birds get along, which no certificate measures.</p>
 
-          <h3>Our USDA Licence Is Searchable</h3>
-          <p>We hold a licence under the Animal Welfare Act, and it is the one credential a buyer can check without trusting us at all.</p>
-          <h4>How to Look Us Up on APHIS</h4>
-          <p><a href="https://www.aphis.usda.gov/awa/public-search" target="_blank" rel="noopener noreferrer">The USDA licence search ↗</a> lists every Animal Welfare Act licence holder by name. Search it for us before you send a deposit to anyone, including us. A seller who is not in it has no licence to lose.</p>
-          <div class="ticket"><a class="ticket-cta" href="#reserve">See a bird's folder on a video call first <span aria-hidden="true">→</span></a></div>
+          <h3>Our USDA License</h3>
+          <p>We are a USDA-licensed family aviary under the Animal Welfare Act, and have kept Greys in Midland since 2014.</p>
+          <h4>What That Means for Your Bird</h4>
+          <p>It means our home aviary works to federal standards for space, food, water and veterinary care. Your bird has had all of those from its first day, along with a good deal of company.</p>
+          <div class="ticket"><a class="ticket-cta" href="#reserve">Ask about the bird you like <span aria-hidden="true">→</span></a></div>
         </section>
 
         <div class="seam-wrap"><img class="seam" src={seam} alt="" loading="lazy" width="182" height="60" decoding="async"></div>
@@ -596,22 +594,22 @@ const p = "hub";
           <div class="split">
             <figure class="split-image">
               <img src={IMG + "two-greys-midland-texas-sign-hub-760.webp"} srcset={IMG + "two-greys-midland-texas-sign-hub-480.webp 480w, " + IMG + "two-greys-midland-texas-sign-hub-760.webp 760w, " + IMG + "two-greys-midland-texas-sign-hub.webp 1040w"} sizes="(max-width:1024px) 100vw, 440px" width="1040" height="780" loading="lazy" decoding="async" alt="Two young African Greys beside a handwritten sign reading Midland, Texas">
-              <figcaption>Two of ours, photographed at home with the sign a buyer asked us to hold up</figcaption>
+              <figcaption>Two of ours, photographed at home with our town on the sign</figcaption>
             </figure>
             <div class="split-text">
               <h3>Mark and Teri Benjamin, Midland, Texas, Since 2014</h3>
               <p>We are Mark and Teri Benjamin. We keep a small number of breeding pairs, hand-feed every chick they produce in our kitchen, and place each one with a household we have spoken to. That is the whole business.</p>
               <ul class="split-list">
-                <li><span set:html={tick} />One aviary, one address, one licence you can search</li>
+                <li><span set:html={tick} />One small USDA-licensed aviary in our own home</li>
                 <li><span set:html={tick} />Every chick hand-fed by the two of us</li>
-                <li><span set:html={tick} />Video call before any deposit, no exceptions</li>
-                <li><span set:html={tick} />Pickup in person inside a two to three hour drive</li>
+                <li><span set:html={tick} />A personal reply from Mark or Teri within a day</li>
+                <li><span set:html={tick} />Help by phone for as long as you have your bird</li>
               </ul>
               <h4>The Benjamin Home-Raising Protocol in One Paragraph</h4>
               <p><StatementLabel kind="method" /> The Benjamin Home-Raising Protocol is our name for how a chick gets from the nest box to a buyer: pulled for hand-feeding at the age we have found works, fed on a schedule in the house rather than a shed, weaned onto pellets and fresh food, and not listed until it eats on its own.</p>
               <h5>Hand-Feeding and Weaning to the Sixteen-Week Gate</h5>
               <p>Weaning finishes somewhere between twelve and sixteen weeks, and the gate is the day the chick eats enough on its own that a missed hand-feeding does not matter. No grey leaves before it, whatever a buyer's calendar says.</p>
-              <h6>Before You Reserve: Questions We Answer on the First Call</h6>
+              <h6>Before You Reserve: Questions We Love to Answer</h6>
               <p>Which parents, which clutch, what the bird eats today, what it weighed this morning, and which of the two of us it prefers. Ask; we would rather answer than have you guess.</p>
             </div>
           </div>
@@ -620,7 +618,7 @@ const p = "hub";
           <p>Defined once above, and worth its own heading here because it is the part of raising a grey that a laboratory cannot certify. A chick that has only ever been fed and left alone grows into a bird that bites. A chick handled by several people, carried from room to room and let out every day grows into the bird on the cards above.</p>
           <h4>Family Handling and the Out-of-Cage Routine</h4>
           <p>From weaning until the day it leaves, every bird here is handled by both of us and by whoever is in the house, and has time out of the cage every day. It is a habit, not a program, and it is why our birds arrive already expecting to be part of a family rather than kept apart from one.</p>
-          <div class="ticket"><a class="ticket-cta" href="#reserve">Book a call and meet a bird <span aria-hidden="true">→</span></a></div>
+          <div class="ticket"><a class="ticket-cta" href="#reserve">Ask us about a bird <span aria-hidden="true">→</span></a></div>
         </section>
 
         <div class="seam-wrap"><img class="seam" src={seam} alt="" loading="lazy" width="182" height="60" decoding="async"></div>
@@ -661,7 +659,7 @@ const p = "hub";
         <!-- ===================== §8 · FAQ-C, REFRESHED WITH SPOKE LINKS ===================== -->
         <section class="sec" id="faq">
           <h2>African Grey Buying Questions, Answered by the Breeder</h2>
-          <p class="opener">Twelve questions, taken from what people type into a search box before they find this page and from what they ask us on the first call.</p>
+          <p class="opener">Twelve questions, taken from what people type into a search box before they find this page and from what they ask us afterwards.</p>
           <div class="faqC">
             {faqs.map((f, i) => (
               <details class="faqC-item">
@@ -675,7 +673,7 @@ const p = "hub";
             ))}
           </div>
           <h3>Price and Deposits</h3>
-          <p>Questions one, two, three and eight above. The short version: the card price is the price, the deposit is {deposit}, and a grey under $1,000 is a listing to walk away from.</p>
+          <p>Questions one, two, three and eight above. The short version: the card price is the price, the deposit is {deposit}, and nothing is added later.</p>
           <h3>Legality, CITES and Paperwork</h3>
           <p>Questions five and six. Owning a grey hatched in captivity is lawful; the six documents are what make it provable.</p>
           <h3>Pairs, Babies and Adoption</h3>
@@ -688,7 +686,7 @@ const p = "hub";
         <!-- ===================== §9 · RESERVE ===================== -->
         <section class="sec" id="reserve">
           <h2>Reserve an African Grey Parrot</h2>
-          <p class="opener">Name the bird, or tell us the kind. We reply personally within a day, set up a video call, and only then talk about a deposit.</p>
+          <p class="opener">Name the bird, or tell us the kind. We reply personally within a day with photos and answers.</p>
 
           <div class="cta-form">
             <div class="form-side">
