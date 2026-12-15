@@ -83,6 +83,15 @@ const freshnessJson = emitFreshness ? JSON.stringify({
         s.async = true;
         s.src = 'https://www.googletagmanager.com/gtag/js?id=G-MEWJ9GVC4T';
         document.head.appendChild(s);
+        // Microsoft Clarity (heatmaps + session recordings) rides the same deferred trigger.
+        // Live domain only, so local builds and previews never pollute the recordings.
+        if (location.hostname === 'congoafricangreys.com') {
+          window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+          var c = document.createElement('script');
+          c.async = true;
+          c.src = 'https://www.clarity.ms/tag/ztgunn6wya';
+          document.head.appendChild(c);
+        }
       }
       var evts = ['scroll', 'mousemove', 'touchstart', 'keydown', 'pointerdown'];
       evts.forEach(function (e) {
