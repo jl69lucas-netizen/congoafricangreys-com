@@ -18,8 +18,6 @@ GOOD = f"""<form action="{END}" method="POST">
 <input name="first_name" required><input name="phone" type="tel" required>
 <input name="phone_confirm" type="tel" required><input name="email" type="email" required>
 <input name="email_confirm" type="email" required>
-<input type="radio" name="resale_screening" value="yes" required><input type="radio" name="resale_screening" value="no">
-<textarea name="surrender_history" required></textarea>
 <input type="radio" name="experience" value="experienced" required><input type="radio" name="experience" value="first-time">
 <input type="radio" name="delivery" value="Airport pickup — $185" required>
 <textarea name="message" required></textarea></form>"""
@@ -73,15 +71,26 @@ SHORT_BLOG = f"""<form action="{END}" method="POST">
 <input name="name" required><input name="email" type="email" required>
 <input name="email_confirm" type="email" required><input name="phone" type="tel" required>
 <input name="phone_confirm" type="tel" required><select name="interest"><option value="">-</option></select>
-<input type="radio" name="resale_screening" value="yes" required><input type="radio" name="resale_screening" value="no">
-<textarea name="surrender_history" required></textarea><textarea name="message"></textarea></form>"""
+<textarea name="message"></textarea></form>"""
 
 def test_blog_short_contract_passes_without_experience_delivery_or_required_message():
     assert problems(page(SHORT_BLOG), "blog/african-grey-parrot-facts") == []
 
-def test_blog_short_contract_still_names_a_missing_screening_question():
-    html = page(SHORT_BLOG.replace('<textarea name="surrender_history" required></textarea>', ""))
-    assert any("surrender_history absent" in p for p in problems(html, "blog/african-grey-parrot-facts"))
+def test_blog_short_contract_still_names_a_missing_confirm_email():
+    html = page(SHORT_BLOG.replace('<input name="email_confirm" type="email" required>', ""))
+    assert any("confirm_email absent" in p for p in problems(html, "blog/african-grey-parrot-facts"))
+
+def test_retired_questions_and_local_pickup_fail_on_every_slug():
+    # Client ruling 2026-12-15: gone from every form, location cluster included.
+    back = GOOD.replace('<textarea name="message"', '<input type="radio" name="resale_screening" value="no">'
+        '<input type="radio" name="surrender_history" value="no">'
+        '<input type="radio" name="delivery" value="Pickup in Midland, TX"><textarea name="message"')
+    for slug in ("index", "blog/african-grey-parrot-facts", "buy-african-grey-parrots-with-shipping"):
+        ps = problems(page(back), slug)
+        assert any("resale_screening is a retired" in p for p in ps)
+        assert any("surrender_history is a retired" in p for p in ps)
+        assert any("local pickup is a retired" in p for p in ps)
+    assert not any("retired" in p for p in problems(page(GOOD)))  # "Airport pickup — $185" stays
 
 def test_short_form_on_a_non_blog_page_fails_the_full_contract():
     ps = problems(page(SHORT_BLOG), "how-to-avoid-african-grey-parrot-scams")

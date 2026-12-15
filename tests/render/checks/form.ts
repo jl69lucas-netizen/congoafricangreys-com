@@ -20,7 +20,7 @@ import type { Page } from '@playwright/test';
  * in disguise), and this check reports it as one row instead of passing silently — a check
  * that returns clean on zero is indistinguishable from a check that never ran.
  *
- * `fieldChecksSkipped()` exempts `buy-*` slugs from the seven-field contract only because,
+ * `fieldChecksSkipped()` exempts `buy-*` slugs from the field contract only because,
  * as of this writing, no `buy-*` page carries an inquiry form at all (plan §0 groups them
  * with the location cluster for that reason). That is a fact about today's page inventory,
  * not a permanent property of the slug pattern — if a `buy-*` page ever grows a real
@@ -30,8 +30,8 @@ const FORM_ENDPOINT = 'https://formspree.io/f/xrejpnvn';
 const LOCATION_CLUSTER = /^(african-grey-parrots?-for-sale-|buy-)/;
 /** Same contracts as scripts/form_contract_audit.py `contract_keys()`. The homepage and
  *  /contact-us/ carry the full contract since the breeder lifted their opt-out (2026-09-11,
- *  brief Flag 1); blog posts carry the short one (confirm number, confirm email, resale,
- *  surrender — breeder, 2026-09-11). */
+ *  brief Flag 1); blog posts carry the short one (confirm number, confirm email).
+ *  Resale, surrendered-pet and local pickup were retired 2026-12-15 (client ruling). */
 export function fieldChecksSkipped(slug: string): boolean {
   return LOCATION_CLUSTER.test(slug);
 }
@@ -48,7 +48,7 @@ register({
   family: 'FORM',
   severity: 'advisory',
   describe:
-    'every non-search form POSTs to the one Formspree endpoint; every in-scope inquiry form carries the seven screening fields, each required, and refuses to submit empty',
+    'every non-search form POSTs to the one Formspree endpoint; every in-scope inquiry form carries its contract fields, each required, and refuses to submit empty',
   // known_good carries one inquiry form + one newsletter (the search form is skipped) → 2.
   minExamined: 2,
   async run(page: Page, viewport: number, ctx: CheckContext): Promise<CheckResult> {
@@ -57,13 +57,11 @@ register({
         const ALL: [string, RegExp][] = [
           ['confirm number', /^(phone|cell|mobile)[_-]?confirm$/],
           ['confirm email', /^email[_-]?confirm$/],
-          ['resale screening', /^resale_screening$/],
-          ['surrender history', /^surrender_history$/],
           ['experience', /^experience$/],
           ['delivery', /^delivery(_method)?$/],
           ['message', /^(message|msg)$/],
         ];
-        const SHORT = ['confirm number', 'confirm email', 'resale screening', 'surrender history'];
+        const SHORT = ['confirm number', 'confirm email'];
         const KEYS = contract === 'short' ? ALL.filter(([n]) => SHORT.includes(n)) : ALL;
         const fieldsApply = contract !== 'none';
         const wrongEndpoint: string[] = [];

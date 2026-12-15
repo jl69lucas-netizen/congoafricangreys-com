@@ -341,7 +341,7 @@ const p = "hub";
                     <div class="brow"><h3>{nm}</h3><span class="bprice">{b.price_display}</span></div>
                     <p class="bblurb">{birdBlurb[b.name]}</p>
                     <div class="bchips"><span>{subLabel(b)}</span><span>{b.sex === "pair" ? "Two birds" : b.sex === "female" ? "Hen" : "Cock"}</span><span>{b.age_at_listing}</span></div>
-                    <p class="bship">Collect in person, or {airport} airport · {home} home</p>
+                    <p class="bship">{airport} airport · {home} home</p>
                     <div class="bctas">
                       <a class="btn btn-clay bfull" href="#reserve">Reserve {nm.split(" ")[0]}</a>
                       <a class="bmore" href={b.slug}>{nm.split(" ")[0]}'s page</a>
@@ -697,7 +697,7 @@ const p = "hub";
               <ul class="form-birds">
                 {available.map((b) => (<li><b>{shortName(b)}</b><span>{subLabel(b)} · {b.price_display}</span></li>))}
               </ul>
-              <p class="form-ship">Collect in person, or <b>{airport}</b> airport cargo · <b>{home}</b> home delivery · cabin with a nanny <b>{cabin}</b></p>
+              <p class="form-ship"><b>{airport}</b> airport cargo · <b>{home}</b> home delivery · cabin with a nanny <b>{cabin}</b></p>
             </div>
 
             <form class="form-main" action="https://formspree.io/f/xrejpnvn" method="POST">
@@ -739,21 +739,6 @@ const p = "hub";
               <div class="screen-head"><p class="screen-title">A few questions we ask everyone</p><p class="screen-why">A grey lives 40 to 60 years. We place birds with homes, not with buyers.</p></div>
 
               <fieldset class="fset">
-                <legend>Do you intend to resell or rehome the bird? <span class="req">*</span></legend>
-                <div class="rad">
-                  <label for={p + "-resale-yes"}><input id={p + "-resale-yes"} type="radio" name="resale_screening" value="yes" required /> Yes</label>
-                  <label for={p + "-resale-no"}><input id={p + "-resale-no"} type="radio" name="resale_screening" value="no" required /> No</label>
-                </div>
-              </fieldset>
-              <fieldset class="fset">
-                <legend>Have you ever surrendered a bird? <span class="req">*</span></legend>
-                <div class="rad">
-                  <label for={p + "-sur-yes"}><input id={p + "-sur-yes"} type="radio" name="surrender_history" value="yes" required /> Yes</label>
-                  <label for={p + "-sur-no"}><input id={p + "-sur-no"} type="radio" name="surrender_history" value="no" required /> No</label>
-                </div>
-              </fieldset>
-              <label for={p + "-sur-details"}><span>If yes, what happened? No judgement; it helps us place the right bird.</span><textarea id={p + "-sur-details"} name="surrender_details" rows="3"></textarea></label>
-              <fieldset class="fset">
                 <legend>Your experience with parrots <span class="req">*</span></legend>
                 <div class="rad">
                   <label for={p + "-exp-yes"}><input id={p + "-exp-yes"} type="radio" name="experience" value="experienced" required /> I have kept a parrot before</label>
@@ -764,7 +749,6 @@ const p = "hub";
               <fieldset class="fset">
                 <legend>How would the bird reach you? <span class="req">*</span></legend>
                 <div class="dlv">
-                  <label for={p + "-d1"}><input id={p + "-d1"} type="radio" name="delivery" value="Pickup in Midland, TX" required /><span class="t">Pickup at the aviary · Free</span><span class="d">Within a two to three hour drive; meet the bird first</span></label>
                   <label for={p + "-d2"}><input id={p + "-d2"} type="radio" name="delivery" value={"Airport cargo — " + airport} required /><span class="t">Airport cargo · {airport}</span><span class="d">Live-animal cargo to your nearest major airport</span></label>
                   <label for={p + "-d3"}><input id={p + "-d3"} type="radio" name="delivery" value={"Home delivery — " + home} required /><span class="t">Home delivery · {home}</span><span class="d">The flight plus the last leg to your door</span></label>
                   <label for={p + "-d4"}><input id={p + "-d4"} type="radio" name="delivery" value={"Cabin with a flight nanny — " + cabin} required /><span class="t">Cabin with a flight nanny · {cabin}</span><span class="d">Quoted per route; the bird never enters the hold</span></label>

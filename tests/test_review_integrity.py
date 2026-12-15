@@ -34,7 +34,7 @@ LOCATION_PREFIX = re.compile(r"^(african-grey-parrot-for-sale-|buy-intelligent-a
 # Blockquotes that are our own pull-quotes or a scam victim's words — not C.A.Gs buyer reviews.
 NOT_REVIEWS = (
     "A Congo Grey doesn't just mimic words",
-    "We hand you the paperwork before the wire",
+    "We raise fewer birds so that every one of them",
     "Every macaw-curious buyer who does the math",
     "Fit the bird to the home",
     "Match the bird to the household",

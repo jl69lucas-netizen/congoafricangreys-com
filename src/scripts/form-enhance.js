@@ -1,6 +1,6 @@
 // Inquiry-form enhancement (2026-09-11 form critique, breeder round 3). Progressive: without this
-// script every form still validates natively and the surrender text box stays visible + optional.
-// Runs only on forms carrying the screening contract ([name="resale_screening"]).
+// script every form still validates natively. Runs only on inquiry forms, recognised by their
+// Confirm Email box; newsletter and search forms have none.
 (function () {
   var MISMATCH = [
     ['email', 'email_confirm', "Emails don't match."],
@@ -52,23 +52,8 @@
     });
   }
 
-  function surrender(form) {
-    var radios = form.querySelectorAll('input[type="radio"][name="surrender_history"]');
-    var box = form.querySelector('[data-surrender-details]');
-    if (!radios.length || !box) return;
-    var ta = box.querySelector('textarea');
-    function sync() {
-      var yes = form.querySelector('input[name="surrender_history"][value="yes"]:checked');
-      box.hidden = !yes;
-      if (ta) ta.required = !!yes;
-    }
-    radios.forEach(function (r) { r.addEventListener('change', sync); });
-    sync();
-  }
-
   function enhance(form) {
     form.noValidate = true;
-    surrender(form);
     form.addEventListener('input', function (e) { if (e.target.name) { checkMismatch(form); clearOne(e.target); } });
     form.addEventListener('change', function (e) { if (e.target.name) clearOne(e.target); });
     form.addEventListener('submit', function (e) {
@@ -110,7 +95,7 @@
   }
 
   function init() {
-    document.querySelectorAll('form').forEach(function (f) { if (f.querySelector('[name="resale_screening"]')) enhance(f); });
+    document.querySelectorAll('form').forEach(function (f) { if (f.querySelector('[name="email_confirm"]')) enhance(f); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

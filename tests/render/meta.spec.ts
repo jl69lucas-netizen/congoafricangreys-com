@@ -1318,7 +1318,7 @@ test.describe('form-inquiry-contract: zero-examined is a defect off location/hub
 });
 
 /**
- * `fieldChecksSkipped` decides which slugs are exempt from the seven-field screening
+ * `fieldChecksSkipped` decides which slugs are exempt from the screening-field
  * contract. Pinned directly (same reason as `flattenSlug` above): the predicate is a pure
  * function driving a policy decision, not something the generic fixture loop can exercise
  * for every slug shape it needs to cover.
@@ -1341,7 +1341,7 @@ test.describe('fieldChecksSkipped pins the field-contract exemption list', () =>
 });
 
 /** `contractFor` picks which field list a page's inquiry forms must carry. Blog posts carry the
- *  breeder's short form (2026-09-11); everything else in scope carries the full seven. */
+ *  breeder's short form (2026-09-11); everything else in scope carries the full five. */
 test.describe('contractFor pins the per-slug field contract', () => {
   test('short: blog posts only (not the blog hub slug itself)', () => {
     expect(contractFor('blog/african-grey-parrot-facts')).toBe('short');

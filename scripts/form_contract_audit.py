@@ -5,10 +5,11 @@ Every non-search <form> must POST to the one Formspree endpoint with no Netlify 
 A form is classed "newsletter" only when its non-hidden, non-_gotcha controls are
 exactly one type="email" input; every other form (including one with no textarea) is
 classed "inquiry" and must carry its page's contract, each field required:
-  full  — the seven screening fields (every in-scope page, incl. the homepage and
+  full  — confirm number, confirm email, experience, delivery, message (every in-scope page, incl. the homepage and
           /contact-us/ since the breeder lifted their opt-out, 2026-09-11 Flag 1)
-  short — blog/* posts: confirm number, confirm email, resale, surrender (breeder,
-          2026-09-11: "old short forms … only confirm email, numbers, the two questions")
+  short — blog/* posts: confirm number, confirm email
+  Retired 2026-12-15, and a failure on ANY form: resale_screening, surrender_*, and a
+  local-pickup delivery option.
   none  — the location cluster and buy-* slugs (no inquiry forms today).
 
 `n` is 1-based over ALL <form> elements in a page's document order, search forms
@@ -32,14 +33,15 @@ ENDPOINT = "https://formspree.io/f/xrejpnvn"
 KEYS = [
     ("confirm_number", re.compile(r"^(phone|cell|mobile)[_-]?confirm$")),
     ("confirm_email", re.compile(r"^email[_-]?confirm$")),
-    ("resale_screening", re.compile(r"^resale_screening$")),
-    ("surrender_history", re.compile(r"^surrender_history$")),
     ("experience", re.compile(r"^experience$")),
     ("delivery", re.compile(r"^delivery(_method)?$")),
     ("message", re.compile(r"^(message|msg)$")),
 ]
 LOCATION = re.compile(r"^(african-grey-parrots?-for-sale-|buy-)")
-SHORT = ("confirm_number", "confirm_email", "resale_screening", "surrender_history")
+SHORT = ("confirm_number", "confirm_email")
+# Retired from every form on 2026-12-15 (client ruling). A form that carries one again fails.
+RETIRED = re.compile(r"^(resale_screening|surrender_history|surrender_details)$")
+RETIRED_DELIVERY = re.compile(r"^(pickup|midland|local pickup.*|pickup in midland.*)$", re.I)
 
 
 def contract_keys(slug: str) -> list:
@@ -80,7 +82,7 @@ class _Forms(HTMLParser):
             type_ = a.get("type") or ("text" if tag == "input" else tag)
             self._cur["controls"].append({
                 "tag": tag, "name": a.get("name"), "type": type_.lower(),
-                "required": "required" in a,
+                "required": "required" in a, "value": a.get("value") or "",
             })
 
     def handle_endtag(self, tag):
@@ -116,6 +118,10 @@ def audit_html(html: str, slug: str):
             problems.append(f'method is {a.get("method") or "GET"}, must be POST')
         if kind == "newsletter" and any(c["type"] == "email" and not c["name"] for c in ctl):
             problems.append("email input has no name attribute — Formspree receives nothing")
+        for name in sorted({c["name"] for c in ctl if c["name"] and RETIRED.match(c["name"])}):
+            problems.append(f"{name} is a retired question")
+        if any((c["name"] or "").startswith("delivery") and RETIRED_DELIVERY.match(c["value"]) for c in ctl):
+            problems.append("local pickup is a retired delivery option")
         if kind == "inquiry" and field_checks_apply(slug):
             for key, rx in contract_keys(slug):
                 hits = [c for c in ctl if c["name"] and rx.match(c["name"])]

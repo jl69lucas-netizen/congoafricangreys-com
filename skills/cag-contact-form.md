@@ -1,6 +1,6 @@
 ---
 name: cag-contact-form
-description: Audits, fixes and verifies every inquiry and newsletter form on CongoAfricanGreys.com against the seven-field contract and the single Formspree endpoint (xrejpnvn). Use for "add a field to the forms", "forms go to the wrong email", "check every contact form", or after any page build that renders a <form>.
+description: Audits, fixes and verifies every inquiry and newsletter form on CongoAfricanGreys.com against the five-field contract and the single Formspree endpoint (xrejpnvn). Use for "add a field to the forms", "forms go to the wrong email", "check every contact form", or after any page build that renders a <form>.
 allowed-tools: [Read, Write, Bash]
 ---
 
@@ -33,7 +33,12 @@ Rewritten 2026-09-11 from the shipped result. Plan and evidence:
 - `action="/api/newsletter"` — no such route.
 - An email `<input>` with no `name` — Formspree receives nothing.
 
-## The seven-field contract (2026-09-11)
+## The five-field contract (2026-12-15)
+
+**Retired 2026-12-15 (client ruling: more leads, less friction).** The resale question, the
+surrendered-pet question with its details box, and the Local Pickup delivery option are off every
+form on the site. Do not add them back, and do not mention pickup in Midland in page copy.
+`form_contract_audit.py` fails any form that carries one again. Airport Pickup · $185 stays: it is shipping.
 
 Applies to every **inquiry** form — any form whose visible controls are more than a single email box
 (the same rule as `scripts/form_contract_audit.py`). Three contracts, chosen by slug
@@ -41,8 +46,8 @@ Applies to every **inquiry** form — any form whose visible controls are more t
 
 | Contract | Pages | Fields |
 |---|---|---|
-| **full** | every in-scope page, **including `/` and `/contact-us/`** (breeder lifted their opt-out 2026-09-11; the `requireAll` prop is gone) | all seven below |
-| **short** | `blog/*` posts (breeder, 2026-09-11: "old short forms … only confirm email, numbers, the two questions") | Confirm Number, Confirm Email, resale, surrender — required. Interest + message stay optional as on the original short form; phone is required because Confirm Number presupposes one |
+| **full** | every in-scope page, **including `/` and `/contact-us/`** (breeder lifted their opt-out 2026-09-11; the `requireAll` prop is gone) | all five below |
+| **short** | `blog/*` posts | Confirm Number, Confirm Email — required. Interest + message stay optional as on the original short form; phone is required because Confirm Number presupposes one |
 | **none** | the location cluster and `buy-*` (41 location pages render `CTA.astro`, which has no `<form>`) | endpoint only |
 
 Existing fields are kept, nothing is duplicated, and every contract field carries a red `*` in the
@@ -52,11 +57,9 @@ page's own required class, colour `#b04228`.
 |---|---|---|---|
 | 1 | Confirm Number | `phone_confirm` or `cell_confirm` (match the page's phone field) | tel, required |
 | 2 | Confirm Email | `email_confirm` | email, required |
-| 3 | Are you involved in any pet store, commercial parrot breeding operation, or getting parrots for cheap resale? | `resale_screening` | radio `yes` / `no`, required |
-| 4 | Have you ever surrendered a pet to a shelter or given one away? | `surrender_history` (radio) + `surrender_details` (textarea) | radio `yes` / `no`, required; the details box ("If yes, tell us what happened. Honest answers are appreciated.") sits in `[data-surrender-details]`, is revealed and made required only on Yes by `src/scripts/form-enhance.js`, and stays visible + optional without JS (2026-09-11 round 3) |
-| 5 | Are you a First-Time or Experienced Parrot Owner? | `experience` | radio `experienced` / `first-time`, required |
-| 6 | How would you like your grey to reach you? | `delivery` (`delivery_method` in `cag-inquiry-form`) | radio cards with descriptions, required |
-| 7 | Message (the page's own label) | `message` or `msg` | textarea, required |
+| 3 | Are you a First-Time or Experienced Parrot Owner? | `experience` | radio `experienced` / `first-time`, required |
+| 4 | How would you like your grey to reach you? | `delivery` (`delivery_method` in `cag-inquiry-form`) | radio cards with descriptions, required |
+| 5 | Message (the page's own label) | `message` or `msg` | textarea, required |
 
 Delivery cards — fixed copy, every phrase already on the live site; a `<select>` cannot carry a
 description, which is why delivery is always a radio list:
@@ -66,10 +69,9 @@ description, which is why delivery is always a radio list:
 | `Airport pickup — $185` | Airport Pickup · $185 | Flies on IATA live-animal terms with Delta, United or American to your nearest major airport; you collect at the airline's cargo desk. |
 | `Home delivery — $350` | Home Delivery · $350 | Brought to the address you give us, on a date we agree with you first. |
 | `Flight nanny — from $750` | Flight Nanny · from $750 | A nanny keeps your grey in the cabin for the whole flight; quoted per route. |
-| `Pickup in Midland, TX` | Local Pickup · Free | Collect from us in Midland, TX if you live within two to three hours. |
 
 (Pages with an existing value scheme keep it: dna-tested / hand-raised submit `Airport pickup ($185)`,
-baby submits `airport` / `home` / `nanny` / `midland`, adoption-cost renders prices through `money()`.)
+baby submits `airport` / `home` / `nanny`, adoption-cost renders prices through `money()`.)
 
 ## Presentation layer (2026-09-11 round 3, breeder-approved from critique cdee5b57)
 
@@ -77,7 +79,7 @@ Every family renders, in its own vocabulary:
 - **"Questions we ask every family"** — `.screen-head` / `.screen-title` / `.screen-why` (global.css) directly above the screening questions, with the one-line why: "A grey lives 40 to 60 years, so we ask every buyer the same few questions before we place a bird."
 - **Sentence-case question legends** — never the 12 px uppercase label style for a question (both critique assessments flagged it). Short field labels (Name, Email) keep each family's uppercase style.
 - **44 px pills** — every Yes/No or option pill has `min-height:44px` (Tailwind: `min-h-11`).
-- **`src/scripts/form-enhance.js`**, loaded once from `BaseLayout.astro`, acts only on forms carrying `[name="resale_screening"]`: sets `noValidate`, reveals the surrender details box on Yes, and on submit shows a per-field message inside the field's own wrapper, an error summary above the submit button (focused, each item a button that focuses its field), and "Emails don't match." / "Numbers don't match." on the confirm fields. Without JS, native validation still works.
+- **`src/scripts/form-enhance.js`**, loaded once from `BaseLayout.astro`, acts only on forms carrying `[name="email_confirm"]`: sets `noValidate`, and on submit shows a per-field message inside the field's own wrapper, an error summary above the submit button (focused, each item a button that focuses its field), and "Emails don't match." / "Numbers don't match." on the confirm fields. Without JS, native validation still works.
 - **`--color-clay-text: #b04228`** is now a real theme colour (268 `text-clay-text` inline links on /available/ + bird pages rendered in body ink before).
 
 ## Form families and where each lives
